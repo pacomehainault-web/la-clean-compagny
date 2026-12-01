@@ -19,6 +19,7 @@ import { FORMULAS_PRICING } from '@/lib/data/pricing'
 import { CONTACT, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 import { breadcrumbSchema, faqPageSchema, cityServiceSchema } from '@/lib/schema'
+import { getServiceCityPage, serviceCityHref } from '@/lib/data/serviceCityPages'
 import styles from './page.module.css'
 
 // Décale les sélections (réalisations, avis) d'une commune à l'autre pour que
@@ -159,7 +160,7 @@ export default async function VillePage({ params }) {
           </div>
           <div className={styles.serviceGrid}>
             {services.map((s) => (
-              <Link href={`/prestations/${s.slug}`} className={styles.serviceCard} key={s.slug}>
+              <Link href={getServiceCityPage(s.slug, city.slug) ? serviceCityHref(getServiceCityPage(s.slug, city.slug)) : `/prestations/${s.slug}`} className={styles.serviceCard} key={s.slug}>
                 <h3>
                   {s.name} à {city.name}
                 </h3>
