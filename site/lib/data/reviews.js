@@ -125,6 +125,6 @@ export const REVIEWS = [
 
 export const AGGREGATE_RATING = {
   ratingValue: 5,
-  // À mettre à jour quand la fiche Google gagne des avis (relevé du 18/11/2026).
-  reviewCount: 47,
+  // À mettre à jour quand la fiche Google gagne des avis (relevé du 01/12/2026).
+  reviewCount: 49,
 }

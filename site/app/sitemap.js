@@ -8,7 +8,7 @@ import { SERVICE_CITY_PAGES, serviceCityHref } from '@/lib/data/serviceCityPages
 // recevait `new Date()` (la date du build) : toutes les pages semblaient
 // modifiées à chaque déploiement, et Google finit par ignorer un lastmod qui
 // ne veut rien dire. À mettre à jour quand le contenu change vraiment.
-const CONTENT_UPDATED = new Date('2026-11-19')
+const CONTENT_UPDATED = new Date('2026-12-01')
 
 const STATIC_ROUTES = [
   { path: '/', changeFrequency: 'weekly', priority: 1 },

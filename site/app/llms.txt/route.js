@@ -17,7 +17,7 @@ export function GET() {
     `> ${SITE.name} est une entreprise de nettoyage et de detailing automobile à domicile basée à Angers (Maine-et-Loire, 49), fondée en ${SITE.foundedYear} par ${SITE.gerant}. Intervention chez le client ou sur son lieu de travail, sans frais de déplacement dans un rayon de ${CONTACT.radiusKm} km autour d'Angers, du lundi au samedi sur rendez-vous.`,
     '',
     '## Infos clés',
-    `- Activité : nettoyage intérieur et extérieur de voiture à domicile, lustrage, polissage, traitement céramique, rénovation des optiques, désinfection à l'ozone, nettoyage de moto, canapés et matelas`,
+    `- Activité : nettoyage intérieur et extérieur de voiture à domicile, lustrage, polissage, traitement céramique, rénovation des optiques, désinfection à l'ozone, nettoyage de moto, et nettoyage textile à domicile (canapés, fauteuils, matelas, tapis)`,
     `- Zone : Angers et ${CITIES.filter((c) => c.slug !== 'angers').map((c) => c.name).join(', ')}`,
     `- Téléphone : ${CONTACT.phoneDisplay} · Email : ${CONTACT.email}`,
     `- Réservation en ligne : ${u('/reserver')}`,
