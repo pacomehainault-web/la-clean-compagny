@@ -356,6 +356,7 @@ export const SERVICE_PAGES = [
   },
   {
     slug: 'nettoyage-canape-matelas',
+    textile: true,
     name: 'Nettoyage textile à domicile (canapé, matelas, tapis)',
     h1: 'Nettoyage textile à domicile à Angers : canapé, fauteuil, matelas et tapis',
     metaTitle: 'Nettoyage textile à domicile à Angers : canapé, matelas, tapis',

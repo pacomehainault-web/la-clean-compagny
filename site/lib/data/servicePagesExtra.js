@@ -15,6 +15,7 @@ const TEXTILE_ZONE =
 export const TEXTILE_AND_DETAILING_PAGES = [
   {
     slug: 'nettoyage-canape',
+    textile: true,
     name: 'Nettoyage de canapé et fauteuil',
     h1: 'Nettoyage de canapé et fauteuil à domicile à Angers',
     metaTitle: 'Nettoyage canapé à domicile à Angers (tissu, microfibre)',
@@ -79,6 +80,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
   },
   {
     slug: 'nettoyage-matelas',
+    textile: true,
     name: 'Nettoyage de matelas',
     h1: 'Nettoyage de matelas à domicile à Angers',
     metaTitle: 'Nettoyage de matelas à domicile à Angers : taches, odeurs',
@@ -136,6 +138,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
   },
   {
     slug: 'nettoyage-tapis',
+    textile: true,
     name: 'Nettoyage de tapis',
     h1: 'Nettoyage de tapis et moquette à domicile à Angers',
     metaTitle: 'Nettoyage de tapis à domicile à Angers, sans pressing',

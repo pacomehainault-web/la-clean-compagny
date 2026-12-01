@@ -119,7 +119,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
           </div>
           <div className={styles.formBandForm}>
-            <LeadForm source={`prestation-${service.slug}`} title={`${service.name} : être rappelé`} />
+            <LeadForm source={`prestation-${service.slug}`} title={`${service.name} : être rappelé`} defaultService={service.textile ? 'Canapé, matelas, tapis' : undefined} />
           </div>
         </div>
       </section>
@@ -213,21 +213,24 @@ export default async function ServiceDetailPage({ params }) {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Avis clients</span>
-            <h2>Ils nous ont confié leur voiture</h2>
+            <h2>{service.textile ? 'Ils nous ont fait confiance' : 'Ils nous ont confié leur voiture'}</h2>
           </div>
           <ReviewCards offset={serviceIndex * 3} />
         </div>
       </section>
 
-      <section className="section">
-        <div className="container" style={{ maxWidth: 1000 }}>
-          <div className={styles.sectionHead}>
-            <span className="eyebrow">Comparer avant de choisir</span>
-            <h2>{service.name} : à domicile, en station ou vous-même ?</h2>
+      {/* Comparatif pensé pour les voitures (station de lavage…) : sans objet pour les textiles. */}
+      {!service.textile && (
+        <section className="section">
+          <div className="container" style={{ maxWidth: 1000 }}>
+            <div className={styles.sectionHead}>
+              <span className="eyebrow">Comparer avant de choisir</span>
+              <h2>{service.name} : à domicile, en station ou vous-même ?</h2>
+            </div>
+            <ComparisonTable />
           </div>
-          <ComparisonTable />
-        </div>
-      </section>
+        </section>
+      )}
 
       <section className="section section-alt">
         <div className="container" style={{ maxWidth: 820 }}>
@@ -300,7 +303,8 @@ export default async function ServiceDetailPage({ params }) {
             source={`prestation-${service.slug}-bas`}
             title="Recevoir mon prix"
             subtitle="Laissez votre numéro, Enzo vous rappelle sous 24h ouvrées."
-            withVehicle
+            withVehicle={!service.textile}
+            defaultService={service.textile ? 'Canapé, matelas, tapis' : undefined}
           />
         </div>
         </div>
