@@ -20,7 +20,7 @@ const SERVICES = [
 // Formulaire court « Être rappelé » : prénom + téléphone suffisent. Le
 // prospect part dans la base du dashboard et Enzo reçoit un email.
 // variant="hero" (fond blanc) ou "dark" (fond sombre, fin de page).
-export default function LeadForm({ variant = 'hero', source = 'accueil', title, subtitle, withVehicle = false }) {
+export default function LeadForm({ variant = 'hero', source = 'accueil', title, subtitle, withVehicle = false, defaultService }) {
   const id = useId()
   const [status, setStatus] = useState('idle') // idle | sending | sent | error
   const [error, setError] = useState('')
@@ -98,7 +98,7 @@ export default function LeadForm({ variant = 'hero', source = 'accueil', title, 
         <>
           <label className={styles.label} htmlFor={`${id}-prestation`}>
             Prestation souhaitée
-            <select id={`${id}-prestation`} className={styles.field} name="prestation" defaultValue={SERVICES[0]}>
+            <select id={`${id}-prestation`} className={styles.field} name="prestation" defaultValue={SERVICES.includes(defaultService) ? defaultService : SERVICES[0]}>
               {SERVICES.map((s) => (
                 <option key={s}>{s}</option>
               ))}
