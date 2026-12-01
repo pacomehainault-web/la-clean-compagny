@@ -43,7 +43,7 @@ export async function generateMetadata({ params }) {
 
   const fromPrice = FORMULAS_PRICING[0].prices.citadine
   return buildMetadata({
-    title: `Nettoyage voiture à domicile à ${city.name} dès ${fromPrice} €`,
+    title: `Nettoyage voiture & lavage auto à ${city.name}, à domicile dès ${fromPrice} €`,
     description: `Nettoyage voiture à domicile à ${city.name} : intérieur dès ${fromPrice} €, extérieur, lustrage, phares, céramique. Sans frais de déplacement, avis ${AGGREGATE_RATING.ratingValue}/5 sur Google, devis en ligne.`,
     path: `/zone-intervention/${city.slug}`,
   })

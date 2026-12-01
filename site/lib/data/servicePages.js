@@ -3,6 +3,8 @@
 // Tous les prix cités viennent de lib/data/pricing.js et lib/data/services.js :
 // aucun chiffre n'est inventé ou dupliqué ici.
 
+import { TEXTILE_AND_DETAILING_PAGES } from './servicePagesExtra'
+
 export const SERVICE_PAGES = [
   {
     slug: 'nettoyage-interieur-voiture',
@@ -95,7 +97,7 @@ export const SERVICE_PAGES = [
     slug: 'lavage-exterieur-domicile',
     name: 'Lavage extérieur à domicile',
     h1: 'Lavage extérieur de voiture à domicile à Angers',
-    metaTitle: 'Lavage extérieur de voiture à domicile à Angers',
+    metaTitle: 'Lavage et nettoyage extérieur de voiture à domicile à Angers',
     metaDescription:
       'Lavage extérieur de voiture à domicile à Angers, sans risque de micro-rayure. Dès 45 €. Prélavage, lavage manuel, jantes, séchage. Devis rapide.',
     directAnswer:
@@ -354,9 +356,9 @@ export const SERVICE_PAGES = [
   },
   {
     slug: 'nettoyage-canape-matelas',
-    name: 'Nettoyage canapé, fauteuil, matelas et tapis',
-    h1: 'Nettoyage de canapé, fauteuil, matelas et tapis à Angers',
-    metaTitle: 'Nettoyage canapé, fauteuil, matelas et tapis à Angers',
+    name: 'Nettoyage textile à domicile (canapé, matelas, tapis)',
+    h1: 'Nettoyage textile à domicile à Angers : canapé, fauteuil, matelas et tapis',
+    metaTitle: 'Nettoyage textile à domicile à Angers : canapé, matelas, tapis',
     metaDescription:
       'Nettoyage de canapé, fauteuil, matelas et tapis à domicile à Angers : taches, odeurs, shampouinage textile. Sur devis, devis rapide et gratuit.',
     directAnswer:
@@ -373,10 +375,10 @@ export const SERVICE_PAGES = [
       { type: 'p', text: "Comme pour nos prestations automobiles, nous nous déplaçons directement chez vous, à Angers et dans un rayon de 30 km." },
       { type: 'h2', text: 'Ce que nous nettoyons' },
       { type: 'ul', items: [
-        "**Canapé en tissu ou en microfibre** : assise, dossier, accoudoirs et coussins, avec un traitement ciblé des taches avant le shampouinage complet.",
+        "**Canapé en tissu ou en microfibre** : assise, dossier, accoudoirs et coussins, avec un traitement ciblé des taches avant le shampouinage complet. Détails sur notre page [nettoyage de canapé à Angers](/prestations/nettoyage-canape).",
         "**Fauteuils et chaises rembourrées** : même méthode, idéal avant une réception ou après un déménagement.",
-        "**Matelas** : nettoyage de surface en profondeur et traitement des taches et des odeurs, pour un couchage plus sain.",
-        "**Tapis** : les fibres sont nettoyées sur place, sans avoir à déplacer le tapis jusqu'à un pressing.",
+        "**Matelas** : nettoyage de surface en profondeur et traitement des taches et des odeurs, pour un couchage plus sain. Voir le [nettoyage de matelas à domicile](/prestations/nettoyage-matelas).",
+        "**Tapis** : les fibres sont nettoyées sur place, sans avoir à déplacer le tapis jusqu'à un pressing. Voir le [nettoyage de tapis à Angers](/prestations/nettoyage-tapis).",
       ] },
       { type: 'h2', text: 'Comment se passe le nettoyage d’un canapé à domicile ?' },
       { type: 'p', text: "Vous nous envoyez une ou deux photos du canapé, du fauteuil ou du tapis avec les taches à traiter : nous vous donnons un devis précis. Le jour J, nous testons d'abord le produit sur une zone discrète, traitons les taches une à une, puis nettoyons tout le textile en profondeur. Le canapé reste légèrement humide quelques heures ; aérer la pièce accélère le séchage." },
@@ -404,9 +406,10 @@ export const SERVICE_PAGES = [
         answer: "Le tarif est établi sur devis, selon la taille, la matière et l'état du textile à traiter. Contactez-nous avec quelques précisions (type de canapé, fauteuil, matelas ou tapis, taches à traiter) pour recevoir une estimation rapide.",
       },
     ],
-    relatedServices: ['nettoyage-interieur-voiture', 'desinfection-ozone'],
+    relatedServices: ['nettoyage-canape', 'nettoyage-matelas', 'nettoyage-tapis'],
     relatedArticles: ['enlever-tache-siege-tissu-voiture'],
   },
+  ...TEXTILE_AND_DETAILING_PAGES,
 ]
 
 export function getServicePage(slug) {

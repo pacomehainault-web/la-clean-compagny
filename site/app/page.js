@@ -39,7 +39,7 @@ const FROM_PRICE = FORMULAS_PRICING[0].prices.citadine
 // Titre façon « sites qui sortent premiers » : requête + preuve sociale (note et nombre d'avis,
 // tirés de AGGREGATE_RATING pour rester exacts). Le nom de marque est affiché par Google à part.
 export const metadata = buildMetadata({
-  title: `Nettoyage voiture Angers à domicile | ${AGGREGATE_RATING.ratingValue.toFixed(1).replace('.', ',')}★ · ${AGGREGATE_RATING.reviewCount} avis Google`,
+  title: `Nettoyage voiture & lavage auto à Angers, à domicile | ${AGGREGATE_RATING.ratingValue.toFixed(1).replace('.', ',')}★ · ${AGGREGATE_RATING.reviewCount} avis Google`,
   description: `Nettoyage voiture et lavage auto à domicile à Angers dès ${FROM_PRICE} € : intérieur, extérieur, detailing, lustrage. Jusqu'à 30 km, avis 5,0 ★ Google, réponse sous 24h.`,
   path: '/',
 })

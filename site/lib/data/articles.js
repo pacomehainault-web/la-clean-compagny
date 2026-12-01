@@ -96,7 +96,7 @@ export const ARTICLES = [
   },
   {
     slug: 'combien-coute-nettoyage-voiture-angers',
-    title: `Combien coûte un nettoyage de voiture à Angers en ${CURRENT_YEAR} ?`,
+    title: `Prix d'un nettoyage de voiture à Angers en ${CURRENT_YEAR} : combien ça coûte ?`,
     excerpt:
       "Un tour d'horizon complet des tarifs de nettoyage automobile à Angers : formules, prestations complémentaires, et ce qui fait varier le prix final.",
     date: '2026-10-09',
