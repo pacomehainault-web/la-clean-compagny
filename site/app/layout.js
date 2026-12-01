@@ -13,7 +13,7 @@ import JsonLd from '@/components/JsonLd'
 import CustomCursor from '@/components/CustomCursor'
 import ScrollRevealInit from '@/components/ScrollRevealInit'
 import { SITE } from '@/lib/constants'
-import { localBusinessSchema } from '@/lib/schema'
+import { localBusinessSchema, webSiteSchema } from '@/lib/schema'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -57,6 +57,7 @@ export default function RootLayout({ children }) {
           <style>{'.reveal { opacity: 1 !important; transform: none !important; }'}</style>
         </noscript>
         <JsonLd data={localBusinessSchema()} />
+        <JsonLd data={webSiteSchema()} />
         <a href="#main-content" className="skip-link">
           Aller au contenu
         </a>

@@ -29,7 +29,8 @@ export function localBusinessSchema() {
     telephone: CONTACT.phoneTel,
     email: CONTACT.email,
     image: absoluteUrl('/opengraph-image.jpg'),
-    priceRange: '59 € - 179 €+',
+    // Du lavage extérieur (45 €) à la correction avancée (dès 350 €) : cf. lib/data/pricing.js.
+    priceRange: '45 € - 350 €+',
     founder: {
       '@type': 'Person',
       name: SITE.gerant,
@@ -180,11 +181,27 @@ export function articleSchema(article) {
     author: {
       '@type': 'Person',
       name: SITE.gerant,
+      jobTitle: `Fondateur de ${SITE.name}`,
+      url: absoluteUrl('/notre-histoire'),
     },
-    publisher: {
-      '@type': 'Organization',
-      name: SITE.name,
-    },
+    // Même entité que le bloc LocalBusiness du site (lien par @id).
+    publisher: { '@id': absoluteUrl('/#business') },
+    image: absoluteUrl('/opengraph-image.jpg'),
+    inLanguage: 'fr-FR',
     mainEntityOfPage: absoluteUrl(`/conseils/${article.slug}`),
+  }
+}
+
+// Nom du site déclaré à Google (qui corrige « Compagny » en « Company ») et aux IA.
+export function webSiteSchema() {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': absoluteUrl('/#website'),
+    url: SITE.url,
+    name: SITE.name,
+    alternateName: ['La Clean Company', 'LCC'],
+    inLanguage: 'fr-FR',
+    publisher: { '@id': absoluteUrl('/#business') },
   }
 }
