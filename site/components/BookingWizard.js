@@ -120,7 +120,8 @@ export default function BookingWizard() {
   const addonKey = size === 'utilitaire' ? 'grand-suv' : size
   const addonPrice = EXTERIOR_ADDON.prices[addonKey] ?? EXTERIOR_ADDON.fromPrice
   const addonFull = EXTERIOR_ADDON.fullPrices[addonKey] ?? EXTERIOR_ADDON.fromFull
-  const notes = items.filter((c) => c.requiresNote && ids.includes(c.id))
+  // Rappel de la règle quand une prestation choisie en impose une autre.
+  const requireNote = items.find((c) => c.requiresNote && ids.includes(c.id))?.requiresNote
 
   // Ajoute ou retire une prestation (les règles vivent dans lib/catalog.js :
   // une seule prestation par famille, prestations obligatoires remises d'office).
@@ -220,11 +221,7 @@ export default function BookingWizard() {
               </div>
             )
           })}
-          {notes.map((c) => (
-            <p key={c.id} className={styles.requireNote}>
-              <strong>{c.short} :</strong> {c.requiresNote.replace(/^./, (l) => l.toLowerCase())}
-            </p>
-          ))}
+          {requireNote && <p className={styles.requireNote}>{requireNote}</p>}
           {needsSize && (
             <div className={styles.sizeGroup}>
               <p className={styles.groupLabel}>Votre véhicule</p>

@@ -12,7 +12,7 @@ import {
   MOTO_PRICING,
   OPTICS_PRICING,
 } from '@/lib/data/pricing'
-import { COMPLEMENTARY_SERVICES } from '@/lib/data/services'
+import { LUSTRAGE_REQUIRES, LUSTRAGE_REQUIRES_NOTE } from '@/lib/data/services'
 
 export const WORK_START = 8
 export const WORK_END = 19
@@ -52,12 +52,10 @@ export const EXTERIOR_ADDON = {
   fromPrice: Math.min(...Object.values(EXTERIOR_PROMO_PRICES)),
 }
 
-// Prestations qui en obligent une autre (ex. le lustrage impose le lavage
-// extérieur) : la règle vit dans lib/data/services.js (champ `requires`), la
-// même que celle du configurateur de devis. Clé = id de la grille tarifaire.
-const REQUIRES = Object.fromEntries(
-  COMPLEMENTARY_SERVICES.filter((s) => s.requires).map((s) => [s.pricingRef || s.id, { ids: s.requires, note: s.requiresNote }])
-)
+// Prestations qui en obligent une autre : tous les lustrages imposent le lavage
+// extérieur. La règle vit dans lib/data/services.js (LUSTRAGE_REQUIRES), la
+// même que celle du configurateur de devis.
+const LUSTRAGE_RULE = { requires: LUSTRAGE_REQUIRES, requiresNote: LUSTRAGE_REQUIRES_NOTE }
 
 // minutes = durée habituelle sur place ; online = réservable en ligne.
 // Pour la réservation en ligne, où le client peut choisir plusieurs prestations :
@@ -100,7 +98,7 @@ export const CATALOG = [
     exclusive: 'exterieur',
     covers: f.id === 'lavage-exterieur' ? undefined : ['lavage-exterieur'],
   })),
-  { id: 'lustrage-minute', label: 'Lustrage minute', short: 'Lustrage minute', from: LUSTRAGE_MINUTE_HIGHLIGHT.fromPrice, minutes: 60, online: true },
+  { id: 'lustrage-minute', label: 'Lustrage minute', short: 'Lustrage minute', from: LUSTRAGE_MINUTE_HIGHLIGHT.fromPrice, minutes: 60, online: true, ...LUSTRAGE_RULE },
   ...CORRECTION_PRICING.map((f) => ({
     id: f.id,
     label: f.name,
@@ -109,8 +107,7 @@ export const CATALOG = [
     minutes: f.id === 'lustrage-express' ? 180 : f.id === 'lustrage-finition' ? 300 : 420,
     online: true,
     exclusive: 'lustrage',
-    requires: REQUIRES[f.id]?.ids,
-    requiresNote: REQUIRES[f.id]?.note,
+    ...LUSTRAGE_RULE,
   })),
   { id: 'renovation-optiques', label: 'Rénovation des phares', short: 'Phares', from: OPTICS_PRICING.fromPrice, minutes: 60, online: true },
   { id: 'moto', label: 'Nettoyage moto', short: 'Moto', from: MOTO_PRICING.fromPrice, minutes: 90, online: true, solo: true },
