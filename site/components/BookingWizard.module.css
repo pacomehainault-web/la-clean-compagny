@@ -96,6 +96,37 @@
   color: var(--color-text-muted);
 }
 
+.sizeGroup {
+  margin-top: 18px;
+}
+
+.hint {
+  margin: -8px 0 16px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.card s {
+  color: var(--color-text-faint);
+}
+
+.card .cardLock {
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.requireNote {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--color-brand-blue-soft);
+  color: var(--color-blue-dark);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+
 .card .cardPromo {
   font-style: normal;
   font-size: 0.78rem;

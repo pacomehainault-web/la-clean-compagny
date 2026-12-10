@@ -3,7 +3,18 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import styles from './BookingWizard.module.css'
-import { CATALOG, QUICK_SIZES, priceFor, EXTERIOR_ADDON_LABEL } from '@/lib/catalog'
+import {
+  CATALOG,
+  QUICK_SIZES,
+  EXTERIOR_ADDON,
+  toggleSelection,
+  requiredBy,
+  startingPrice,
+  selectionLines,
+  selectionTotal,
+  selectionMinutes,
+  selectionLabel,
+} from '@/lib/catalog'
 import { fetchBusy, bookSlot, freeSlots, BOOKING_ERRORS, storedReferral, rememberReferral } from '@/lib/booking'
 import { attributionForLead } from '@/lib/attribution'
 import { trackBooking } from '@/lib/track'
@@ -17,7 +28,11 @@ const GROUPS = [
   { label: 'Moto', test: (c) => /moto/i.test(c.label) },
 ]
 
+// Au-delà, la base refuse le rendez-vous : trop long pour une seule journée.
+const MAX_MINUTES = 600
+
 const pad = (n) => String(n).padStart(2, '0')
+const duration = (m) => (m >= 60 ? `${Math.floor(m / 60)} h${m % 60 ? pad(m % 60) : ''}` : `${m} min`)
 const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const hhmm = (d) => `${d.getHours()}h${d.getMinutes() ? pad(d.getMinutes()) : ''}`
 // Sans décimales pour un montant rond, avec centimes sinon (ex. 22,50 €).
@@ -34,12 +49,21 @@ export default function BookingWizard() {
   const router = useRouter()
   const params = useSearchParams()
   const items = useMemo(() => CATALOG.filter((c) => c.online), [])
-  const initialService = items.find((c) => c.short.toLowerCase() === (params.get('prestation') || '').toLowerCase())?.label || ''
 
-  const [service, setService] = useState(initialService)
+  // Le client peut choisir plusieurs prestations pour le même rendez-vous.
+  // `sel.ids` = prestations retenues, `sel.auto` = celles ajoutées d'office
+  // parce qu'une autre les impose (ex. lavage extérieur avec le lustrage).
+  // Préremplissage par lien : ?prestation=Sortie de Concession (&exterieur=1
+  // pour ajouter le lavage extérieur à −50 %).
+  const [sel, setSel] = useState(() => {
+    const wanted = (params.get('prestation') || '').toLowerCase()
+    const first = items.find((c) => c.short.toLowerCase() === wanted)
+    let start = { ids: [], auto: [] }
+    if (first) start = toggleSelection(start, first.id)
+    if (first?.id === EXTERIOR_ADDON.formulaId && params.get('exterieur') === '1') start = toggleSelection(start, EXTERIOR_ADDON.id)
+    return start
+  })
   const [size, setSize] = useState(params.get('gabarit') || '')
-  // Lavage extérieur à −50 % : option réservée à la formule Sortie de Concession.
-  const [withExterior, setWithExterior] = useState(params.get('exterieur') === '1')
   const [busy, setBusy] = useState(null)
   const [day, setDay] = useState(null)
   const [slot, setSlot] = useState(null)
@@ -61,10 +85,12 @@ export default function BookingWizard() {
     loadBusy()
   }, [])
 
-  const item = items.find((c) => c.label === service)
-  const needsSize = Boolean(item?.prices)
-  const minutes = item?.minutes || 120
-  const sizes = QUICK_SIZES.filter((s) => (service === 'Nettoyage moto' ? s.id === 'moto' : s.id !== 'moto'))
+  const ids = sel.ids
+  const isMoto = ids.includes('moto')
+  const needsSize = items.some((c) => c.prices && ids.includes(c.id))
+  const minutes = ids.length ? selectionMinutes(ids) : 120
+  const tooLong = minutes > MAX_MINUTES
+  const sizes = QUICK_SIZES.filter((s) => (isMoto ? s.id === 'moto' : s.id !== 'moto'))
 
   const days = useMemo(() => {
     const out = []
@@ -82,18 +108,30 @@ export default function BookingWizard() {
   }, [busy, days, minutes])
 
   const daySlots = day && slotsByDay ? slotsByDay.get(isoDay(day)) || [] : []
-  const ready = service && (!needsSize || size)
+  const ready = ids.length > 0 && (!needsSize || size) && !tooLong
 
-  // Avantage de la formule (ex. lavage extérieur à −50 % avec Sortie de
-  // Concession) : proposé en option, jamais ajouté d'office. Quand il est coché,
-  // la prestation enregistrée est la formule + le lavage au prix remisé.
-  const addon = items.find((c) => c.label === service)?.addon
-  const addonOn = Boolean(addon && withExterior)
+  // Une ligne par prestation, au prix du gabarit choisi. Le lavage extérieur
+  // pris avec la Sortie de Concession est à −50 % (avantage de la formule).
+  const lines = selectionLines(ids, size)
+  const price = selectionTotal(lines)
+  const bookedService = selectionLabel(ids)
+  const promoOpen = ids.includes(EXTERIOR_ADDON.formulaId)
+  const addonOn = promoOpen && ids.includes(EXTERIOR_ADDON.id)
   const addonKey = size === 'utilitaire' ? 'grand-suv' : size
-  const addonPrice = addon ? addon.prices[addonKey] ?? addon.fromPrice : null
-  const addonFull = addon ? addon.fullPrices[addonKey] ?? addon.fromFull : null
-  const bookedService = addonOn ? EXTERIOR_ADDON_LABEL : service
-  const price = item ? priceFor(bookedService, size) : null
+  const addonPrice = EXTERIOR_ADDON.prices[addonKey] ?? EXTERIOR_ADDON.fromPrice
+  const addonFull = EXTERIOR_ADDON.fullPrices[addonKey] ?? EXTERIOR_ADDON.fromFull
+  // Rappel de la règle quand une prestation choisie en impose une autre.
+  const requireNote = items.find((c) => c.requiresNote && ids.includes(c.id))?.requiresNote
+
+  // Ajoute ou retire une prestation (les règles vivent dans lib/catalog.js :
+  // une seule prestation par famille, prestations obligatoires remises d'office).
+  function pick(id) {
+    const next = toggleSelection(sel, id)
+    setSel(next)
+    setSlot(null)
+    if (next.ids.includes('moto')) setSize('moto')
+    else if (size === 'moto') setSize('')
+  }
 
   function set(k, v) {
     setForm((f) => ({ ...f, [k]: v }))
@@ -141,8 +179,9 @@ export default function BookingWizard() {
       <ol className={styles.steps}>
         <li className={styles.step}>
           <h2>
-            <span>1</span> Votre prestation
+            <span>1</span> Vos prestations
           </h2>
+          <p className={styles.hint}>Vous pouvez en choisir plusieurs : tout est fait dans le même rendez-vous.</p>
           {GROUPS.map((g) => {
             const list = items.filter(g.test)
             if (!list.length) return null
@@ -151,30 +190,30 @@ export default function BookingWizard() {
                 <p className={styles.groupLabel}>{g.label}</p>
                 <div className={styles.cards}>
                   {list.map((c) => {
-                    const p = priceFor(c.label, size)
+                    const on = ids.includes(c.id)
+                    const from = startingPrice(c, size)
+                    const promo = promoOpen && c.id === EXTERIOR_ADDON.id
+                    const lockedBy = on ? requiredBy(ids, c.id) : []
                     return (
-                      <button
-                        type="button"
-                        key={c.label}
-                        className={`${styles.card} ${service === c.label ? styles.on : ''}`}
-                        onClick={() => {
-                          setService(c.label)
-                          setSlot(null)
-                          if (c.label === 'Nettoyage moto') setSize('moto')
-                          else if (size === 'moto') setSize('')
-                        }}
-                        aria-pressed={service === c.label}
-                      >
-                        <strong>{c.short}</strong>
+                      <button type="button" key={c.id} className={`${styles.card} ${on ? styles.on : ''}`} onClick={() => pick(c.id)} aria-pressed={on}>
+                        <strong>
+                          {on && <span aria-hidden="true">✓ </span>}
+                          {c.short}
+                        </strong>
                         <span>
-                          dès {c.prices && size ? euros(p) : euros(c.from || Math.min(...Object.values(c.prices || { a: 0 })))} ·{' '}
-                          {c.minutes >= 60 ? `${Math.floor(c.minutes / 60)} h${c.minutes % 60 ? pad(c.minutes % 60) : ''}` : `${c.minutes} min`}
+                          dès {promo ? euros(addonPrice) : euros(from)} {promo && <s>{euros(from)}</s>} · {duration(c.minutes)}
                         </span>
-                        {c.addon && (
+                        {promo && (
                           <em className={styles.cardPromo}>
-                            🎁 {c.addon.name} à −{c.addon.percent} %
+                            🎁 −{EXTERIOR_ADDON.percent} % avec {EXTERIOR_ADDON.formulaName}
                           </em>
                         )}
+                        {!promoOpen && c.id === EXTERIOR_ADDON.formulaId && (
+                          <em className={styles.cardPromo}>
+                            🎁 {EXTERIOR_ADDON.name} à −{EXTERIOR_ADDON.percent} %
+                          </em>
+                        )}
+                        {lockedBy.length > 0 && <em className={styles.cardLock}>🔒 Obligatoire avec {lockedBy.join(', ')}</em>}
                       </button>
                     )
                   })}
@@ -182,8 +221,9 @@ export default function BookingWizard() {
               </div>
             )
           })}
+          {requireNote && <p className={styles.requireNote}>{requireNote}</p>}
           {needsSize && (
-            <>
+            <div className={styles.sizeGroup}>
               <p className={styles.groupLabel}>Votre véhicule</p>
               <div className={styles.chips}>
                 {sizes.map((s) => (
@@ -192,19 +232,19 @@ export default function BookingWizard() {
                   </button>
                 ))}
               </div>
-            </>
+            </div>
           )}
-          {addon && (
-            <button type="button" className={`${styles.addon} ${addonOn ? styles.on : ''}`} onClick={() => setWithExterior((v) => !v)} aria-pressed={addonOn}>
-              <span className={styles.addonBadge}>🎁 Votre avantage {item.short}</span>
+          {promoOpen && (
+            <button type="button" className={`${styles.addon} ${addonOn ? styles.on : ''}`} onClick={() => pick(EXTERIOR_ADDON.id)} aria-pressed={addonOn}>
+              <span className={styles.addonBadge}>🎁 Votre avantage {EXTERIOR_ADDON.formulaName}</span>
               <strong>
-                {addon.name} à −{addon.percent} %
+                {EXTERIOR_ADDON.name} à −{EXTERIOR_ADDON.percent} %
               </strong>
               <span className={styles.addonPrice}>
                 dès <b>{euros(addonPrice)}</b> <s>{euros(addonFull)}</s> · vous économisez {euros(addonFull - addonPrice)}
               </span>
               <span>
-                {addon.includesText}. Offre réservée à la formule {item.short}.
+                {EXTERIOR_ADDON.includesText}. Offre réservée à la formule {EXTERIOR_ADDON.formulaName}.
               </span>
               <span className={styles.addonAction}>{addonOn ? '✓ Ajouté à ma réservation' : '+ Ajouter à ma réservation'}</span>
             </button>
@@ -215,8 +255,13 @@ export default function BookingWizard() {
           <h2>
             <span>2</span> Le jour et l&apos;heure
           </h2>
-          {!ready ? (
-            <p className={styles.muted}>Choisissez d&apos;abord la prestation{needsSize ? ' et le véhicule' : ''}.</p>
+          {tooLong ? (
+            <p className={styles.muted}>
+              Ces prestations représentent environ {duration(minutes)} de travail, plus qu&apos;une journée : appelez Enzo au{' '}
+              <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> pour les organiser sur deux rendez-vous, ou retirez une prestation.
+            </p>
+          ) : !ready ? (
+            <p className={styles.muted}>Choisissez d&apos;abord vos prestations{needsSize ? ' et le véhicule' : ''}.</p>
           ) : !slotsByDay ? (
             <p className={styles.muted}>Chargement des disponibilités…</p>
           ) : (
@@ -322,16 +367,25 @@ export default function BookingWizard() {
       <aside className={styles.summary} aria-live="polite">
         <p className={styles.sumTitle}>Votre réservation</p>
         <dl>
-          <div>
-            <dt>Prestation</dt>
-            <dd>{item ? item.short : '—'}</dd>
-          </div>
-          {addonOn && (
+          {lines.length === 0 && (
             <div>
-              <dt>Votre avantage</dt>
-              <dd>
-                {addon.name} à −{addon.percent} %
-              </dd>
+              <dt>Prestations</dt>
+              <dd>—</dd>
+            </div>
+          )}
+          {lines.map((l) => (
+            <div key={l.id}>
+              <dt>
+                {l.short}
+                {l.discount > 0 && ` (−${l.discount} %)`}
+              </dt>
+              <dd>{l.price === null ? 'selon le véhicule' : euros(l.price)}</dd>
+            </div>
+          ))}
+          {lines.length > 0 && (
+            <div>
+              <dt>Durée prévue</dt>
+              <dd>{duration(minutes)}</dd>
             </div>
           )}
           <div>
@@ -340,7 +394,7 @@ export default function BookingWizard() {
           </div>
           <div>
             <dt>À partir de</dt>
-            <dd>{price ? euros(price) : item ? (needsSize ? 'selon le véhicule' : 'sur place') : '—'}</dd>
+            <dd>{price !== null ? euros(price) : lines.length ? 'selon le véhicule' : '—'}</dd>
           </div>
         </dl>
         <p className={styles.sumNote}>Prix de départ, confirmé selon l&apos;état du véhicule · déplacement compris · paiement après la prestation · annulation gratuite en nous prévenant.</p>

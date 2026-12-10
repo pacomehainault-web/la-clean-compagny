@@ -52,6 +52,14 @@ export const FORMULAS = [
   },
 ]
 
+// Règle d'Enzo : tous les lustrages (minute, classique, finition, polissage)
+// imposent un lavage extérieur, impossible de lustrer une carrosserie qui n'a
+// pas été lavée. Le lavage est ajouté d'office à la réservation en ligne
+// (lib/catalog.js) comme au configurateur de devis (QuoteWizard).
+export const LUSTRAGE_REQUIRES = ['lavage-exterieur']
+export const LUSTRAGE_REQUIRES_NOTE =
+  'Pour assurer une prestation dans les meilleures conditions et garantir un résultat optimal, le lavage extérieur est obligatoire avec tout lustrage : il est ajouté automatiquement.'
+
 // Prestations complémentaires. La plupart ont un tarif de départ (palier Citadine
 // de la grille tarifaire, cf. lib/data/pricing.js) ; celles qui n'ont pas
 // d'équivalent dans la nouvelle grille (céramique, nettoyage moteur) restent sur devis.
@@ -78,6 +86,8 @@ export const COMPLEMENTARY_SERVICES = [
     description:
       'Correction de peinture pour effacer hologrammes, micro-rayures et ternissures et redonner sa profondeur à la carrosserie.',
     category: 'exterieur',
+    requires: LUSTRAGE_REQUIRES,
+    requiresNote: LUSTRAGE_REQUIRES_NOTE,
   },
   {
     id: 'lustrage-classique',
@@ -87,11 +97,8 @@ export const COMPLEMENTARY_SERVICES = [
     description:
       "Finition brillance sans correction agressive, pour raviver l'éclat de la peinture entre deux polissages.",
     category: 'exterieur',
-    // Le lavage extérieur est un prérequis technique : impossible de lustrer
-    // une carrosserie qui n'a pas été lavée. Voir QuoteWizard → applyServiceDependencies.
-    requires: ['lavage-exterieur'],
-    requiresNote:
-      'Pour assurer une prestation dans les meilleures conditions et garantir un résultat optimal, le lavage extérieur est obligatoirement inclus avec le lustrage.',
+    requires: LUSTRAGE_REQUIRES,
+    requiresNote: LUSTRAGE_REQUIRES_NOTE,
   },
   {
     id: 'lustrage-minute',
@@ -100,6 +107,8 @@ export const COMPLEMENTARY_SERVICES = [
     description:
       "Notre prestation phare : une finition brillance express qui ravive la peinture et sublime chaque reflet, sans les heures d'un lustrage complet.",
     category: 'exterieur',
+    requires: LUSTRAGE_REQUIRES,
+    requiresNote: LUSTRAGE_REQUIRES_NOTE,
   },
   {
     id: 'decontamination',
