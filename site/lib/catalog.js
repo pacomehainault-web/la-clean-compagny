@@ -12,6 +12,7 @@ import {
   MOTO_PRICING,
   OPTICS_PRICING,
 } from '@/lib/data/pricing'
+import { COMPLEMENTARY_SERVICES } from '@/lib/data/services'
 
 export const WORK_START = 8
 export const WORK_END = 19
@@ -30,12 +31,17 @@ const priceKey = (size) => (size === 'utilitaire' ? 'grand-suv' : size)
 
 // Avantage Sortie de Concession : le lavage extérieur à −50 %, en option, et
 // uniquement avec cette formule (cf. EXTERIOR_PROMO dans lib/data/pricing.js).
-// À la réservation, le client coche l'option : la prestation enregistrée
-// devient alors EXTERIOR_ADDON_LABEL, au prix formule + lavage remisé.
+// Quand le client prend les deux, la prestation enregistrée porte ce libellé.
 const PROMO_FORMULA = FORMULAS_PRICING.find((f) => f.id === EXTERIOR_PROMO.formulaId)
 const PROMO_EXTERIOR = EXTERIOR_PRICING.find((f) => f.id === EXTERIOR_PROMO.serviceId)
-export const EXTERIOR_ADDON_LABEL = `Nettoyage intérieur – ${PROMO_FORMULA.name} + ${PROMO_EXTERIOR.name} (−${EXTERIOR_PROMO.percent} %)`
+const PROMO_SUFFIX = ` (−${EXTERIOR_PROMO.percent} %)`
+export const EXTERIOR_ADDON_LABEL = `Nettoyage intérieur – ${PROMO_FORMULA.name} + ${PROMO_EXTERIOR.name}${PROMO_SUFFIX}`
+
+// Données de l'encart « Votre avantage » de la réservation en ligne.
 export const EXTERIOR_ADDON = {
+  id: PROMO_EXTERIOR.id,
+  formulaId: PROMO_FORMULA.id,
+  formulaName: PROMO_FORMULA.name,
   name: PROMO_EXTERIOR.name,
   percent: EXTERIOR_PROMO.percent,
   includesText: PROMO_EXTERIOR.includes.join(' · '),
@@ -46,21 +52,36 @@ export const EXTERIOR_ADDON = {
   fromPrice: Math.min(...Object.values(EXTERIOR_PROMO_PRICES)),
 }
 
+// Prestations qui en obligent une autre (ex. le lustrage impose le lavage
+// extérieur) : la règle vit dans lib/data/services.js (champ `requires`), la
+// même que celle du configurateur de devis. Clé = id de la grille tarifaire.
+const REQUIRES = Object.fromEntries(
+  COMPLEMENTARY_SERVICES.filter((s) => s.requires).map((s) => [s.pricingRef || s.id, { ids: s.requires, note: s.requiresNote }])
+)
+
 // minutes = durée habituelle sur place ; online = réservable en ligne.
+// Pour la réservation en ligne, où le client peut choisir plusieurs prestations :
+// - exclusive : une seule prestation par famille (les niveaux d'une même
+//   prestation se remplacent : 2 formules habitacle, 3 lavages, 3 lustrages) ;
+// - covers : prestations déjà contenues dans celle-ci (un lavage approfondi
+//   contient le lavage extérieur) ;
+// - requires / requiresNote : prestations obligatoires avec celle-ci ;
+// - solo : ne se combine avec rien (la moto est un autre véhicule).
 export const CATALOG = [
   ...FORMULAS_PRICING.map((f) => ({
+    id: f.id,
     label: `Nettoyage intérieur – ${f.name}`,
     short: f.name,
     prices: f.prices,
     minutes: f.id === 'sortie-concession' ? 240 : 150,
     online: true,
-    // Option à −50 % proposée à la réservation avec cette formule.
-    addon: f.id === EXTERIOR_PROMO.formulaId ? EXTERIOR_ADDON : undefined,
+    exclusive: 'formule',
   })),
   // Sortie de Concession + lavage extérieur à −50 % : pas une carte à part sur
-  // la réservation en ligne (c'est l'option de la formule), mais une prestation
-  // à part entière pour l'espace équipe (prix, planning, checklist).
+  // la réservation en ligne (le client coche les deux), mais une prestation à
+  // part entière pour l'espace équipe (prix, planning, checklist).
   {
+    id: 'sortie-concession-exterieur',
     label: EXTERIOR_ADDON_LABEL,
     short: 'Sortie de Concession + ext. −50 %',
     prices: Object.fromEntries(
@@ -70,25 +91,141 @@ export const CATALOG = [
     online: false,
   },
   ...EXTERIOR_PRICING.map((f) => ({
+    id: f.id,
     label: f.name,
     short: { 'lavage-exterieur': 'Lavage ext.', 'lavage-exterieur-approfondi': 'Ext. approfondi', 'decontamination-complete': 'Décontamination' }[f.id] || f.name,
     prices: f.prices,
     minutes: f.id === 'lavage-exterieur' ? 60 : 120,
     online: true,
+    exclusive: 'exterieur',
+    covers: f.id === 'lavage-exterieur' ? undefined : ['lavage-exterieur'],
   })),
-  { label: 'Lustrage minute', short: 'Lustrage minute', from: LUSTRAGE_MINUTE_HIGHLIGHT.fromPrice, minutes: 60, online: true },
+  { id: 'lustrage-minute', label: 'Lustrage minute', short: 'Lustrage minute', from: LUSTRAGE_MINUTE_HIGHLIGHT.fromPrice, minutes: 60, online: true },
   ...CORRECTION_PRICING.map((f) => ({
+    id: f.id,
     label: f.name,
     short: f.name,
     prices: f.prices,
     minutes: f.id === 'lustrage-express' ? 180 : f.id === 'lustrage-finition' ? 300 : 420,
     online: true,
+    exclusive: 'lustrage',
+    requires: REQUIRES[f.id]?.ids,
+    requiresNote: REQUIRES[f.id]?.note,
   })),
-  { label: 'Rénovation des phares', short: 'Phares', from: OPTICS_PRICING.fromPrice, minutes: 60, online: true },
-  { label: 'Nettoyage moto', short: 'Moto', from: MOTO_PRICING.fromPrice, minutes: 90, online: true },
-  { label: 'Canapé, matelas, tapis', short: 'Canapé / tissus', minutes: 150, online: false },
-  { label: 'Flotte / professionnel', short: 'Pro / flotte', minutes: 240, online: false },
+  { id: 'renovation-optiques', label: 'Rénovation des phares', short: 'Phares', from: OPTICS_PRICING.fromPrice, minutes: 60, online: true },
+  { id: 'moto', label: 'Nettoyage moto', short: 'Moto', from: MOTO_PRICING.fromPrice, minutes: 90, online: true, solo: true },
+  { id: 'canape', label: 'Canapé, matelas, tapis', short: 'Canapé / tissus', minutes: 150, online: false },
+  { id: 'pro', label: 'Flotte / professionnel', short: 'Pro / flotte', minutes: 240, online: false },
 ]
+
+// ---------------------------------------------------------------------------
+// Réservation en ligne : plusieurs prestations dans le même rendez-vous.
+// `ids` = liste des id de CATALOG choisis par le client.
+// ---------------------------------------------------------------------------
+const catalogById = (id) => CATALOG.find((c) => c.id === id)
+const catalogOrder = (ids) => CATALOG.filter((c) => ids.includes(c.id)).map((c) => c.id)
+
+// Une prestation obligatoire est satisfaite si elle est choisie, ou si une
+// prestation choisie la contient déjà (ex. lavage approfondi → lavage extérieur).
+const isCovered = (ids, requiredId) => ids.some((id) => id === requiredId || catalogById(id)?.covers?.includes(requiredId))
+
+// Ajoute les prestations rendues obligatoires par la sélection.
+function withRequired(ids) {
+  const next = [...ids]
+  ids.forEach((id) => {
+    ;(catalogById(id)?.requires || []).forEach((requiredId) => {
+      if (!isCovered(next, requiredId)) next.push(requiredId)
+    })
+  })
+  return catalogOrder(next)
+}
+
+// Noms des prestations choisies qui rendent `id` obligatoire (vide si aucune).
+export function requiredBy(ids, id) {
+  return ids
+    .map(catalogById)
+    .filter((c) => c?.requires?.includes(id))
+    .map((c) => c.short)
+}
+
+// Clic sur une prestation : l'ajoute ou la retire, remplace la prestation de la
+// même famille (exclusive), et remet les prestations obligatoires. Une
+// prestation obligatoire ne peut donc pas être retirée tant que celle qui
+// l'impose est choisie.
+export function toggleService(ids, id) {
+  const item = catalogById(id)
+  if (!item) return ids
+  if (ids.includes(id)) return withRequired(ids.filter((x) => x !== id))
+  const kept = item.solo
+    ? []
+    : ids.filter((x) => {
+        const other = catalogById(x)
+        return other && !other.solo && !(item.exclusive && other.exclusive === item.exclusive)
+      })
+  return withRequired([...kept, id])
+}
+
+// État de la sélection côté réservation : `ids` (prestations retenues) et
+// `auto` (celles ajoutées d'office parce qu'une autre les impose). Une
+// prestation ajoutée d'office repart toute seule quand plus rien ne l'impose :
+// le client ne paie jamais une prestation qu'il n'a pas choisie.
+export function toggleSelection(state, id) {
+  // Prestation obligatoire : le clic ne la retire pas.
+  if (state.ids.includes(id) && requiredBy(state.ids, id).length > 0) return state
+  const picked = toggleService(state.ids, id)
+  const added = picked.filter((x) => x !== id && !state.ids.includes(x))
+  const auto = [...state.auto.filter((x) => x !== id && picked.includes(x)), ...added]
+  const ids = picked.filter((x) => !auto.includes(x) || requiredBy(picked, x).length > 0)
+  return { ids, auto: auto.filter((x) => ids.includes(x)) }
+}
+
+// Premier prix d'une prestation : celui du gabarit choisi, sinon le plus bas.
+export function startingPrice(item, size) {
+  if (!item.prices) return item.from ?? null
+  return item.prices[priceKey(size)] ?? Math.min(...Object.values(item.prices))
+}
+
+// La remise s'applique au lavage extérieur pris avec la Sortie de Concession.
+const hasPromo = (ids, id) => id === EXTERIOR_PROMO.serviceId && ids.includes(EXTERIOR_PROMO.formulaId) && ids.includes(id)
+
+// Détail de la sélection pour un gabarit : une ligne par prestation, avec son
+// prix (null tant que le gabarit manque) et, si remisée, son prix plein.
+export function selectionLines(ids, size) {
+  return catalogOrder(ids).map((id) => {
+    const item = catalogById(id)
+    const full = item.prices ? item.prices[priceKey(size)] ?? null : item.from ?? null
+    const discount = hasPromo(ids, id) ? EXTERIOR_PROMO.percent : 0
+    return {
+      id,
+      short: item.short,
+      fullPrice: full,
+      price: full === null ? null : (full * (100 - discount)) / 100,
+      discount,
+    }
+  })
+}
+
+// Total de la sélection (null tant qu'un prix dépend du gabarit non choisi).
+export function selectionTotal(lines) {
+  if (!lines.length || lines.some((l) => l.price === null)) return null
+  return lines.reduce((sum, l) => sum + l.price, 0)
+}
+
+// Durée du rendez-vous : somme des durées. Le lavage extérieur pris avec la
+// Sortie de Concession n'ajoute pas de temps (les 4 h de la formule le
+// comptaient déjà quand il était inclus).
+export function selectionMinutes(ids) {
+  return catalogOrder(ids).reduce((sum, id) => sum + (hasPromo(ids, id) ? 0 : catalogById(id).minutes), 0)
+}
+
+// Libellé enregistré pour le rendez-vous (120 caractères max en base) : les
+// noms complets tant que ça tient, sinon les noms courts.
+export function selectionLabel(ids) {
+  const ordered = catalogOrder(ids)
+  const join = (key) => ordered.map((id) => `${catalogById(id)[key]}${hasPromo(ids, id) ? PROMO_SUFFIX : ''}`).join(' + ')
+  const full = join('label')
+  return full.length <= 120 ? full : join('short')
+}
 
 export function catalogItem(service) {
   if (!service) return null
@@ -114,17 +251,31 @@ export function defaultMinutes(service) {
 }
 
 // Famille de prestation : sert aux checklists, aux relances, à la météo et au stock.
-export function serviceFamily(service) {
-  const s = (service || '').toLowerCase()
+function singleFamily(s) {
   if (/canap|matelas|tapis|tissu/.test(s)) return 'canape'
   if (/phare|optique/.test(s)) return 'phares'
   if (/moto/.test(s)) return 'moto'
   if (/c[ée]ramique/.test(s)) return 'ceramique'
   if (/lustrage|polissage|correction/.test(s)) return 'lustrage'
-  if (/int[ée]rieur \+ ext|concession \+ lavage ext|complet/.test(s)) return 'complet'
+  if (/int[ée]rieur \+ ext|complet/.test(s)) return 'complet'
   if (/int[ée]rieur|propre|concession|ozone/.test(s)) return 'interieur'
   if (/ext|lavage|d[ée]contamination/.test(s)) return 'exterieur'
   return 'autre'
+}
+
+// Plusieurs prestations dans le même rendez-vous (« A + B », réservation en
+// ligne) : intérieur + n'importe quel travail dehors = « complet » ; sinon la
+// famille la plus exigeante l'emporte (un lustrage contient son lavage).
+const FAMILY_PRIORITY = ['complet', 'ceramique', 'lustrage', 'exterieur', 'phares', 'moto', 'canape', 'interieur']
+export function serviceFamily(service) {
+  const s = (service || '').toLowerCase()
+  const whole = singleFamily(s)
+  const parts = s.split(' + ')
+  if (parts.length < 2 || whole === 'complet') return whole
+  const families = [...new Set(parts.map(singleFamily))]
+  const outdoor = families.some((f) => ['exterieur', 'lustrage', 'ceramique', 'phares'].includes(f))
+  if (families.includes('interieur') && outdoor) return 'complet'
+  return FAMILY_PRIORITY.find((f) => families.includes(f)) || whole
 }
 
 // Les prestations qui se font dehors et craignent la pluie.
