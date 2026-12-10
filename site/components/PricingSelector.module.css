@@ -98,6 +98,44 @@
   font-size: 1.3rem;
 }
 
+/* Avantage Sortie de Concession : lavage extérieur à −50 % */
+.promoBox {
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: var(--color-brand-blue-soft);
+  border: 1px dashed var(--color-brand-blue);
+}
+
+.promoBoxTitle {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand-blue-dark);
+}
+
+.promoBoxLine {
+  margin-top: 4px;
+  font-size: 0.98rem;
+  line-height: 1.5;
+}
+
+.promoBoxLine strong {
+  font-size: 1.15rem;
+  color: var(--color-brand-blue-dark);
+}
+
+.promoBoxLine s {
+  color: var(--color-text-faint);
+}
+
+.promoBoxSave {
+  margin-top: 2px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-success);
+}
+
 .price {
   display: flex;
   align-items: baseline;

@@ -96,6 +96,77 @@
   color: var(--color-text-muted);
 }
 
+.card .cardPromo {
+  font-style: normal;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--color-brand-blue-dark);
+}
+
+/* Avantage Sortie de Concession : lavage extérieur à −50 %, en option */
+.addon {
+  display: grid;
+  gap: 6px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 16px 18px;
+  text-align: left;
+  border-radius: var(--radius-md);
+  border: 1.5px dashed var(--color-brand-blue);
+  background: var(--color-brand-blue-soft);
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.2s var(--ease);
+}
+
+.addon:hover {
+  transform: translateY(-1px);
+}
+
+.addon strong {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+}
+
+.addon span {
+  font-size: 0.86rem;
+  color: var(--color-text-muted);
+}
+
+.addon .addonBadge {
+  justify-self: start;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--gradient-cta);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.addon .addonPrice {
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.addon .addonPrice b {
+  font-size: 1.15rem;
+  color: var(--color-brand-blue-dark);
+}
+
+.addon .addonPrice s {
+  color: var(--color-text-faint);
+}
+
+.addon .addonAction {
+  justify-self: start;
+  margin-top: 4px;
+  font-weight: 700;
+  color: var(--color-brand-blue-dark);
+}
+
+.addon.on {
+  border-style: solid;
+}
+
 .card:hover {
   transform: translateY(-1px);
   border-color: var(--color-text-faint);

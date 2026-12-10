@@ -26,7 +26,7 @@ export function GET() {
     `- Nom parfois écrit « La Clean Company » : il s'agit de la même entreprise.`,
     '',
     '## Formules et tarifs (prix de départ, selon le gabarit du véhicule)',
-    ...FORMULAS.map((f) => `- ${f.name} : ${price(f.basePrice)}${f.duration ? `, durée ${f.duration}` : ''}. ${f.tagline || ''}`.trim()),
+    ...FORMULAS.map((f) => `- ${f.name} : ${price(f.basePrice)}${f.duration ? `, durée ${f.duration}` : ''}. ${f.tagline || ''}${f.promo ? `. Avantage réservé à cette formule : ${f.promo.toLowerCase()} (${f.promoDetail})` : ''}`.trim()),
     ...[...COMPLEMENTARY_SERVICES, OPTICS_RENOVATION, OZONE_TREATMENT].map((s) => `- ${s.name} : ${price(s.basePrice)}`),
     '',
     '## Pages principales',

@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import styles from './BookingWizard.module.css'
-import { CATALOG, QUICK_SIZES, priceFor } from '@/lib/catalog'
+import { CATALOG, QUICK_SIZES, priceFor, EXTERIOR_ADDON_LABEL } from '@/lib/catalog'
 import { fetchBusy, bookSlot, freeSlots, BOOKING_ERRORS, storedReferral, rememberReferral } from '@/lib/booking'
 import { attributionForLead } from '@/lib/attribution'
 import { trackBooking } from '@/lib/track'
@@ -20,7 +20,9 @@ const GROUPS = [
 const pad = (n) => String(n).padStart(2, '0')
 const isoDay = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`
 const hhmm = (d) => `${d.getHours()}h${d.getMinutes() ? pad(d.getMinutes()) : ''}`
-const euros = (n) => new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 }).format(n)
+// Sans décimales pour un montant rond, avec centimes sinon (ex. 22,50 €).
+const euros = (n) =>
+  new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'EUR', minimumFractionDigits: Number.isInteger(n) ? 0 : 2, maximumFractionDigits: 2 }).format(n)
 
 function startOfDay(d = new Date()) {
   const x = new Date(d)
@@ -36,6 +38,8 @@ export default function BookingWizard() {
 
   const [service, setService] = useState(initialService)
   const [size, setSize] = useState(params.get('gabarit') || '')
+  // Lavage extérieur à −50 % : option réservée à la formule Sortie de Concession.
+  const [withExterior, setWithExterior] = useState(params.get('exterieur') === '1')
   const [busy, setBusy] = useState(null)
   const [day, setDay] = useState(null)
   const [slot, setSlot] = useState(null)
@@ -60,7 +64,6 @@ export default function BookingWizard() {
   const item = items.find((c) => c.label === service)
   const needsSize = Boolean(item?.prices)
   const minutes = item?.minutes || 120
-  const price = item ? priceFor(service, size) : null
   const sizes = QUICK_SIZES.filter((s) => (service === 'Nettoyage moto' ? s.id === 'moto' : s.id !== 'moto'))
 
   const days = useMemo(() => {
@@ -81,6 +84,17 @@ export default function BookingWizard() {
   const daySlots = day && slotsByDay ? slotsByDay.get(isoDay(day)) || [] : []
   const ready = service && (!needsSize || size)
 
+  // Avantage de la formule (ex. lavage extérieur à −50 % avec Sortie de
+  // Concession) : proposé en option, jamais ajouté d'office. Quand il est coché,
+  // la prestation enregistrée est la formule + le lavage au prix remisé.
+  const addon = items.find((c) => c.label === service)?.addon
+  const addonOn = Boolean(addon && withExterior)
+  const addonKey = size === 'utilitaire' ? 'grand-suv' : size
+  const addonPrice = addon ? addon.prices[addonKey] ?? addon.fromPrice : null
+  const addonFull = addon ? addon.fullPrices[addonKey] ?? addon.fromFull : null
+  const bookedService = addonOn ? EXTERIOR_ADDON_LABEL : service
+  const price = item ? priceFor(bookedService, size) : null
+
   function set(k, v) {
     setForm((f) => ({ ...f, [k]: v }))
   }
@@ -95,7 +109,7 @@ export default function BookingWizard() {
         p_first_name: form.name.trim(),
         p_phone: form.phone.trim(),
         p_email: form.email.trim() || null,
-        p_service: service,
+        p_service: bookedService,
         p_vehicle_size: size || null,
         p_vehicle: form.vehicle.trim() || null,
         p_address: form.address.trim(),
@@ -108,7 +122,7 @@ export default function BookingWizard() {
         p_attribution: attributionForLead(),
         p_consent: Boolean(form.consent),
       })
-      trackBooking({ service, price })
+      trackBooking({ service: bookedService, price })
       setState('done')
       router.push(`/suivi/${token}?nouveau=1`)
     } catch (err) {
@@ -156,6 +170,11 @@ export default function BookingWizard() {
                           dès {c.prices && size ? euros(p) : euros(c.from || Math.min(...Object.values(c.prices || { a: 0 })))} ·{' '}
                           {c.minutes >= 60 ? `${Math.floor(c.minutes / 60)} h${c.minutes % 60 ? pad(c.minutes % 60) : ''}` : `${c.minutes} min`}
                         </span>
+                        {c.addon && (
+                          <em className={styles.cardPromo}>
+                            🎁 {c.addon.name} à −{c.addon.percent} %
+                          </em>
+                        )}
                       </button>
                     )
                   })}
@@ -174,6 +193,21 @@ export default function BookingWizard() {
                 ))}
               </div>
             </>
+          )}
+          {addon && (
+            <button type="button" className={`${styles.addon} ${addonOn ? styles.on : ''}`} onClick={() => setWithExterior((v) => !v)} aria-pressed={addonOn}>
+              <span className={styles.addonBadge}>🎁 Votre avantage {item.short}</span>
+              <strong>
+                {addon.name} à −{addon.percent} %
+              </strong>
+              <span className={styles.addonPrice}>
+                dès <b>{euros(addonPrice)}</b> <s>{euros(addonFull)}</s> · vous économisez {euros(addonFull - addonPrice)}
+              </span>
+              <span>
+                {addon.includesText}. Offre réservée à la formule {item.short}.
+              </span>
+              <span className={styles.addonAction}>{addonOn ? '✓ Ajouté à ma réservation' : '+ Ajouter à ma réservation'}</span>
+            </button>
           )}
         </li>
 
@@ -292,6 +326,14 @@ export default function BookingWizard() {
             <dt>Prestation</dt>
             <dd>{item ? item.short : '—'}</dd>
           </div>
+          {addonOn && (
+            <div>
+              <dt>Votre avantage</dt>
+              <dd>
+                {addon.name} à −{addon.percent} %
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Créneau</dt>
             <dd>{slot ? `${slot.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à ${hhmm(slot)}` : '—'}</dd>

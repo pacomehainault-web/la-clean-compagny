@@ -5,6 +5,8 @@
 import {
   FORMULAS_PRICING,
   EXTERIOR_PRICING,
+  EXTERIOR_PROMO,
+  EXTERIOR_PROMO_PRICES,
   CORRECTION_PRICING,
   LUSTRAGE_MINUTE_HIGHLIGHT,
   MOTO_PRICING,
@@ -26,6 +28,24 @@ export const QUICK_SIZES = [
 
 const priceKey = (size) => (size === 'utilitaire' ? 'grand-suv' : size)
 
+// Avantage Sortie de Concession : le lavage extérieur à −50 %, en option, et
+// uniquement avec cette formule (cf. EXTERIOR_PROMO dans lib/data/pricing.js).
+// À la réservation, le client coche l'option : la prestation enregistrée
+// devient alors EXTERIOR_ADDON_LABEL, au prix formule + lavage remisé.
+const PROMO_FORMULA = FORMULAS_PRICING.find((f) => f.id === EXTERIOR_PROMO.formulaId)
+const PROMO_EXTERIOR = EXTERIOR_PRICING.find((f) => f.id === EXTERIOR_PROMO.serviceId)
+export const EXTERIOR_ADDON_LABEL = `Nettoyage intérieur – ${PROMO_FORMULA.name} + ${PROMO_EXTERIOR.name} (−${EXTERIOR_PROMO.percent} %)`
+export const EXTERIOR_ADDON = {
+  name: PROMO_EXTERIOR.name,
+  percent: EXTERIOR_PROMO.percent,
+  includesText: PROMO_EXTERIOR.includes.join(' · '),
+  fullPrices: PROMO_EXTERIOR.prices,
+  prices: EXTERIOR_PROMO_PRICES,
+  // Premiers prix, affichés tant que le gabarit n'est pas choisi.
+  fromFull: Math.min(...Object.values(PROMO_EXTERIOR.prices)),
+  fromPrice: Math.min(...Object.values(EXTERIOR_PROMO_PRICES)),
+}
+
 // minutes = durée habituelle sur place ; online = réservable en ligne.
 export const CATALOG = [
   ...FORMULAS_PRICING.map((f) => ({
@@ -34,7 +54,21 @@ export const CATALOG = [
     prices: f.prices,
     minutes: f.id === 'sortie-concession' ? 240 : 150,
     online: true,
+    // Option à −50 % proposée à la réservation avec cette formule.
+    addon: f.id === EXTERIOR_PROMO.formulaId ? EXTERIOR_ADDON : undefined,
   })),
+  // Sortie de Concession + lavage extérieur à −50 % : pas une carte à part sur
+  // la réservation en ligne (c'est l'option de la formule), mais une prestation
+  // à part entière pour l'espace équipe (prix, planning, checklist).
+  {
+    label: EXTERIOR_ADDON_LABEL,
+    short: 'Sortie de Concession + ext. −50 %',
+    prices: Object.fromEntries(
+      Object.entries(PROMO_FORMULA.prices).map(([tier, price]) => [tier, price + EXTERIOR_PROMO_PRICES[tier]])
+    ),
+    minutes: 240,
+    online: false,
+  },
   ...EXTERIOR_PRICING.map((f) => ({
     label: f.name,
     short: { 'lavage-exterieur': 'Lavage ext.', 'lavage-exterieur-approfondi': 'Ext. approfondi', 'decontamination-complete': 'Décontamination' }[f.id] || f.name,
@@ -87,7 +121,7 @@ export function serviceFamily(service) {
   if (/moto/.test(s)) return 'moto'
   if (/c[ée]ramique/.test(s)) return 'ceramique'
   if (/lustrage|polissage|correction/.test(s)) return 'lustrage'
-  if (/int[ée]rieur \+ ext|complet/.test(s)) return 'complet'
+  if (/int[ée]rieur \+ ext|concession \+ lavage ext|complet/.test(s)) return 'complet'
   if (/int[ée]rieur|propre|concession|ozone/.test(s)) return 'interieur'
   if (/ext|lavage|d[ée]contamination/.test(s)) return 'exterieur'
   return 'autre'

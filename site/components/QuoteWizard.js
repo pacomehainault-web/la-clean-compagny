@@ -7,7 +7,7 @@ import styles from './QuoteWizard.module.css'
 import { VEHICLE_ICONS, IconCheck, IconArrowRight, IconWhatsapp, IconMail, IconUpload, IconClose } from './Icons'
 import { VEHICLE_TYPES } from '@/lib/data/vehicles'
 import { FORMULAS, COMPLEMENTARY_SERVICES, OPTICS_RENOVATION, OZONE_TREATMENT } from '@/lib/data/services'
-import { VEHICLE_TYPE_TO_TIER, MOTO_PRICING, hasPriceGrid, getExactPrice } from '@/lib/data/pricing'
+import { VEHICLE_TYPE_TO_TIER, MOTO_PRICING, hasPriceGrid, getExactPrice, formatEuro } from '@/lib/data/pricing'
 import { whatsappLink } from '@/lib/constants'
 import { sanitizeField, sanitizeMessage, isValidEmail } from '@/lib/sanitize'
 
@@ -77,7 +77,13 @@ function resolveItemPrice(item, tierId, isPro) {
 function formatItemPrice(item, tierId, isPro) {
   const { price } = resolveItemPrice(item, tierId, isPro)
   if (price === undefined) return 'Sur devis'
-  return `dès ${price} €`
+  return `dès ${formatEuro(price)}`
+}
+
+// Prix d'une prestation après la remise accordée par la formule choisie
+// (ex. lavage extérieur à −50 % avec Sortie de Concession).
+function applyDiscount(price, percent) {
+  return price === undefined || !percent ? price : (price * (100 - percent)) / 100
 }
 
 const STEPS = [
@@ -203,33 +209,31 @@ export default function QuoteWizard({ initialVehicleId, initialFormulaId, initia
   const formula = FORMULAS.find((f) => f.id === formulaId)
   const extras = EXTRA_SERVICES.filter((s) => extraIds.has(s.id))
   const selectedServices = [formula, ...extras].filter(Boolean)
-  // Prestations offertes par la formule active (ex. lavage extérieur avec
-  // Sortie de Concession) : verrouillées à l'état coché, et jamais facturées
-  // en plus — cf. FORMULAS[...].includedExtraIds dans lib/data/services.js.
-  const formulaIncludedIds = useMemo(() => new Set(formula?.includedExtraIds || []), [formula])
-  const lockedExtraIds = useMemo(() => {
-    const combined = getRequiredIds(extraIds)
-    formulaIncludedIds.forEach((id) => combined.add(id))
-    return combined
-  }, [extraIds, formulaIncludedIds])
+  // Prestations remisées par la formule active (ex. lavage extérieur à −50 %
+  // avec Sortie de Concession) : elles restent des options, simplement
+  // facturées au prix remisé — cf. FORMULAS[...].discountedExtras dans
+  // lib/data/services.js. Sans cette formule, la remise ne s'applique pas.
+  const formulaDiscounts = formula?.discountedExtras || {}
+  const lockedExtraIds = useMemo(() => getRequiredIds(extraIds), [extraIds])
 
   // Total EXACT (plus d'estimation à la louche par multiplicateur) : chaque
   // prestation sélectionnée est résolue individuellement via resolveItemPrice,
-  // qui interroge la même grille tarifaire que la page d'accueil. Les
-  // prestations offertes par la formule (formulaIncludedIds) ne sont jamais
-  // ajoutées au total : leur coût est déjà dans le prix de la formule.
-  const pricedLines = selectedServices.map((s) =>
-    formulaIncludedIds.has(s.id) ? { price: 0 } : resolveItemPrice(s, tierId, isPro)
-  )
+  // qui interroge la même grille tarifaire que la page d'accueil, puis remisée
+  // si la formule choisie y donne droit.
+  const pricedLines = selectedServices.map((s) => ({
+    price: applyDiscount(resolveItemPrice(s, tierId, isPro).price, formulaDiscounts[s.id]),
+  }))
   const knownPriceLines = pricedLines.filter((l) => l.price !== undefined)
   const hasQuoteOnlyServices = pricedLines.some((l) => l.price === undefined)
   const total = knownPriceLines.reduce((sum, l) => sum + l.price, 0)
 
   const vehicleLabel = vehicle ? vehicle.label : 'Non précisé'
   const formulaLabel = formula ? formula.name : 'Aucune formule sélectionnée'
-  const extrasLabel = extras.length ? extras.map((s) => s.name).join(', ') : 'Aucune'
+  const extrasLabel = extras.length
+    ? extras.map((s) => (!isPro && formulaDiscounts[s.id] ? `${s.name} (−${formulaDiscounts[s.id]} % avec ${formula.name})` : s.name)).join(', ')
+    : 'Aucune'
   const estimationLabel = knownPriceLines.length
-    ? `à partir de ${total} €${hasQuoteOnlyServices ? ' + prestations sur devis' : ''}`
+    ? `à partir de ${formatEuro(total)}${hasQuoteOnlyServices ? ' + prestations sur devis' : ''}`
     : isMoto
       ? `à partir de ${MOTO_PRICING.fromPrice} €`
       : hasQuoteOnlyServices || selectedServices.length
@@ -592,19 +596,6 @@ export default function QuoteWizard({ initialVehicleId, initialFormulaId, initia
                           const nextId = active ? '' : f.id
                           setFormulaId(nextId)
                           setError('')
-                          // Coche automatiquement les prestations offertes par
-                          // cette formule (ex. lavage extérieur avec Sortie de
-                          // Concession) — jamais décochées automatiquement en
-                          // changeant de formule, l'utilisateur reste libre de
-                          // les retirer lui-même une fois déverrouillées.
-                          const nextIncluded = FORMULAS.find((form) => form.id === nextId)?.includedExtraIds
-                          if (nextIncluded?.length) {
-                            setExtraIds((prev) => {
-                              const next = new Set(prev)
-                              nextIncluded.forEach((extraId) => next.add(extraId))
-                              return next
-                            })
-                          }
                         }}
                         role="radio"
                         aria-checked={active}
@@ -631,10 +622,12 @@ export default function QuoteWizard({ initialVehicleId, initialFormulaId, initia
                   {EXTRA_SERVICES.map((s) => {
                     const active = extraIds.has(s.id)
                     const locked = active && lockedExtraIds.has(s.id)
-                    const includedByFormula = formulaIncludedIds.has(s.id)
-                    const lockingNames = locked
-                      ? [...getLockingServiceNames(s.id, extraIds), ...(includedByFormula ? [formula.name] : [])]
-                      : []
+                    // Remise accordée par la formule active sur cette prestation,
+                    // et formule qui l'accorderait si elle n'est pas choisie.
+                    const discount = formulaDiscounts[s.id]
+                    const fullPrice = resolveItemPrice(s, tierId, isPro).price
+                    const discountFormula = FORMULAS.find((form) => form.discountedExtras?.[s.id])
+                    const lockingNames = locked ? getLockingServiceNames(s.id, extraIds) : []
                     return (
                       <div
                         key={s.id}
@@ -656,10 +649,26 @@ export default function QuoteWizard({ initialVehicleId, initialFormulaId, initia
                           <div className={styles.optionName}>
                             <span>{s.name}</span>
                             <span className={styles.optionPrice}>
-                              {includedByFormula ? '🎁 Offert' : formatItemPrice(s, tierId, isPro)}
+                              {discount && fullPrice !== undefined ? (
+                                <>
+                                  dès {formatEuro(applyDiscount(fullPrice, discount))} <s>{formatEuro(fullPrice)}</s>
+                                </>
+                              ) : (
+                                formatItemPrice(s, tierId, isPro)
+                              )}
                             </span>
                           </div>
                           <p className={styles.optionDesc}>{s.description}</p>
+                          {!isPro && discount && (
+                            <span className={styles.optionPromo}>
+                              🎁 −{discount} % grâce à votre formule {formula.name}
+                            </span>
+                          )}
+                          {!isPro && !discount && discountFormula && (
+                            <p className={styles.optionInfoNote}>
+                              🎁 −{discountFormula.discountedExtras[s.id]} % si vous choisissez la formule {discountFormula.name}
+                            </p>
+                          )}
                           {locked && (
                             <p className={styles.optionLockedNote}>
                               🔒 Inclus automatiquement avec {lockingNames.join(', ')}

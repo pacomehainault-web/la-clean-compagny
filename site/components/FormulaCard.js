@@ -11,7 +11,12 @@ export default function FormulaCard({ formula }) {
         <span className={styles.tagline}>{formula.tagline}</span>
       </div>
 
-      {formula.promo && <span className={styles.promoBadge}>🎁 {formula.promo}</span>}
+      {formula.promo && (
+        <div className={styles.promo}>
+          <span className={styles.promoBadge}>🎁 {formula.promo}</span>
+          {formula.promoDetail && <span className={styles.promoDetail}>{formula.promoDetail}</span>}
+        </div>
+      )}
 
       <div>
         <div className={styles.priceRow}>
