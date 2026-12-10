@@ -32,7 +32,7 @@ export const CITIES = [
       {
         question: 'Combien coûte un nettoyage de voiture à Angers ?',
         answer:
-          "Comptez à partir de 109 € pour un Coup de Propre (nettoyage intérieur complet) et à partir de 179 € pour une Sortie de Concession (remise en état complète, nettoyage extérieur inclus). Le tarif exact dépend du gabarit de votre véhicule et de son état : il est confirmé lors du devis, sans surprise le jour J.",
+          "Comptez à partir de 109 € pour un Coup de Propre (nettoyage intérieur complet) et à partir de 179 € pour une Sortie de Concession (remise en état complète, avec le lavage extérieur à −50 % en option). Le tarif exact dépend du gabarit de votre véhicule et de son état : il est confirmé lors du devis, sans surprise le jour J.",
       },
       {
         question: 'Quel délai pour avoir un rendez-vous à Angers ?',

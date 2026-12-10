@@ -16,7 +16,7 @@ import { CONTACT, SITE, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 import { faqPageSchema } from '@/lib/schema'
 import { getRotatingIndex } from '@/lib/rotatingSelection'
-import { FORMULAS_PRICING, EXTERIOR_PRICING, VEHICLE_TIERS, PRICED_TIER_IDS } from '@/lib/data/pricing'
+import { FORMULAS_PRICING, EXTERIOR_PRICING, EXTERIOR_PROMO, EXTERIOR_PROMO_PRICES, VEHICLE_TIERS, PRICED_TIER_IDS, formatEuro } from '@/lib/data/pricing'
 import { FORMULAS } from '@/lib/data/services'
 import { BEFORE_AFTER_PAIRS } from '@/lib/data/beforeAfter'
 
@@ -93,6 +93,12 @@ const TIER_LABEL = Object.fromEntries(VEHICLE_TIERS.map((t) => [t.id, t.label]))
 const PRICE_ROWS = [
   ...FORMULAS_PRICING.map((f) => ({ name: f.name, prices: f.prices, note: f.promo })),
   { name: EXTERIOR_PRICING[0].name, prices: EXTERIOR_PRICING[0].prices },
+  // Avantage Sortie de Concession : le même lavage extérieur, à −50 %.
+  {
+    name: `${EXTERIOR_PRICING[0].name} avec la Sortie de Concession`,
+    prices: EXTERIOR_PROMO_PRICES,
+    note: `−${EXTERIOR_PROMO.percent} % · offre réservée à cette formule`,
+  },
 ]
 
 const OFFERED = [
@@ -133,11 +139,11 @@ const HOME_FAQ = [
   ...ANGERS.faq,
   {
     question: 'Combien de temps dure un nettoyage de voiture ?',
-    answer: `Comptez ${FORMULA_DETAILS[0]?.duration || '2h à 3h'} pour un Coup de Propre (nettoyage intérieur complet) et ${FORMULA_DETAILS[1]?.duration || '4h à 6h'} pour une Sortie de Concession (remise en état complète avec lavage extérieur). La durée dépend aussi de l'état du véhicule.`,
+    answer: `Comptez ${FORMULA_DETAILS[0]?.duration || '2h à 3h'} pour un Coup de Propre (nettoyage intérieur complet) et ${FORMULA_DETAILS[1]?.duration || '4h à 6h'} pour une Sortie de Concession (remise en état complète de l'habitacle). La durée dépend aussi de l'état du véhicule.`,
   },
   {
     question: 'Quelle différence entre le Coup de Propre et la Sortie de Concession ?',
-    answer: "Le Coup de Propre est l'entretien régulier de l'habitacle : aspiration, dépoussiérage, vitres, tapis, désodorisation. La Sortie de Concession reprend tout cela et ajoute le nettoyage en profondeur et le dressing UV des plastiques, le shampouinage des tapis, les recoins (rails de sièges, aérateurs) et le lavage extérieur complet, offert.",
+    answer: "Le Coup de Propre est l'entretien régulier de l'habitacle : aspiration, dépoussiérage, vitres, tapis, désodorisation. La Sortie de Concession reprend tout cela et ajoute le nettoyage en profondeur et le dressing UV des plastiques, le shampouinage des tapis, les recoins (rails de sièges, aérateurs). Et avec la Sortie de Concession, uniquement avec elle, vous profitez du lavage extérieur complet à −50 %.",
   },
   {
     question: 'Que se passe-t-il s’il pleut le jour du rendez-vous ?',
@@ -408,6 +414,11 @@ export default function HomePage() {
                 <div key={f.id} className={styles.pointFormula}>
                   <p>
                     <strong>{f.name}</strong> ({f.duration}, dès {f.basePrice} €) : {f.tagline.toLowerCase()}.
+                    {f.promo && (
+                      <span className={styles.priceNote}>
+                        🎁 {f.promo} : {f.promoDetail}
+                      </span>
+                    )}
                   </p>
                   <ul>
                     {f.includes.map((i) => (
@@ -469,7 +480,7 @@ export default function HomePage() {
                           {r.note && <span className={styles.priceNote}>{r.note}</span>}
                         </th>
                         {PRICED_TIER_IDS.map((t) => (
-                          <td key={t}>dès {r.prices[t]} €</td>
+                          <td key={t}>dès {formatEuro(r.prices[t])}</td>
                         ))}
                       </tr>
                     ))}

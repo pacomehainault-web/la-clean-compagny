@@ -1,5 +1,5 @@
 import styles from './PricingMatrixTable.module.css'
-import { VEHICLE_TIERS, PRICED_TIER_IDS } from '@/lib/data/pricing'
+import { VEHICLE_TIERS, PRICED_TIER_IDS, EXTERIOR_PROMO, EXTERIOR_PROMO_FROM } from '@/lib/data/pricing'
 
 const PRICED_TIERS = VEHICLE_TIERS.filter((t) => PRICED_TIER_IDS.includes(t.id))
 
@@ -26,6 +26,11 @@ export default function PricingMatrixTable({ services }) {
                 {s.tagline && <div className={styles.serviceTagline}>{s.tagline}</div>}
                 {s.includes && <div className={styles.serviceIncludes}>{s.includes.join(' · ')}</div>}
                 {s.promo && <span className={styles.servicePromo}>🎁 {s.promo}</span>}
+                {s.id === EXTERIOR_PROMO.formulaId && (
+                  <div className={styles.serviceTagline}>
+                    Votre avantage : le lavage extérieur {EXTERIOR_PROMO_FROM}, uniquement avec cette formule.
+                  </div>
+                )}
               </td>
               {PRICED_TIER_IDS.map((tierId) => (
                 <td key={tierId} className={styles.priceCell}>

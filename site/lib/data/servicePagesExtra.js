@@ -222,7 +222,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
         ['Polissage (correction avancée)', 'Efface micro-rayures et hologrammes', 'dès 350 €'],
         ['Traitement céramique', 'Protège la peinture sur la durée, effet perlant', 'sur devis'],
         ['Rénovation des phares', 'Optiques jaunis rendus transparents (la paire)', 'dès 80 €'],
-        ['Intérieur Sortie de Concession', 'Habitacle remis à neuf, extérieur offert', 'dès 179 €'],
+        ['Intérieur Sortie de Concession', 'Habitacle remis à neuf, lavage extérieur à −50 % en option', 'dès 179 €'],
       ] },
       { type: 'p', text: "Les prix sont des prix de départ : ils dépendent du gabarit du véhicule et de l'état réel de la peinture, confirmés avant l'intervention. Toute la grille est sur notre page [prestations et tarifs](/prestations)." },
       { type: 'h2', text: 'Par où commencer ?' },

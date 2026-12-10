@@ -1,3 +1,5 @@
+import { EXTERIOR_PROMO, EXTERIOR_PROMO_FROM } from './pricing'
+
 // Formules principales (forfaits habitacle)
 export const FORMULAS = [
   {
@@ -25,15 +27,18 @@ export const FORMULAS = [
     duration: '4h à 6h',
     description:
       "Notre prestation signature pour retrouver un intérieur comme neuf. Inclut tout le contenu du « Coup de Propre », avec en supplément : le nettoyage en profondeur et le dressing UV de tous les plastiques, le shampouinage des tapis, le nettoyage minutieux des moindres détails (rails de sièges, aérateurs, contre-portes, recoins difficiles d'accès) et un contrôle qualité rigoureux. Le summum de la propreté.",
-    // Mis en avant sur tout le site (accueil, pages villes, devis) pour pousser
-    // les demandes de devis sur cette formule : nettoyage extérieur offert +
-    // badge "Recommandé".
-    promo: 'Nettoyage extérieur offert',
+    // Mis en avant sur tout le site (accueil, pages villes, réservation) pour
+    // pousser cette formule : avantage réservé, le lavage extérieur à −50 %
+    // (il n'est plus offert) + badge "Recommandé". Cf. EXTERIOR_PROMO dans
+    // lib/data/pricing.js, source unique de l'offre.
+    promo: EXTERIOR_PROMO.label,
+    promoDetail: `${EXTERIOR_PROMO_FROM}, uniquement avec cette formule`,
     ribbonLabel: '⭐ Recommandé',
-    // Le lavage extérieur (offert) est automatiquement coché et verrouillé dans
-    // le configurateur de devis dès que cette formule est choisie — cf.
-    // QuoteWizard, qui lit ce champ pour ne jamais le facturer en plus.
-    includedExtraIds: ['lavage-exterieur'],
+    // Prestations complémentaires remisées quand elles sont prises avec cette
+    // formule (id → % de remise). Le configurateur de devis (QuoteWizard) lit
+    // ce champ pour afficher et appliquer le prix remisé : la prestation reste
+    // une option, jamais cochée d'office.
+    discountedExtras: { [EXTERIOR_PROMO.serviceId]: EXTERIOR_PROMO.percent },
     includes: [
       'Tout le contenu de la formule Coup de Propre',
       'Nettoyage en profondeur et dressing UV de tous les plastiques',
@@ -41,7 +46,7 @@ export const FORMULAS = [
       'Nettoyage minutieux des recoins difficiles d’accès (rails de sièges, aérateurs, contre-portes)',
       'Dressing cuir ou tissu selon sellerie',
       'Contrôle qualité rigoureux',
-      'Nettoyage extérieur complet OFFERT (prélavage, lavage, jantes, vitres, séchage)',
+      `Votre avantage : le lavage extérieur complet à −${EXTERIOR_PROMO.percent} % en option (prélavage, lavage, jantes, vitres, séchage)`,
     ],
     featured: true,
   },

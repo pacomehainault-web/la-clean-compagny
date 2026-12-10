@@ -16,6 +16,19 @@ export const VEHICLE_TIERS = [
 // Paliers couverts par une grille de prix (Prestige exclu : toujours sur devis)
 export const PRICED_TIER_IDS = ['citadine', 'compacte-berline', 'suv-break', 'grand-suv']
 
+// Offre couplée : le lavage extérieur est à −50 % quand il est pris avec la
+// formule Sortie de Concession, et uniquement avec elle (il n'est plus offert).
+// Source unique de l'offre : le pourcentage, le libellé et les prix remisés
+// affichés partout sur le site (accueil, /prestations, réservation, pages
+// villes) sont calculés à partir d'ici et de la grille EXTERIOR_PRICING.
+export const EXTERIOR_PROMO = {
+  formulaId: 'sortie-concession',
+  serviceId: 'lavage-exterieur',
+  percent: 50,
+  label: 'Lavage extérieur à −50 %',
+  condition: 'Uniquement avec la formule Sortie de Concession',
+}
+
 export const FORMULAS_PRICING = [
   {
     id: 'coup-de-propre',
@@ -27,10 +40,9 @@ export const FORMULAS_PRICING = [
     id: 'sortie-concession',
     name: 'Sortie de Concession',
     tagline: 'Une remise en état complète pour retrouver un véhicule comme neuf.',
-    // Mis en avant sur l'accueil et /prestations : nettoyage extérieur inclus
-    // gratuitement, quel que soit le gabarit (cf. lib/data/services.js pour le
-    // détail complet de la formule).
-    promo: 'Nettoyage extérieur offert',
+    // Mis en avant sur l'accueil et /prestations : avantage réservé à cette
+    // formule, le lavage extérieur à −50 % (cf. EXTERIOR_PROMO ci-dessus).
+    promo: EXTERIOR_PROMO.label,
     ribbonLabel: '⭐ Recommandé',
     prices: { citadine: 179, 'compacte-berline': 199, 'suv-break': 219, 'grand-suv': 239 },
   },
@@ -42,6 +54,7 @@ export const EXTERIOR_PRICING = [
     name: 'Lavage extérieur',
     prices: { citadine: 45, 'compacte-berline': 50, 'suv-break': 60, 'grand-suv': 70 },
     includes: ['Prélavage', 'Lavage manuel', 'Jantes', 'Rinçage', 'Séchage', 'Finitions'],
+    promo: '−50 % avec la formule Sortie de Concession',
   },
   {
     id: 'lavage-exterieur-approfondi',
@@ -215,6 +228,7 @@ export const PRICING_TERMS = [
   "Les tarifs indiqués sont des tarifs « à partir de » et peuvent varier selon le gabarit, la configuration et l'état du véhicule.",
   "Les véhicules présentant des salissures ou traitements spécifiques nécessitant une intervention technique particulière peuvent faire l'objet d'un devis personnalisé.",
   "Les prestations de rénovation, correction de peinture, rénovation d'optiques et traitements spécifiques ne sont pas incluses dans les prestations de nettoyage classiques, sauf mention contraire.",
+  "L'offre « lavage extérieur à −50 % » s'applique uniquement lorsque le lavage extérieur est pris avec la formule Sortie de Concession.",
   "Les prestations sont réalisées sur rendez-vous.",
   "Le véhicule doit être accessible et présenté dans des conditions permettant la réalisation de la prestation.",
   "Toute prestation ou demande supplémentaire non prévue dans la formule initiale fera l'objet d'une information et d'une validation préalable du client.",
@@ -238,6 +252,27 @@ export const PRICING_MATRIX = [...FORMULAS_PRICING, ...EXTERIOR_PRICING, ...CORR
   },
   {}
 )
+
+// Montant en euros, sans décimales inutiles : 45 → « 45 € », 22.5 → « 22,50 € ».
+export function formatEuro(amount) {
+  return `${Number.isInteger(amount) ? amount : amount.toFixed(2).replace('.', ',')} €`
+}
+
+// Prix du lavage extérieur remisé (−50 %) quand il est pris avec la formule
+// Sortie de Concession, pour un gabarit donné. `undefined` hors grille
+// (Prestige, moto, véhicules professionnels) : sur devis.
+export function getExteriorPromoPrice(tierId) {
+  const full = getExactPrice(EXTERIOR_PROMO.serviceId, tierId)
+  return full === undefined ? undefined : (full * (100 - EXTERIOR_PROMO.percent)) / 100
+}
+
+// Prix remisés par gabarit, calculés une fois pour les tableaux et le catalogue.
+export const EXTERIOR_PROMO_PRICES = Object.fromEntries(
+  PRICED_TIER_IDS.map((tierId) => [tierId, getExteriorPromoPrice(tierId)])
+)
+
+// Phrase prête à afficher pour le premier prix (« dès 22,50 € au lieu de 45 € »).
+export const EXTERIOR_PROMO_FROM = `dès ${formatEuro(EXTERIOR_PROMO_PRICES.citadine)} au lieu de ${formatEuro(PRICING_MATRIX[EXTERIOR_PROMO.serviceId].citadine)}`
 
 // Une prestation n'a pas forcément de grille par gabarit (ex. lustrage minute,
 // rénovation optiques : prix fixe quel que soit le véhicule). On le distingue

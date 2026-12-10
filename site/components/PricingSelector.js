@@ -5,7 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import styles from './PricingSelector.module.css'
 import { IconArrowRight } from './Icons'
-import { VEHICLE_TIERS, FORMULAS_PRICING, MOTO_PRICING, getExactPrice } from '@/lib/data/pricing'
+import { VEHICLE_TIERS, FORMULAS_PRICING, MOTO_PRICING, EXTERIOR_PROMO, getExactPrice, getExteriorPromoPrice, formatEuro } from '@/lib/data/pricing'
 
 // Palier affiché par défaut : Citadine — correspond aux prix "à partir de 109 € /
 // 179 €" demandés comme affichage initial de la page d'accueil.
@@ -82,25 +82,35 @@ export default function PricingSelector() {
       ) : (
         <div className={styles.cards}>
           {FORMULAS_PRICING.map((formula) => {
-            // Valeur du nettoyage extérieur offert avec cette formule, pour ce
-            // gabarit précis — recalculée à chaque changement d'onglet à partir
-            // de la même grille que /prestations (aucun montant en dur).
-            const exteriorValue = formula.promo ? getExactPrice('lavage-exterieur', tierId) : undefined
+            // Avantage réservé à cette formule : le lavage extérieur à −50 %.
+            // Prix plein et prix remisé pour ce gabarit précis, recalculés à
+            // chaque changement d'onglet à partir de la même grille que
+            // /prestations (aucun montant en dur).
+            const hasPromo = formula.id === EXTERIOR_PROMO.formulaId
+            const exteriorFull = hasPromo ? getExactPrice(EXTERIOR_PROMO.serviceId, tierId) : undefined
+            const exteriorPromo = hasPromo ? getExteriorPromoPrice(tierId) : undefined
             return (
               <div className={`${styles.card} ${formula.promo ? styles.cardPromo : ''}`} key={formula.id}>
                 {formula.ribbonLabel && <span className={styles.ribbon}>{formula.ribbonLabel}</span>}
-                {formula.promo && (
-                  <span className={styles.promoBadge}>
-                    🎁 {formula.promo}
-                    {exteriorValue !== undefined ? ` (−${exteriorValue} €)` : ''}
-                  </span>
-                )}
+                {formula.promo && <span className={styles.promoBadge}>🎁 {formula.promo}</span>}
                 <h3>{formula.name}</h3>
                 <div className={styles.price}>
                   <span className={styles.priceFrom}>à partir de</span>
                   <span className={styles.priceValue}>{formula.prices[tierId]} €</span>
                 </div>
                 <p className={styles.tagline}>{formula.tagline}</p>
+                {exteriorPromo !== undefined && (
+                  <div className={styles.promoBox}>
+                    <p className={styles.promoBoxTitle}>Votre avantage avec cette formule</p>
+                    <p className={styles.promoBoxLine}>
+                      Ajoutez le lavage extérieur dès <strong>{formatEuro(exteriorPromo)}</strong>{' '}
+                      <s>{formatEuro(exteriorFull)}</s>
+                    </p>
+                    <p className={styles.promoBoxSave}>
+                      Vous économisez {formatEuro(exteriorFull - exteriorPromo)} · offre réservée à la Sortie de Concession
+                    </p>
+                  </div>
+                )}
                 <Link
                   href={`/reserver?prestation=${encodeURIComponent(formula.name)}&gabarit=${tierId}`}
                   className="btn btn-cta btn-block"

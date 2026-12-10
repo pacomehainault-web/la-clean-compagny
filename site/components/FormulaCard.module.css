@@ -58,6 +58,19 @@
   font-weight: 700;
 }
 
+.promo {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.promoDetail {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-brand-blue-dark);
+}
+
 .priceRow {
   display: flex;
   align-items: baseline;

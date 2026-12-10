@@ -22,7 +22,7 @@ export const SERVICE_PAGES = [
       { type: 'p', text: "Un habitacle propre change tout le ressenti au volant — et c'est souvent la prestation la plus demandée par nos clients à Angers et dans toute l'agglomération. Nous proposons deux niveaux d'intervention, selon l'état de votre véhicule et vos besoins." },
       { type: 'h2', text: 'Ce que comprend un nettoyage intérieur' },
       { type: 'p', text: "Notre formule [Coup de Propre](/prestations#formules), à partir de 109 €, comprend l'aspiration complète de l'habitacle et du coffre, le dépoussiérage du tableau de bord et des contre-portes, le nettoyage des vitres intérieures, des tapis et moquettes, ainsi qu'une désodorisation. C'est l'entretien régulier idéal entre deux nettoyages plus poussés." },
-      { type: 'p', text: "Pour un intérieur qui ressort comme neuf, notre formule Sortie de Concession (à partir de 179 €) ajoute le nettoyage en profondeur et le dressing UV de tous les plastiques, le shampouinage des tapis, et un passage minutieux dans les moindres recoins — rails de sièges, aérateurs, contre-portes." },
+      { type: 'p', text: "Pour un intérieur qui ressort comme neuf, notre formule Sortie de Concession (à partir de 179 €) ajoute le nettoyage en profondeur et le dressing UV de tous les plastiques, le shampouinage des tapis, et un passage minutieux dans les moindres recoins — rails de sièges, aérateurs, contre-portes. Votre avantage avec cette formule, et uniquement avec elle : le [lavage extérieur](/prestations/lavage-exterieur-domicile) à −50 %, dès 22,50 € au lieu de 45 €." },
       { type: 'h2', text: 'Des prestations ciblées, sur devis' },
       { type: 'p', text: "Pour une tache isolée ou une sellerie en cuir, nous proposons aussi des interventions ciblées : nettoyage textile ciblé ou complet, [traitement cuir](/conseils/entretenir-interieur-cuir-bons-gestes) nourrissant et protecteur, ou nettoyage approfondi du coffre. Le tarif exact de chaque prestation complémentaire figure sur notre page [Prestations & tarifs](/prestations)." },
       { type: 'p', text: "Une odeur tenace (tabac, humidité, animal) ne part pas toujours avec un simple nettoyage : dans ce cas, nous recommandons d'associer notre [désinfection à l'ozone](/prestations/desinfection-ozone), qui traite la source de l'odeur plutôt que de la masquer." },
@@ -42,7 +42,7 @@ export const SERVICE_PAGES = [
     faq: [
       {
         question: 'Combien coûte un nettoyage intérieur de voiture à Angers ?',
-        answer: "À partir de 109 € pour la formule Coup de Propre (aspiration, plastiques, vitres, tapis, désodorisation), et à partir de 179 € pour la formule Sortie de Concession, plus complète. Le tarif précis dépend du gabarit de votre véhicule et de son état, confirmé lors du devis.",
+        answer: "À partir de 109 € pour la formule Coup de Propre (aspiration, plastiques, vitres, tapis, désodorisation), et à partir de 179 € pour la formule Sortie de Concession, plus complète, qui donne droit au lavage extérieur à −50 %. Le tarif précis dépend du gabarit de votre véhicule et de son état, confirmé lors du devis.",
       },
       {
         question: 'Combien de temps dure un nettoyage intérieur complet ?',
@@ -111,7 +111,7 @@ export const SERVICE_PAGES = [
       { type: 'p', text: "Le lavage extérieur classique, à partir de 45 €, comprend le prélavage, le lavage manuel, le nettoyage des jantes, le rinçage, le séchage et les finitions. Le lavage extérieur approfondi, à partir de 70 €, y ajoute un passage des roues plus poussé et une décontamination légère. Pour une carrosserie très encrassée (goudron, projections ferreuses), la décontamination complète, à partir de 100 €, associe lavage approfondi et décontamination chimique et mécanique." },
       { type: 'h2', text: 'Quand choisir quel niveau ?' },
       { type: 'p', text: "Un lavage classique suffit pour un entretien régulier. Si votre carrosserie est rugueuse au toucher malgré un lavage récent, ou qu'elle a traversé l'hiver avec beaucoup de sel et de projections routières, la décontamination complète est recommandée avant tout [lustrage ou polissage](/prestations/lustrage-polissage) : c'est elle qui retire ce qu'un simple lavage ne peut pas enlever." },
-      { type: 'p', text: "Le lavage extérieur est aussi systématiquement offert dans notre formule [Sortie de Concession](/prestations/nettoyage-interieur-voiture), pour un véhicule intégralement remis à neuf, intérieur comme extérieur." },
+      { type: 'p', text: "Bon à savoir : le lavage extérieur est à −50 % quand vous le prenez avec notre formule [Sortie de Concession](/prestations/nettoyage-interieur-voiture), soit dès 22,50 € au lieu de 45 €, pour un véhicule remis à neuf, intérieur comme extérieur. Cette offre est réservée à cette formule." },
     ],
     faq: [
       {
