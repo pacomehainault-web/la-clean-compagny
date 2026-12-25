@@ -5,10 +5,14 @@ import { CONTACT } from '@/lib/constants'
 
 // 3 vrais avis Google (hors famille du gérant), décalés selon `offset` pour
 // que deux pages n'affichent pas les mêmes, + lien vers tous les avis.
+// `authors` : avis à montrer en premier, quand ils parlent du sujet de la page
+// (ex. un matelas sur la page matelas).
 const POOL = REVIEWS.filter((r) => r.text.length > 90 && !r.author.includes('Soldet'))
 
-export default function ReviewCards({ offset = 0, count = 3 }) {
-  const picks = Array.from({ length: Math.min(count, POOL.length) }, (_, i) => POOL[(offset + i) % POOL.length])
+export default function ReviewCards({ offset = 0, count = 3, authors = [] }) {
+  const first = authors.map((name) => REVIEWS.find((r) => r.author === name)).filter(Boolean)
+  const others = POOL.filter((r) => !authors.includes(r.author))
+  const picks = [...first, ...others.map((_, i) => others[(offset + i) % others.length])].slice(0, count)
   return (
     <>
       <div className={styles.grid}>

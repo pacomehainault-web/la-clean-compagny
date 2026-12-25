@@ -26,7 +26,7 @@ export default function FAQPage() {
       />
       <section className="section">
         <div className="container" style={{ maxWidth: 820 }}>
-          <FAQAccordion items={FAQ_ITEMS} defaultOpenIndex={0} />
+          <FAQAccordion items={FAQ_ITEMS} defaultOpenIndex={0} as="h2" />
 
           <div style={{ marginTop: 48, textAlign: 'center' }}>
             <p className="lead">Vous ne trouvez pas la réponse à votre question ?</p>

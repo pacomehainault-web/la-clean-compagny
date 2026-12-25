@@ -5,12 +5,18 @@
 
 .meta {
   display: flex;
-  gap: 10px;
-  font-size: 0.78rem;
-  color: var(--color-text-faint);
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  margin-bottom: 16px;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+  margin-bottom: 24px;
+}
+
+.meta a {
+  color: var(--color-text);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prose h2 {
@@ -26,18 +32,42 @@
   margin-bottom: 20px;
 }
 
+.prose h3 {
+  margin: 26px 0 10px;
+  font-size: 1.15rem;
+}
+
 .footer {
   margin-top: 56px;
-  padding-top: 32px;
-  border-top: 1px solid var(--color-border);
-  text-align: center;
+  padding: 30px 28px;
+  border-radius: var(--radius-lg);
+  background: var(--color-ink);
+  color: #fff;
 }
 
 .footerTitle {
   font-family: var(--font-heading), sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  margin-bottom: 8px;
+  font-size: 1.4rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.footerText {
+  margin-top: 10px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.footerCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.footerCtas :global(.btn-outline) {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
 }
 
 /* Bloc « réponse rapide » en tête d'article : réponse directe à la question

@@ -9,6 +9,8 @@
 // Même règle que lib/data/servicePages.js : aucun prix inventé. Les textiles
 // restent sur devis ; les prix du detailing viennent de lib/data/pricing.js.
 
+import { PRICE } from './priceText'
+
 const TEXTILE_ZONE =
   "Nous intervenons à domicile à Angers et dans un rayon de 30 km : Trélazé, Avrillé, Saint-Barthélemy-d'Anjou, Les Ponts-de-Cé, Bouchemaine, Beaucouzé, Verrières-en-Anjou et les communes voisines. Voir notre [zone d'intervention](/zone-intervention)."
 
@@ -19,6 +21,8 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     name: 'Nettoyage de canapé et fauteuil',
     h1: 'Nettoyage de canapé et fauteuil à domicile à Angers',
     metaTitle: 'Nettoyage canapé à domicile à Angers (tissu, microfibre)',
+    summary: 'La Clean Compagny shampouine votre canapé sur place, par injection-extraction, et traite chaque tache une par une.',
+    reviewers: ['lucas maudemain', 'victor fourreau'],
     metaDescription:
       'Nettoyage de canapé et fauteuil à domicile à Angers : taches, odeurs, shampouinage et extraction en profondeur. Devis sur photo, intervention chez vous.',
     directAnswer:
@@ -30,7 +34,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       { type: 'p', text: "Un canapé s'encrasse sans qu'on le voie : poussière, sébum sur les accoudoirs et l'appui-tête, miettes dans les coutures, taches de boisson, poils d'animaux. Un passage d'aspirateur ne retire que la surface. Le nettoyage par injection-extraction que nous utilisons va chercher la saleté logée dans les fibres et dans la mousse, là où se fixent aussi les odeurs." },
       { type: 'h2', text: 'Notre méthode pour nettoyer un canapé en tissu' },
       { type: 'ul', items: [
-        "**Inspection et test** : on vérifie l'étiquette d'entretien et on teste le produit sur une zone cachée (dessous d'un coussin, arrière du dossier) pour s'assurer que la couleur ne bouge pas.",
+        "**Inspection et test** : on vérifie l'étiquette d'entretien (le [code W, S, WS ou X](/conseils/nettoyer-canape-tissu)) et on teste le produit sur une zone cachée (dessous d'un coussin, arrière du dossier) pour s'assurer que la couleur ne bouge pas.",
         "**Aspiration complète** : assise, dossier, coutures, dessous des coussins et structure, pour retirer la saleté sèche et les poils avant de mouiller le tissu.",
         "**Détachage ciblé** : chaque tache est traitée avec le produit adapté à sa nature (boisson, gras, encre, urine) avant le nettoyage global.",
         "**Shampouinage et extraction** : une solution de nettoyage est injectée dans le tissu puis aspirée aussitôt avec la saleté dissoute. On laisse le moins d'eau possible dans la mousse.",
@@ -48,7 +52,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       { type: 'h2', text: 'Combien de temps pour sécher ?' },
       { type: 'p', text: "En général quelques heures, selon l'épaisseur de l'assise, le tissu et l'aération de la pièce. Ouvrez une fenêtre ou chauffez légèrement : le séchage va plus vite. On peut se rasseoir dès que le tissu est sec au toucher." },
       { type: 'h2', text: 'Prix et zone d’intervention' },
-      { type: 'p', text: "Le prix dépend du nombre de places, de la matière et de l'état du canapé : il est fixé sur devis, avant de venir, à partir de photos. Vous pouvez grouper avec le [nettoyage de votre matelas](/prestations/nettoyage-matelas), de vos [tapis](/prestations/nettoyage-tapis) ou avec le [nettoyage intérieur de votre voiture](/prestations/nettoyage-interieur-voiture) le même jour, en un seul déplacement." },
+      { type: 'p', text: "Le prix dépend du nombre de places, de la matière et de l'état du canapé : il est fixé sur devis, avant de venir, à partir de photos. Si vous hésitez avec une machine de location, les coûts réels sont dans [shampouineuse ou professionnel ?](/comparatifs/shampouineuse-ou-professionnel-canape) Vous pouvez grouper avec le [nettoyage de votre matelas](/prestations/nettoyage-matelas), de vos [tapis](/prestations/nettoyage-tapis) ou avec le [nettoyage intérieur de votre voiture](/prestations/nettoyage-interieur-voiture) le même jour, en un seul déplacement." },
       { type: 'p', text: TEXTILE_ZONE },
     ],
     faq: [
@@ -76,7 +80,8 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       ],
     },
     relatedServices: ['nettoyage-matelas', 'nettoyage-tapis', 'nettoyage-canape-matelas'],
-    relatedArticles: ['enlever-tache-siege-tissu-voiture'],
+    relatedComparatifs: ['shampouineuse-ou-professionnel-canape'],
+    relatedArticles: ['nettoyer-canape-tissu', 'tache-urine-matelas'],
   },
   {
     slug: 'nettoyage-matelas',
@@ -84,6 +89,8 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     name: 'Nettoyage de matelas',
     h1: 'Nettoyage de matelas à domicile à Angers',
     metaTitle: 'Nettoyage de matelas à domicile à Angers : taches, odeurs',
+    summary: "La Clean Compagny nettoie votre matelas dans la chambre, à faible humidité : taches d'urine, auréoles et odeurs.",
+    reviewers: ['Hugo Ferrault', 'victor fourreau'],
     metaDescription:
       'Nettoyage de matelas à domicile à Angers : taches, auréoles, odeurs, acariens en surface. Méthode à faible humidité, devis sur photo, intervention chez vous.',
     directAnswer:
@@ -134,7 +141,8 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       },
     ],
     relatedServices: ['nettoyage-canape', 'nettoyage-tapis', 'nettoyage-canape-matelas'],
-    relatedArticles: ['enlever-mauvaise-odeur-voiture'],
+    relatedComparatifs: ['shampouineuse-ou-professionnel-canape'],
+    relatedArticles: ['tache-urine-matelas', 'nettoyer-canape-tissu'],
   },
   {
     slug: 'nettoyage-tapis',
@@ -142,6 +150,8 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     name: 'Nettoyage de tapis',
     h1: 'Nettoyage de tapis et moquette à domicile à Angers',
     metaTitle: 'Nettoyage de tapis à domicile à Angers, sans pressing',
+    summary: 'La Clean Compagny nettoie vos tapis et moquettes là où ils sont, sans transport jusqu’à un pressing.',
+    reviewers: ['Julie Richou', 'Tristan Liau'],
     metaDescription:
       'Nettoyage de tapis et moquette chez vous à Angers : taches, poils, odeurs, shampouinage et extraction sur place, sans transport au pressing. Devis sur photo.',
     directAnswer:
@@ -198,13 +208,15 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       ],
     },
     relatedServices: ['nettoyage-canape', 'nettoyage-matelas', 'nettoyage-canape-matelas'],
-    relatedArticles: ['enlever-poils-chien-voiture'],
+    relatedComparatifs: ['shampouineuse-ou-professionnel-canape'],
+    relatedArticles: ['nettoyer-canape-tissu'],
   },
   {
     slug: 'detailing-automobile',
     name: 'Detailing automobile',
     h1: 'Detailing automobile à Angers, à domicile',
     metaTitle: 'Detailing auto à Angers : polissage, céramique, intérieur',
+    summary: `La Clean Compagny remet votre voiture en état dans le détail : décontamination, lustrage dès ${PRICE.minute} €, polissage, céramique, phares et habitacle.`,
     metaDescription:
       'Detailing automobile à Angers, à domicile : décontamination, lustrage, polissage, traitement céramique, rénovation des phares et intérieur. Lustrage dès 59 €.',
     directAnswer:
@@ -224,7 +236,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
         ['Rénovation des phares', 'Optiques jaunis rendus transparents (la paire)', 'dès 80 €'],
         ['Intérieur Sortie de Concession', 'Habitacle remis à neuf, lavage extérieur à −50 % en option', 'dès 179 €'],
       ] },
-      { type: 'p', text: "Les prix sont des prix de départ : ils dépendent du gabarit du véhicule et de l'état réel de la peinture, confirmés avant l'intervention. Toute la grille est sur notre page [prestations et tarifs](/prestations)." },
+      { type: 'p', text: "Les prix sont des prix de départ : ils dépendent du gabarit du véhicule et de l'état réel de la peinture, confirmés avant l'intervention. Toute la grille est sur notre page [tarifs](/tarifs), avec le total par type de véhicule." },
       { type: 'h2', text: 'Par où commencer ?' },
       { type: 'ul', items: [
         "**Peinture terne ou rayée au soleil** : un [lustrage ou un polissage](/prestations/lustrage-polissage). Pour comprendre la différence : [polissage ou lustrage, que choisir ?](/conseils/polissage-ou-lustrage-quelle-difference)",
@@ -260,10 +272,9 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       pairs: [],
       photos: [
         { src: '/images/exterieur/porsche-911-gt3-polissage-showroom-angers.jpg', alt: 'Porsche 911 GT3 rouge après un polissage, detailing à Angers' },
-        { src: '/images/lustrage/lustrage-reflet-phare.jpg', alt: 'Reflet sur un phare rénové après un detailing à Angers' },
+        { src: '/images/lustrage/mini-phare-aile-lustrage-angers.jpg', alt: 'Reflet sur un phare rénové après un detailing à Angers' },
       ],
     },
     relatedServices: ['lustrage-polissage', 'traitement-ceramique', 'renovation-optiques'],
-    relatedArticles: ['polissage-ou-lustrage-quelle-difference', 'traitement-ceramique-pourquoi-comment'],
   },
 ]

@@ -8,14 +8,19 @@ import styles from './Header.module.css'
 import { IconMenu, IconClose, IconPhone, IconInstagram, IconTiktok, IconFacebook, IconLinkedin, IconArrowRight } from './Icons'
 import { CONTACT, SOCIALS, telLink } from '@/lib/constants'
 
+// `menuOnly` : lien réservé au menu déroulant (et au pied de page). La barre
+// d'ordinateur doit tenir en entier : avec un lien de trop, c'est le bouton
+// « Réserver », à droite, qui sortait de l'écran.
 const NAV_LINKS = [
-  { href: '/reserver', label: 'Réserver en ligne' },
+  { href: '/reserver', label: 'Réserver en ligne', menuOnly: true },
   { href: '/prestations', label: 'Prestations' },
+  { href: '/tarifs', label: 'Tarifs' },
   { href: '/galerie', label: 'Galerie' },
-  { href: '/evenements', label: 'Événements' },
   { href: '/zone-intervention', label: "Zone d'intervention" },
   { href: '/notre-histoire', label: 'Notre histoire' },
   { href: '/conseils', label: 'Conseils' },
+  { href: '/comparatifs', label: 'Comparatifs', menuOnly: true },
+  { href: '/evenements', label: 'Événements', menuOnly: true },
   { href: '/contact', label: 'Contact' },
 ]
 
@@ -94,7 +99,7 @@ export default function Header() {
           </Link>
 
           <nav className={styles.nav} aria-label="Navigation principale">
-            {NAV_LINKS.map((link) => (
+            {NAV_LINKS.filter((link) => !link.menuOnly).map((link) => (
               <Link key={link.href} href={link.href}>
                 {link.label}
               </Link>
@@ -107,7 +112,7 @@ export default function Header() {
               {CONTACT.phoneDisplay}
             </a>
             <Link href="/reserver" className={`btn btn-cta btn-sm ${styles.headerCta}`}>
-              Voir les tarifs et réserver
+              Réserver en ligne
             </Link>
             <button
               type="button"
@@ -168,7 +173,7 @@ export default function Header() {
             {CONTACT.phoneDisplay}
           </a>
           <Link href="/reserver" className="btn btn-cta btn-block" onClick={() => setOpen(false)}>
-            Voir les tarifs et réserver
+            Réserver en ligne
           </Link>
           <div className={styles.drawerSocials}>
             <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">

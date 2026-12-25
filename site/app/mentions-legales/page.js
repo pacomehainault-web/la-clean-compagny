@@ -27,7 +27,7 @@ export default function MentionsLegalesPage() {
               <li>Entreprise individuelle : {SITE.gerant} EI</li>
               <li>SIRET : {SITE.siret}</li>
               <li>N° de TVA intracommunautaire : {SITE.vatNumber}</li>
-              <li>Zone d&apos;intervention : {CONTACT.city} et {CONTACT.radiusKm} km alentour</li>
+              <li>Zone d&apos;intervention : {CONTACT.city} et {CONTACT.radiusKm}&nbsp;km alentour</li>
               <li>Téléphone : {CONTACT.phoneDisplay}</li>
               <li>Email : {CONTACT.email}</li>
               <li>{SITE.vatNote} sur l&apos;ensemble des tarifs affichés</li>

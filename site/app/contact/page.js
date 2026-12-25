@@ -34,7 +34,7 @@ export default function ContactPage() {
                     <div className={styles.infoTitle}>Zone d&apos;intervention</div>
                     <div className={styles.infoText}>
                       Intervention à domicile à {CONTACT.city} et dans un rayon de{' '}
-                      {CONTACT.radiusKm} km
+                      {CONTACT.radiusKm}&nbsp;km
                     </div>
                   </div>
                 </div>

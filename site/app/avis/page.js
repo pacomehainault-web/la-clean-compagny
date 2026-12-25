@@ -1,14 +1,14 @@
 import ReviewsCarousel from '@/components/ReviewsCarousel'
 import PageHero from '@/components/PageHero'
 import { IconGoogleG } from '@/components/Icons'
-import { REVIEWS } from '@/lib/data/reviews'
+import { REVIEWS, AGGREGATE_RATING } from '@/lib/data/reviews'
 import { CONTACT } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Avis clients',
-  description:
-    "Découvrez les avis de nos clients sur nos prestations de detailing automobile à Angers : nettoyage intérieur/extérieur, polissage, traitement céramique et plus encore.",
+  title: `Avis La Clean Compagny : ${AGGREGATE_RATING.reviewCount} avis Google, ${AGGREGATE_RATING.ratingValue}/5`,
+  absoluteTitle: true,
+  description: `Les avis des clients de La Clean Compagny à Angers : ${AGGREGATE_RATING.reviewCount} avis Google, note de ${AGGREGATE_RATING.ratingValue}/5. Nettoyage intérieur, lustrage, canapé, matelas : ce qu'ils en disent.`,
   path: '/avis',
 })
 
@@ -17,7 +17,8 @@ export default function AvisPage() {
     <>
       <PageHero
         eyebrow="Avis clients"
-        title="Ce que nos clients en disent"
+        title="Avis des clients de La Clean Compagny"
+        lead={`${AGGREGATE_RATING.reviewCount} avis sur Google, note de ${AGGREGATE_RATING.ratingValue}/5. Voici les plus détaillés, recopiés tels quels.`}
         breadcrumb={[{ label: 'Avis' }]}
       />
       <section className="section">

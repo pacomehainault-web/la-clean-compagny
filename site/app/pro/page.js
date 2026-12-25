@@ -10,9 +10,10 @@ import { BTP_PAIRS } from '@/lib/data/beforeAfter'
 import styles from './page.module.css'
 
 export const metadata = buildMetadata({
-  title: 'Espace Professionnels — Entretien de flotte à Angers',
+  title: 'Entretien et nettoyage de flotte automobile à Angers',
+  absoluteTitle: true,
   description:
-    "La Clean Compagny entretient les flottes d'entreprise à Angers et alentours : utilitaires, poids lourds, engins de chantier. Intervention sur site, facturation groupée, tarifs dégressifs au volume.",
+    "Nettoyage de flotte à Angers, sur votre site : utilitaires, véhicules de service, poids lourds, engins de chantier. Facture groupée, tarifs dégressifs.",
   path: '/pro',
 })
 
@@ -114,7 +115,7 @@ export default function ProPage() {
 
       <section className={styles.siteBanner}>
         <Image
-          src="/images/evenements/intervention-domicile-la-clean-compagny-1.jpg"
+          src="/images/evenements/enzo-nettoyage-utilitaire-angers.jpg"
           alt="Technicien La Clean Compagny intervenant sur un véhicule d'entreprise, directement sur site"
           fill
           sizes="100vw"

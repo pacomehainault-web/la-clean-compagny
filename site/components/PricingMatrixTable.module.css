@@ -94,3 +94,68 @@
 .table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* Sur téléphone, le tableau ne montrait que le prix « Citadine » : il fallait
+   deviner qu'on pouvait le faire glisser. Chaque prestation devient une fiche
+   avec ses quatre prix. */
+@media (max-width: 760px) {
+  .wrap {
+    overflow: visible;
+  }
+
+  .table {
+    min-width: 0;
+    border-radius: var(--radius-lg);
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+  }
+
+  .table,
+  .table tbody {
+    display: block;
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px 16px;
+    padding: 20px;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .table tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .table tbody td {
+    display: block;
+    min-width: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .table .serviceCell {
+    grid-column: 1 / -1;
+  }
+
+  .table .priceCell {
+    text-align: left;
+  }
+
+  .priceCell::before {
+    content: attr(data-label);
+    display: block;
+    font-family: var(--font-body), sans-serif;
+    font-size: 0.78rem;
+    font-weight: 500;
+    line-height: 1.3;
+    color: var(--color-text-muted);
+    white-space: normal;
+  }
+}

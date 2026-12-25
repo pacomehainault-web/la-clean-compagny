@@ -31,7 +31,7 @@ export default function Footer() {
             />
             <p className={styles.tagline}>
               {SITE.slogan}. <Link href="/">Nettoyage voiture à Angers</Link> à domicile et detailing automobile
-              dans un rayon de {CONTACT.radiusKm} km, pour tous les véhicules.
+              dans un rayon de {CONTACT.radiusKm}&nbsp;km, pour tous les véhicules.
             </p>
             <div className={styles.socials}>
               <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -65,13 +65,17 @@ export default function Footer() {
             <div className={styles.colTitle}>Le site</div>
             <div className={styles.linkList}>
               <Link href="/reserver">Réserver en ligne</Link>
+              <Link href="/tarifs">Tarifs</Link>
+              <Link href="/comparatifs">Comparatifs</Link>
               <Link href="/galerie">Galerie avant / après</Link>
+              <Link href="/avis">Avis clients</Link>
               <Link href="/evenements">Événements</Link>
               <Link href="/notre-histoire">Notre histoire</Link>
               <Link href="/zone-intervention">Zone d&apos;intervention</Link>
-              <Link href="/conseils">Conseils d&apos;expert</Link>
+              <Link href="/conseils">Conseils d&apos;entretien</Link>
               <Link href="/bons-cadeaux">Bons cadeaux</Link>
               <Link href="/faq">Questions fréquentes</Link>
+              <Link href="/contact">Contact</Link>
               <Link href="/pro">Espace Professionnels</Link>
             </div>
           </nav>
@@ -82,7 +86,7 @@ export default function Footer() {
               <div className={styles.contactItem}>
                 <IconMapPin size={17} />
                 <span>
-                  {CONTACT.city} et {CONTACT.radiusKm} km alentour
+                  {CONTACT.city} et {CONTACT.radiusKm}&nbsp;km alentour
                 </span>
               </div>
               <div className={styles.contactItem}>

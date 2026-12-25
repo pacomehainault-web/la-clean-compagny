@@ -7,6 +7,11 @@
 //   réels et connus, rien d'inventé).
 // - `faq` : questions propres à la commune (jamais recopiées d'une page à
 //   l'autre). Complétées sur la page par 2 questions générales.
+// - `interior` / `exterior` : les deux textes propres à la commune, l'un pour
+//   « nettoyage intérieur voiture <commune> », l'autre pour « lavage auto
+//   <commune> ». Ils remplacent les anciennes pages « prestation + commune »,
+//   trop proches les unes des autres (redirigées ici le 25/12/2026).
+// - `reviewers` : clients de la commune, dont l'avis passe en premier.
 // - `focus` : prestations mises en avant en premier pour cette commune (slugs
 //   de lib/data/servicePages.js), selon le profil de la commune.
 //
@@ -17,8 +22,13 @@
 
 export const CITY_CONTENT = {
   trelaze: {
+    reviewers: ['Sam Trelaze'],
     sectors: ['Centre-ville', 'Grand-Bellevue', 'La Quantinière', 'Malaquais', 'Secteur des Ardoisières'],
     focus: ['nettoyage-interieur-voiture', 'lavage-exterieur-domicile', 'desinfection-ozone'],
+    interior:
+      "À Trélazé, nous avons par exemple repris un Citroën C4 Picasso dont le siège conducteur gardait une large auréole : les photos sont plus bas. Pour une voiture familiale, des sièges tachés ou une occasion à remettre à neuf, la formule Sortie de Concession traite les plastiques en profondeur et shampouine les tapis. Pour un entretien courant, le Coup de Propre suffit. Vous travaillez dans une zone d'activité le long de la D323 ? Votre voiture peut être nettoyée sur le parking pendant votre journée. Tout le contenu est sur la page [nettoyage intérieur de voiture](/prestations/nettoyage-interieur-voiture).",
+    exterior:
+      "Le lavage se fait à la main, devant chez vous, du centre-ville à Grand-Bellevue, en passant par La Quantinière et Malaquais. Une place où l'on peut tourner autour de la voiture suffit : nous venons avec le matériel et notre réserve d'eau. Comptez une heure environ sur place, jantes et séchage compris. Les trois niveaux de lavage et leurs prix sont détaillés sur la page [lavage auto à domicile](/prestations/lavage-exterieur-domicile).",
     faq: [
       {
         question: 'Combien coûte un nettoyage de voiture à domicile à Trélazé ?',
@@ -40,11 +50,20 @@ export const CITY_CONTENT = {
         answer:
           "Nous répondons aux demandes de devis sous 24h ouvrées, et le rendez-vous est en général fixé dans la semaine. Trélazé est à un quart d'heure d'Angers : c'est l'une des communes où nous intervenons le plus facilement.",
       },
+      {
+        question: 'Mes enfants ont taché les sièges : est-ce que ça part ?',
+        answer:
+          "Dans la grande majorité des cas, oui. Le nettoyage textile des sièges et le shampouinage des tapis viennent à bout des taches de boisson, de chocolat ou de boue. Envoyez une photo au moment de réserver pour un avis plus précis.",
+      },
     ],
   },
   avrille: {
     sectors: ['Centre-ville', 'Plateau de la Mayenne', 'Bois du Roy'],
     focus: ['nettoyage-interieur-voiture', 'desinfection-ozone', 'lustrage-polissage'],
+    interior:
+      "Vous venez d'acheter une voiture d'occasion dans l'un des garages d'Avrillé ? C'est le bon moment pour une Sortie de Concession : l'habitacle repart de zéro, sans les traces de l'ancien propriétaire. S'il reste une odeur de tabac, d'animal ou d'humidité, une [désinfection à l'ozone](/prestations/desinfection-ozone) s'ajoute le même jour. Pour une voiture déjà bien tenue, un Coup de Propre tous les deux à trois mois suffit. Le détail des deux formules : [nettoyage intérieur de voiture](/prestations/nettoyage-interieur-voiture).",
+    exterior:
+      "Pour un lavage auto à Avrillé, vous avez deux possibilités : passer en station, ou nous laisser venir. À domicile, la carrosserie est lavée à la main, au gant et avec deux seaux, sans rouleaux, donc avec beaucoup moins de micro-rayures. Nous intervenons du centre-ville au Plateau de la Mayenne et au Bois du Roy, sans supplément. Pour comparer les deux solutions : [à domicile ou en station de lavage](/comparatifs/domicile-ou-station-de-lavage).",
     faq: [
       {
         question: 'Combien coûte un nettoyage de voiture à domicile à Avrillé ?',
@@ -66,11 +85,20 @@ export const CITY_CONTENT = {
         answer:
           "Oui, du centre-ville au Plateau de la Mayenne en passant par le Bois du Roy : toute la commune est dans notre zone habituelle, à 5 km d'Angers, sans supplément.",
       },
+      {
+        question: 'Nettoyez-vous les sièges en cuir ?',
+        answer:
+          'Oui, avec un traitement cuir dédié (nettoyage, nourrissage, protection) à partir de 60 €, qui garde le cuir souple et évite qu’il craquelle.',
+      },
     ],
   },
   'les-ponts-de-ce': {
     sectors: ['Centre / Île du Château', 'Saint-Aubin', 'Saint-Maurille', 'Sorges'],
     focus: ['lavage-exterieur-domicile', 'lustrage-polissage', 'traitement-ceramique'],
+    interior:
+      "Sable des bords de Loire, chaussures mouillées, chien au retour de promenade : la moquette et le coffre prennent tout. Un simple aspirateur retire ce qui est posé, pas ce qui est entré dans les fibres. La Sortie de Concession comprend le shampouinage des tapis et le passage dans les rails de siège, là où le sable se loge. Pour les poils, dites-le au moment de réserver : c'est un travail à part. Contenu et prix : [nettoyage intérieur de voiture](/prestations/nettoyage-interieur-voiture).",
+    exterior:
+      "Une voiture qui dort dehors près du fleuve accumule pollen, sève et fientes. Un lavage classique suffit si vous le faites régulièrement. Si la peinture accroche sous les doigts, même propre, il faut une décontamination, puis éventuellement un [lustrage](/prestations/lustrage-polissage). Nous lavons à la main, devant chez vous, au centre comme à Sorges, Saint-Aubin ou Saint-Maurille. Les niveaux de lavage sont comparés sur la page [lavage auto à domicile](/prestations/lavage-exterieur-domicile).",
     faq: [
       {
         question: 'Combien coûte un nettoyage de voiture à domicile aux Ponts-de-Cé ?',
@@ -97,6 +125,10 @@ export const CITY_CONTENT = {
   bouchemaine: {
     sectors: ['Le bourg', 'La Pointe', 'Pruniers'],
     focus: ['nettoyage-interieur-voiture', 'lustrage-polissage', 'nettoyage-canape-matelas'],
+    interior:
+      "À Bouchemaine, l'intervention se fait dans votre allée ou votre cour, pendant que vous êtes chez vous. Comptez deux à trois heures pour un Coup de Propre, quatre à six pour une Sortie de Concession. Si vous avez aussi un canapé ou un matelas à reprendre, groupez les deux : nos machines servent aux sièges de voiture comme aux [textiles de la maison](/prestations/nettoyage-canape-matelas), et il n'y a qu'un seul déplacement. Pour choisir une formule : [Coup de Propre ou Sortie de Concession](/comparatifs/coup-de-propre-ou-sortie-de-concession).",
+    exterior:
+      "Du bourg à La Pointe et à Pruniers, nous lavons votre voiture à la main, sans que vous ayez à la sortir de chez vous. Le lavage extérieur comprend le prélavage, la carrosserie, les jantes, le rinçage et le séchage. Sur une peinture foncée, évitez les rouleaux : c'est là que les micro-rayures se voient le plus. Les prix par type de véhicule sont sur la page [tarifs](/tarifs).",
     faq: [
       {
         question: 'Combien coûte un nettoyage de voiture à domicile à Bouchemaine ?',
@@ -123,6 +155,10 @@ export const CITY_CONTENT = {
   'saint-barthelemy-danjou': {
     sectors: ['Centre-bourg', 'Secteur de Pignerolle', 'Zones d’activité proches de la rocade'],
     focus: ['nettoyage-interieur-voiture', 'renovation-optiques', 'lavage-exterieur-domicile'],
+    interior:
+      "C'est à Saint-Barthélemy-d'Anjou que nous avons repris l'habitacle d'un Kia Sportage dont le tapis conducteur disparaissait sous la boue : les photos avant et après sont plus bas. Pour ce genre d'état, la Sortie de Concession est la bonne formule, avec le shampouinage des tapis. Pour une voiture simplement poussiéreuse, le Coup de Propre suffit. Le contenu exact est sur la page [nettoyage intérieur de voiture](/prestations/nettoyage-interieur-voiture).",
+    exterior:
+      "La commune touche Angers, le déplacement est compris. Nous lavons les voitures à la main, chez vous ou sur le parking de votre entreprise, dans le bourg, vers Pignerolle ou dans les zones d'activité proches de la rocade. Si vos phares sont jaunis, profitez du passage : une [rénovation des phares](/prestations/renovation-optiques) se fait sur place, en une heure environ, après le lavage.",
     faq: [
       {
         question: "Combien coûte un nettoyage de voiture à domicile à Saint-Barthélemy-d'Anjou ?",
@@ -149,6 +185,10 @@ export const CITY_CONTENT = {
   'verrieres-en-anjou': {
     sectors: ["Saint-Sylvain-d'Anjou", 'Pellouailles-les-Vignes'],
     focus: ['nettoyage-interieur-voiture', 'desinfection-ozone', 'lavage-exterieur-domicile'],
+    interior:
+      "Trajets quotidiens vers Angers, enfants, courses : l'habitacle s'use plus vite que la carrosserie. Un Coup de Propre remet l'intérieur au propre en deux à trois heures, une Sortie de Concession reprend aussi les plastiques, les tapis et les rails de siège. Nous venons à Saint-Sylvain-d'Anjou comme à Pellouailles-les-Vignes, au même prix qu'à Angers. Pour une odeur installée, voyez d'abord [comment enlever une mauvaise odeur](/conseils/enlever-mauvaise-odeur-voiture).",
+    exterior:
+      "À une dizaine de kilomètres d'Angers, inutile de faire la route pour un lavage soigné : nous venons avec le matériel et notre réserve d'eau. Prélavage, lavage au gant, jantes, rinçage, séchage, en une heure environ. Avec la formule Sortie de Concession, le lavage extérieur passe à moitié prix. Les trois niveaux sont expliqués sur la page [lavage auto à domicile](/prestations/lavage-exterieur-domicile).",
     faq: [
       {
         question: "Couvrez-vous Saint-Sylvain-d'Anjou et Pellouailles-les-Vignes ?",
@@ -175,6 +215,10 @@ export const CITY_CONTENT = {
   beaucouze: {
     sectors: ['Centre-bourg', 'Pôle commercial de l’Atoll', "Zones d'activité de l'ouest angevin"],
     focus: ['nettoyage-interieur-voiture', 'lavage-exterieur-domicile', 'lustrage-polissage'],
+    interior:
+      "Trois voitures de notre galerie ont été nettoyées à Beaucouzé : une Citroën DS3, une Mini John Cooper Works et une Mercedes à la banquette ternie. Les photos avant et après sont plus bas. Si vous travaillez dans la zone, l'intervention se fait sur le parking de votre entreprise : vous laissez les clés le matin et vous retrouvez une voiture propre. Le détail des formules : [nettoyage intérieur de voiture](/prestations/nettoyage-interieur-voiture).",
+    exterior:
+      "Pour un lavage auto à Beaucouzé sans attendre dans une file, nous lavons votre voiture à la main, sur votre place de parking ou chez vous. Pas de rouleaux, pas de brosses : un prélavage, un gant et deux seaux. C'est aussi une solution pour les véhicules de société, avec une [offre professionnels](/pro) et une facture groupée. Les prix par véhicule sont sur la page [tarifs](/tarifs).",
     faq: [
       {
         question: 'Combien coûte un nettoyage de voiture à domicile à Beaucouzé ?',

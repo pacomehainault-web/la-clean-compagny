@@ -125,3 +125,20 @@
   gap: 12px;
   flex-wrap: wrap;
 }
+
+/* Libellés longs : ils passent à la ligne au lieu d'élargir la page. */
+.actions a {
+  white-space: normal;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  .card {
+    padding: 32px 22px 28px;
+  }
+
+  /* Le ruban « Recommandé » ne doit pas toucher le nom de la formule. */
+  .featured {
+    padding-top: 48px;
+  }
+}

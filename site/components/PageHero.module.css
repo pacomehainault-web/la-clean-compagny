@@ -8,6 +8,12 @@
   max-width: 20ch;
 }
 
+.long h1 {
+  max-width: 24ch;
+  font-size: clamp(2.1rem, 3vw + 1.1rem, 4rem);
+  line-height: 1.08;
+}
+
 .lead {
   margin-top: 18px;
   max-width: 60ch;

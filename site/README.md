@@ -217,6 +217,29 @@ Tout le contenu « métier » est centralisé dans `lib/data/` — pas besoin de
 | Les articles de conseils | `lib/data/articles.js` |
 | Téléphone, email, adresse, horaires, réseaux sociaux | `lib/constants.js` |
 
+## Référencement : comment c'est organisé
+
+Règle de base : **une question = une page**. Avant d'écrire quoi que ce soit, vérifier qu'aucune page ne répond déjà à la même recherche.
+
+| Vous voulez… | Fichier |
+| --- | --- |
+| Changer un prix | `lib/data/pricing.js` : la page `/tarifs`, les comparatifs, les articles et les données lues par Google suivent |
+| Ajouter un article | `lib/data/articlesPlanned.js`, puis ajouter son `slug` dans un dossier de `lib/data/clusters.js` |
+| Programmer sa sortie | Mettre une `date` future : il apparaît tout seul le matin du jour J, sans redéployer |
+| Citer un article pas encore sorti | `{{ La méthode est dans [cet article](/conseils/…).}}` : la phrase apparaît le jour de sa sortie |
+| Ajouter un comparatif | `lib/data/comparatifs.js`, puis son `slug` dans `lib/data/clusters.js` |
+| Savoir quoi écrire ensuite | La carte des sujets, en tête de `lib/data/clusters.js` |
+| Rediriger une page supprimée | `redirects()` dans `next.config.mjs` (toujours, sinon on perd ce que Google en savait) |
+
+- **Dates** : ne changer `updatedDate` (articles, comparatifs), `SERVICE_PAGES_UPDATED` ou les dates de `app/sitemap.js` que si le texte a vraiment changé.
+- **Bing et ChatGPT** : `vercel.json` appelle `/api/indexnow` chaque mardi pour signaler les pages nouvelles ou modifiées.
+- **IA** : `/robots.txt` autorise leurs robots, `/llms.txt` leur donne une fiche de faits à jour. Les deux se génèrent tout seuls.
+- **Ne pas faire** : une page par commune et par prestation (Google les considère comme des doublons), des liens achetés, du texte caché.
+
 ## Ajouter des photos
 
 Déposez vos images dans le sous-dossier correspondant de `public/images/` (`exterieur/`, `interieur/`, `avant-apres/`, `equipe/`), avec un nom de fichier descriptif (ex. `porsche-911-polissage-angers.jpg` — utile pour le SEO), puis ajoutez l'entrée correspondante dans `app/galerie/page.js` (ou dans les tableaux `EXTERIOR_PHOTOS` / `INTERIOR_PHOTOS`).
+
+Pour un avant/après, ajouter une ligne dans `PAIRS` (`lib/data/beforeAfter.js`) avec une légende, et la commune (`city`) si on la connaît : la photo s'affiche alors en premier sur la page de cette commune.
+
+⚠️ Avant de publier une photo prise au téléphone, par respect de la vie privée des clients : **exporter sans la position** (sur iPhone, au moment du partage : Options → désactiver « Position ») et flouter la plaque.

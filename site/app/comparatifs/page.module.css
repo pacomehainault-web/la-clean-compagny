@@ -1,0 +1,82 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: 22px;
+}
+
+.after {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 44px;
+}
+
+.after p {
+  margin-right: 10px;
+  font-weight: 700;
+}
+
+/* ---- Verdict : votre cas → ce qu'on vous conseille ---- */
+.verdict {
+  max-width: 900px;
+}
+
+.verdictTitle {
+  font-size: clamp(1.6rem, 1.6vw + 1rem, 2.2rem);
+  margin-bottom: 20px;
+}
+
+.verdictList {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.verdictRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px 28px;
+  padding: 17px 24px;
+}
+
+.verdictRow + .verdictRow {
+  border-top: 1px solid var(--color-border);
+}
+
+.verdictRow dt {
+  color: var(--color-text-muted);
+}
+
+.verdictRow dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .verdictRow {
+    grid-template-columns: 1fr;
+    padding: 15px 18px;
+  }
+
+  .verdictRow dt {
+    font-size: 0.94rem;
+  }
+}
+
+.byline {
+  margin-top: 18px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.byline a {
+  font-weight: 600;
+  color: var(--color-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

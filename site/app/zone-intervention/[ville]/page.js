@@ -7,15 +7,16 @@ import FAQAccordion from '@/components/FAQAccordion'
 import JsonLd from '@/components/JsonLd'
 import StaticBeforeAfterGallery from '@/components/StaticBeforeAfterGallery'
 import ComparisonTable from '@/components/ComparisonTable'
+import ContentBlocks from '@/components/ContentBlocks'
 import { IconMapPin, IconClock, IconShield, IconArrowRight, IconPhone, IconStar, IconGoogleG } from '@/components/Icons'
-import { CITIES, STANDALONE_CITIES, HOME_CITY_SLUG, getCity, cityHref } from '@/lib/data/cities'
+import { CITIES, STANDALONE_CITIES, HOME_CITY_SLUG, atCity, getCity, cityHref } from '@/lib/data/cities'
 import { getCityContent, SERVICE_CITY_PITCH } from '@/lib/data/cityContent'
 import { FORMULAS } from '@/lib/data/services'
 import { SERVICE_PAGES } from '@/lib/data/servicePages'
 import { FAQ_ITEMS } from '@/lib/data/faq'
-import { BEFORE_AFTER_PAIRS } from '@/lib/data/beforeAfter'
+import { getPairsForCity } from '@/lib/data/beforeAfter'
 import { REVIEWS, AGGREGATE_RATING } from '@/lib/data/reviews'
-import { FORMULAS_PRICING } from '@/lib/data/pricing'
+import { FORMULAS_PRICING, EXTERIOR_PRICING } from '@/lib/data/pricing'
 import { CONTACT, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
 import { breadcrumbSchema, faqPageSchema, cityServiceSchema } from '@/lib/schema'
@@ -32,6 +33,9 @@ function pick(list, count, offset) {
 // sont redirigées en amont (next.config.mjs) ; toute autre valeur renvoie un 404.
 export const dynamicParams = false
 
+// Les liens vers les articles programmés s'activent le jour de leur sortie.
+export const revalidate = 3600
+
 export function generateStaticParams() {
   return STANDALONE_CITIES.map((c) => ({ ville: c.slug }))
 }
@@ -42,10 +46,14 @@ export async function generateMetadata({ params }) {
   if (!city) return {}
 
   const fromPrice = FORMULAS_PRICING[0].prices.citadine
+  const pair = getPairsForCity(city.slug, 1)[0]
   return buildMetadata({
-    title: `Nettoyage voiture & lavage auto à ${city.name}, à domicile dès ${fromPrice} €`,
-    description: `Nettoyage voiture à domicile à ${city.name} : intérieur dès ${fromPrice} €, extérieur, lustrage, phares, céramique. Sans frais de déplacement, avis ${AGGREGATE_RATING.ratingValue}/5 sur Google, devis en ligne.`,
+    title: `Nettoyage voiture et lavage auto ${atCity(city)}, à domicile`,
+    absoluteTitle: true,
+    description: `Nettoyage voiture ${atCity(city)}, à domicile : intérieur dès ${fromPrice} €, lavage auto à la main dès ${EXTERIOR_PRICING[0].prices.citadine} €. Sans frais de déplacement, ${AGGREGATE_RATING.reviewCount} avis Google (${AGGREGATE_RATING.ratingValue}/5).`,
     path: `/zone-intervention/${city.slug}`,
+    image: pair.after,
+    imageAlt: pair.alt,
   })
 }
 
@@ -65,14 +73,21 @@ export default async function VillePage({ params }) {
     ...focus.map((slug) => SERVICE_PAGES.find((s) => s.slug === slug)).filter(Boolean),
     ...SERVICE_PAGES.filter((s) => !focus.includes(s.slug)),
   ]
-  // 5 paires : remplit exactement la grille (1 grande carte + 4)
-  const pairs = pick(BEFORE_AFTER_PAIRS, 5, cityIndex * 5)
-  const reviews = pick(
-    // Avis de clients uniquement (pas ceux de la famille du gérant).
-    REVIEWS.filter((r) => r.text.length > 90 && !r.author.includes('Soldet')),
-    3,
-    cityIndex * 3
-  )
+  // 5 paires : remplit exactement la grille (1 grande carte + 4). Les voitures
+  // réellement nettoyées dans la commune passent en premier.
+  const pairs = getPairsForCity(city.slug, 5, cityIndex * 4)
+  const localPairs = pairs.filter((p) => p.city === city.slug).length
+  // Avis de clients uniquement (pas ceux de la famille du gérant). `local.reviewers` :
+  // clients de la commune, affichés en premier.
+  const localReviews = (local?.reviewers ?? []).map((name) => REVIEWS.find((r) => r.author === name)).filter(Boolean)
+  const reviews = [
+    ...localReviews,
+    ...pick(
+      REVIEWS.filter((r) => r.text.length > 90 && !r.author.includes('Soldet') && !localReviews.includes(r)),
+      3,
+      cityIndex * 3
+    ),
+  ].slice(0, 3)
 
   return (
     <>
@@ -87,8 +102,8 @@ export default async function VillePage({ params }) {
       <JsonLd data={cityServiceSchema(city, services)} />
 
       <PageHero
-        eyebrow={`Detailing automobile à ${city.name}`}
-        title={`Nettoyage de voiture à domicile à ${city.name}`}
+        eyebrow={`Nettoyage et lavage auto ${atCity(city)}`}
+        title={`Nettoyage de voiture à domicile ${atCity(city)}`}
         lead={city.intro}
         breadcrumb={[{ label: "Zone d'intervention", href: '/zone-intervention' }, { label: city.name }]}
       />
@@ -105,6 +120,21 @@ export default async function VillePage({ params }) {
         </section>
       )}
 
+      {local?.interior && (
+        <section className="section-tight section-alt">
+          <div className={`container ${styles.duo}`}>
+            <div>
+              <h2>Nettoyage intérieur de voiture {atCity(city)}</h2>
+              <ContentBlocks blocks={[{ type: 'p', text: local.interior }]} />
+            </div>
+            <div>
+              <h2>Lavage auto {atCity(city)}</h2>
+              <ContentBlocks blocks={[{ type: 'p', text: local.exterior }]} />
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section">
         <div className="container">
           <div className={styles.grid}>
@@ -112,8 +142,8 @@ export default async function VillePage({ params }) {
               <div className={styles.point}>
                 <IconMapPin size={18} />
                 <span>
-                  Intervention directement à votre domicile ou sur votre lieu de travail à{' '}
-                  {city.name}, sans surcoût de déplacement dans notre zone habituelle
+                  Intervention directement à votre domicile ou sur votre lieu de travail{' '}
+                  {atCity(city)}, sans surcoût de déplacement dans notre zone habituelle
                   {city.distanceKm ? (
                     <>
                       {' '}
@@ -127,7 +157,7 @@ export default async function VillePage({ params }) {
                 <div className={styles.point}>
                   <IconMapPin size={18} />
                   <span>
-                    Secteurs couverts à {city.name} : {local.sectors.join(', ')}.
+                    Secteurs couverts {atCity(city)} : {local.sectors.join(', ')}.
                   </span>
                 </div>
               )}
@@ -151,7 +181,7 @@ export default async function VillePage({ params }) {
       <section className="section section-alt">
         <div className="container">
           <div className={styles.sectionHead}>
-            <span className="eyebrow">Nos prestations à {city.name}</span>
+            <span className="eyebrow">Nos prestations {atCity(city)}</span>
             <h2>Tout l&apos;entretien de votre voiture, sans bouger de {city.name}</h2>
             <p className={styles.sectionLead}>
               Mêmes prestations et mêmes tarifs qu&apos;à Angers, déplacement inclus.
@@ -161,10 +191,10 @@ export default async function VillePage({ params }) {
             {services.map((s) => (
               <Link href={`/prestations/${s.slug}`} className={styles.serviceCard} key={s.slug}>
                 <h3>
-                  {s.name} à {city.name}
+                  {s.name} {atCity(city)}
                 </h3>
                 <span className={styles.servicePrice}>{s.priceLine}</span>
-                <p>{SERVICE_CITY_PITCH[s.slug]}</p>
+                <p>{SERVICE_CITY_PITCH[s.slug] || s.summary}</p>
                 <span className={styles.serviceMore}>
                   En savoir plus <IconArrowRight size={14} />
                 </span>
@@ -177,7 +207,7 @@ export default async function VillePage({ params }) {
       <section className="section">
         <div className="container">
           <div className={styles.sectionHead}>
-            <span className="eyebrow">Nettoyage intérieur à {city.name}</span>
+            <span className="eyebrow">Nettoyage intérieur {atCity(city)}</span>
             <h2>Nos deux formules habitacle</h2>
           </div>
           <div className={styles.formulaGrid}>
@@ -192,9 +222,11 @@ export default async function VillePage({ params }) {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Nos réalisations</span>
-            <h2>Avant / après : le résultat d&apos;un nettoyage La Clean Compagny</h2>
+            <h2>Avant / après&nbsp;: le résultat d&apos;un nettoyage La Clean Compagny</h2>
             <p className={styles.sectionLead}>
-              Quelques véhicules nettoyés récemment dans l&apos;agglomération angevine.{' '}
+              {localPairs > 0
+                ? `Les premières photos ont été prises ${atCity(city)}, les autres dans l'agglomération angevine.`
+                : "Des véhicules nettoyés dans l'agglomération angevine."}{' '}
               <Link href="/galerie">Voir toute la galerie</Link>
             </p>
           </div>
@@ -206,9 +238,9 @@ export default async function VillePage({ params }) {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Comparer avant de choisir</span>
-            <h2>À domicile, en station ou vous-même ?</h2>
+            <h2>À domicile, en station ou vous-même&nbsp;?</h2>
           </div>
-          <ComparisonTable usLabel={`La Clean Compagny à ${city.name}`} />
+          <ComparisonTable usLabel={`La Clean Compagny ${atCity(city)}`} />
         </div>
       </section>
 
@@ -248,7 +280,7 @@ export default async function VillePage({ params }) {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Questions fréquentes</span>
-            <h2>Tout savoir avant de réserver à {city.name}</h2>
+            <h2>Tout savoir avant de réserver {atCity(city)}</h2>
           </div>
           <FAQAccordion items={faqItems} />
         </div>
