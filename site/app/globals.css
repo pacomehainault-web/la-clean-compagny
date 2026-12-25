@@ -398,6 +398,12 @@ ul {
   will-change: transform;
 }
 
+/* Sur un écran tactile, pas de curseur : sinon un arc bleu reste dans le coin. */
+html:not(.has-custom-cursor) .cursorDot,
+html:not(.has-custom-cursor) .cursorRing {
+  display: none;
+}
+
 .cursorDot {
   width: 8px;
   height: 8px;
