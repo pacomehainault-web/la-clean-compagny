@@ -27,8 +27,9 @@ const namesList = `${names.slice(0, -1).join(', ')} et ${names[names.length - 1]
 const fromPrice = FORMULAS_PRICING[0].prices.citadine
 
 export const metadata = buildMetadata({
-  title: `Nettoyage voiture à domicile : ${names.join(', ')}`,
-  description: `Nettoyage de voiture à domicile à ${namesList} : intérieur dès ${fromPrice} €, extérieur, lustrage, céramique. Sans frais de déplacement, devis rapide.`,
+  title: `Nettoyage voiture à domicile : ${names.slice(0, 3).join(', ')}`,
+  absoluteTitle: true,
+  description: `Nettoyage de voiture à domicile à ${namesList} : intérieur dès ${fromPrice} €, déplacement compris.`,
   path: GROUPED_COMMUNES_PATH,
 })
 

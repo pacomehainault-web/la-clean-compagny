@@ -140,6 +140,19 @@ const nextConfig = {
       },
       { source: '/zone-intervention/angers', destination: '/', permanent: true },
       ...groupedCommunes,
+      // Une question = une page (25/12/2026). Ces contenus visaient la même
+      // recherche qu'une page qui vend : ils y ont été fusionnés, et leur adresse
+      // y mène pour ne perdre ni les visiteurs ni ce que Google en savait.
+      { source: '/conseils/combien-coute-nettoyage-voiture-angers', destination: '/tarifs', permanent: true },
+      { source: '/conseils/nettoyage-domicile-vs-station-lavage', destination: '/comparatifs/domicile-ou-station-de-lavage', permanent: true },
+      { source: '/conseils/traitement-ceramique-pourquoi-comment', destination: '/prestations/traitement-ceramique', permanent: true },
+      { source: '/conseils/voiture-occasion-desinfection-ozone', destination: '/prestations/desinfection-ozone', permanent: true },
+      { source: '/prestations/nettoyage-interieur-voiture/trelaze', destination: '/zone-intervention/trelaze', permanent: true },
+      { source: '/prestations/nettoyage-interieur-voiture/avrille', destination: '/zone-intervention/avrille', permanent: true },
+      // Adresses que les gens tapent ou que d'autres sites peuvent lier.
+      { source: '/tarif', destination: '/tarifs', permanent: true },
+      { source: '/prix', destination: '/tarifs', permanent: true },
+      { source: '/blog', destination: '/conseils', permanent: true },
     ]
   },
 };

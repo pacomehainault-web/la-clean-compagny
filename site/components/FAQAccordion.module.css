@@ -11,6 +11,11 @@
   overflow: hidden;
 }
 
+.heading {
+  font: inherit;
+  letter-spacing: normal;
+}
+
 .question {
   width: 100%;
   display: flex;

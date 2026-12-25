@@ -87,7 +87,7 @@ export default function Audit({ settings, onSaveSettings }) {
                   <strong>{a.title}</strong>
                   <p>{a.how}</p>
                   <em>
-                    {a.done ? 'Fait le 22/11/2026' : checked[a.id] ? `Fait le ${formatDate(checked[a.id])}` : `À faire · ${a.who}`}
+                    {a.done ? `Fait le ${formatDate(a.doneOn || AUDIT_DATE)}` : checked[a.id] ? `Fait le ${formatDate(checked[a.id])}` : `À faire · ${a.who}`}
                   </em>
                 </div>
               </li>

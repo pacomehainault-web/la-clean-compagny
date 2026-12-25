@@ -1,16 +1,21 @@
 import Image from 'next/image'
 import Link from 'next/link'
+import JsonLd from '@/components/JsonLd'
 import PageHero from '@/components/PageHero'
 import { IconStar, IconSparkle, IconShield, IconDroplet, IconCheck, IconEye, IconTarget, IconArrowRight } from '@/components/Icons'
 import { SITE, CONTACT, telLink } from '@/lib/constants'
+import { profilePageSchema } from '@/lib/schema'
 import { buildMetadata } from '@/lib/seo'
 import styles from './page.module.css'
 
 export const metadata = buildMetadata({
-  title: 'Notre histoire — L’histoire d’Enzo Soldet',
+  title: 'Enzo Soldet, fondateur de La Clean Compagny à Angers',
+  absoluteTitle: true,
   description:
-    "Découvrez l'histoire de La Clean Compagny et de son fondateur, Enzo Soldet : d'électricien à passionné d'automobile, une entreprise née du jour au lendemain, par passion et souci du détail.",
+    "Qui est Enzo Soldet ? D'électricien à professionnel du nettoyage automobile, l'histoire du fondateur de La Clean Compagny, à domicile à Angers depuis 2023.",
   path: '/notre-histoire',
+  image: '/images/equipe/enzo-soldet-gerant-la-clean-compagny.jpg',
+  imageAlt: 'Enzo Soldet, fondateur et gérant de La Clean Compagny à Angers',
 })
 
 const VALUES = [
@@ -26,6 +31,7 @@ const VALUES = [
 export default function NotreHistoirePage() {
   return (
     <>
+      <JsonLd data={profilePageSchema('/notre-histoire')} />
       <PageHero
         eyebrow="Notre histoire"
         title="Une entreprise née d'une passion, pas d'un plan de carrière"

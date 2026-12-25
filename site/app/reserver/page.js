@@ -4,7 +4,8 @@ import BookingWizard from '@/components/BookingWizard'
 import { buildMetadata } from '@/lib/seo'
 
 export const metadata = buildMetadata({
-  title: 'Réserver en ligne — Nettoyage voiture à domicile à Angers',
+  title: 'Réserver un nettoyage de voiture à domicile à Angers',
+  absoluteTitle: true,
   description:
     'Choisissez votre prestation et votre créneau : La Clean Compagny vient nettoyer votre véhicule chez vous ou au travail, autour d’Angers. Confirmation immédiate.',
   path: '/reserver',

@@ -1,13 +1,14 @@
 .layout {
   display: grid;
-  grid-template-columns: 1fr 300px;
+  /* minmax(0, …) : un tableau large défile dans son cadre au lieu d'élargir la page. */
+  grid-template-columns: minmax(0, 1fr) 300px;
   gap: 48px;
   align-items: start;
 }
 
 @media (max-width: 900px) {
   .layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -26,6 +27,11 @@
   font-size: 1.02rem;
   line-height: 1.8;
   margin-bottom: 20px;
+}
+
+.prose .updated {
+  margin: 28px 0 0;
+  font-size: 0.86rem;
 }
 
 .sidebar {

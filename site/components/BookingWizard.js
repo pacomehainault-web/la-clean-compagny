@@ -301,7 +301,7 @@ export default function BookingWizard() {
                   )}
                 </div>
               )}
-              <p className={styles.note}>Nous venons chez vous ou sur votre lieu de travail, dans un rayon de {CONTACT.radiusKm} km autour d&apos;{CONTACT.city}.</p>
+              <p className={styles.note}>Nous venons chez vous ou sur votre lieu de travail, dans un rayon de {CONTACT.radiusKm}&nbsp;km autour d&apos;{CONTACT.city}.</p>
             </>
           )}
         </li>

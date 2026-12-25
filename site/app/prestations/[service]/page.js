@@ -10,6 +10,8 @@ import LeadForm from '@/components/LeadForm'
 import ComparisonTable from '@/components/ComparisonTable'
 import ReviewCards from '@/components/ReviewCards'
 import PricingMatrixTable from '@/components/PricingMatrixTable'
+import ClusterLinks from '@/components/ClusterLinks'
+import ContentCard from '@/components/ContentCard'
 import {
   IconArrowRight,
   IconDroplet,
@@ -22,12 +24,14 @@ import {
   IconCheck,
 } from '@/components/Icons'
 import { FORMULAS_PRICING, EXTERIOR_PRICING, CORRECTION_PRICING } from '@/lib/data/pricing'
-import { SERVICE_PAGES, getServicePage } from '@/lib/data/servicePages'
-import { getArticle } from '@/lib/data/articles'
+import { SERVICE_PAGES, SERVICE_PAGES_UPDATED, getServicePage } from '@/lib/data/servicePages'
+import { getPublishedArticle, contentImage } from '@/lib/data/articles'
+import { getComparatif } from '@/lib/data/comparatifs'
 import { CITIES, cityHref } from '@/lib/data/cities'
-import { getServiceCityPage, serviceCityHref } from '@/lib/data/serviceCityPages'
+import { getClusterOfPillar } from '@/lib/clusterContent'
 import { CONTACT, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
+import { fr } from '@/lib/typo'
 import { serviceSchema, faqPageSchema, breadcrumbSchema } from '@/lib/schema'
 import styles from './page.module.css'
 
@@ -48,6 +52,10 @@ const QUICK_CHECKS = [
   'Prix fixé au devis, sans surprise',
 ]
 
+// Les liens vers les articles programmés s'activent le jour de leur sortie.
+export const revalidate = 3600
+export const dynamicParams = false
+
 export function generateStaticParams() {
   return SERVICE_PAGES.map((s) => ({ service: s.slug }))
 }
@@ -57,10 +65,14 @@ export async function generateMetadata({ params }) {
   const service = getServicePage(slug)
   if (!service) return {}
 
+  const photo = service.realisations?.photos?.[0]
   return buildMetadata({
     title: service.metaTitle,
+    absoluteTitle: true,
     description: service.metaDescription,
     path: `/prestations/${service.slug}`,
+    image: photo?.src,
+    imageAlt: photo?.alt,
   })
 }
 
@@ -71,7 +83,21 @@ export default async function ServiceDetailPage({ params }) {
 
   const Icon = ICONS[service.icon]
   const related = (service.relatedServices || []).map(getServicePage).filter(Boolean)
-  const relatedArticles = (service.relatedArticles || []).map(getArticle).filter(Boolean)
+  const path = `/prestations/${service.slug}`
+  // Page pilier : toute sa grappe. Sinon : les comparatifs et articles liés déjà publiés.
+  const cluster = getClusterOfPillar(path)
+  const readings = cluster
+    ? []
+    : [
+        ...(service.relatedComparatifs || [])
+          .map(getComparatif)
+          .filter(Boolean)
+          .map((c) => ({ href: `/comparatifs/${c.slug}`, title: c.title, tag: 'Comparatif', image: contentImage(c) })),
+        ...(service.relatedArticles || [])
+          .map((slug) => getPublishedArticle(slug))
+          .filter(Boolean)
+          .map((a) => ({ href: `/conseils/${a.slug}`, title: a.title, tag: `${a.readTime} de lecture`, image: contentImage(a) })),
+      ]
   const priceGrid = PRICE_GRIDS[service.slug]
   const serviceIndex = SERVICE_PAGES.findIndex((s) => s.slug === service.slug)
 
@@ -119,7 +145,7 @@ export default async function ServiceDetailPage({ params }) {
             </div>
           </div>
           <div className={styles.formBandForm}>
-            <LeadForm source={`prestation-${service.slug}`} title={`${service.name} : être rappelé`} defaultService={service.textile ? 'Canapé, matelas, tapis' : undefined} />
+            <LeadForm source={`prestation-${service.slug}`} title={fr(`${service.name} : être rappelé`)} defaultService={service.textile ? 'Canapé, matelas, tapis' : service.leadService} />
           </div>
         </div>
       </section>
@@ -130,6 +156,12 @@ export default async function ServiceDetailPage({ params }) {
             <article className={styles.prose}>
               <TableOfContents blocks={service.content} />
               <ContentBlocks blocks={service.content} />
+              <p className={styles.updated}>
+                Mis à jour le{' '}
+                <time dateTime={SERVICE_PAGES_UPDATED}>
+                  {new Date(SERVICE_PAGES_UPDATED).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}
+                </time>
+              </p>
             </article>
 
             <aside className={styles.sidebar}>
@@ -176,8 +208,11 @@ export default async function ServiceDetailPage({ params }) {
             </div>
             <PricingMatrixTable services={priceGrid.rows} />
             <p className={styles.priceNote}>
-              Prix de départ selon le gabarit du véhicule, déplacement inclus jusqu&apos;à {CONTACT.radiusKm} km
-              d&apos;Angers. Le prix exact est confirmé au devis selon l&apos;état du véhicule.
+              Prix de départ selon le gabarit du véhicule, déplacement inclus jusqu&apos;à {CONTACT.radiusKm}&nbsp;km
+              d&apos;Angers. Le prix exact est confirmé au devis selon l&apos;état du véhicule.{' '}
+              <Link href="/tarifs" className={styles.inlineLink}>
+                Voir tous les tarifs
+              </Link>
             </p>
           </div>
         </section>
@@ -188,14 +223,14 @@ export default async function ServiceDetailPage({ params }) {
           <div className="container">
             <div className={styles.sectionHead}>
               <span className="eyebrow">La preuve par l&apos;image</span>
-              <h2>Nos réalisations : {service.name.toLowerCase()}</h2>
+              <h2>{fr(`Nos réalisations : ${service.name.toLowerCase()}`)}</h2>
             </div>
             {service.realisations.pairs?.length > 0 && (
               <div className={styles.realisationsGrid}>
                 {service.realisations.pairs.map((pair) => (
                   <div className={styles.realisationCard} key={pair.before}>
                     <BeforeAfterSlider before={pair.before} after={pair.after} alt={pair.alt} />
-                    <p className={styles.realisationCaption}>{pair.caption}</p>
+                    <p className={styles.realisationCaption}>{fr(pair.caption)}</p>
                   </div>
                 ))}
               </div>
@@ -215,7 +250,7 @@ export default async function ServiceDetailPage({ params }) {
             <span className="eyebrow">Avis clients</span>
             <h2>{service.textile ? 'Ils nous ont fait confiance' : 'Ils nous ont confié leur voiture'}</h2>
           </div>
-          <ReviewCards offset={serviceIndex * 3} />
+          <ReviewCards offset={serviceIndex * 3} authors={service.reviewers} />
         </div>
       </section>
 
@@ -225,7 +260,7 @@ export default async function ServiceDetailPage({ params }) {
           <div className="container" style={{ maxWidth: 1000 }}>
             <div className={styles.sectionHead}>
               <span className="eyebrow">Comparer avant de choisir</span>
-              <h2>{service.name} : à domicile, en station ou vous-même ?</h2>
+              <h2>{fr(`${service.name} : à domicile, en station ou vous-même ?`)}</h2>
             </div>
             <ComparisonTable />
           </div>
@@ -236,25 +271,29 @@ export default async function ServiceDetailPage({ params }) {
         <div className="container" style={{ maxWidth: 820 }}>
           <div className={styles.sectionHead}>
             <span className="eyebrow">Questions fréquentes</span>
-            <h2>{service.name} : vos questions</h2>
+            <h2>{fr(`${service.name} : vos questions`)}</h2>
           </div>
           <FAQAccordion items={service.faq} />
         </div>
       </section>
 
-      {relatedArticles.length > 0 && (
+      {cluster && (
         <section className="section">
-          <div className="container">
+          <div className="container" style={{ maxWidth: 1000 }}>
+            <ClusterLinks cluster={cluster} current={path} title={`Conseils et comparatifs : ${cluster.title.toLowerCase()}`} max={10} />
+          </div>
+        </section>
+      )}
+
+      {readings.length > 0 && (
+        <section className="section">
+          <div className="container" style={{ maxWidth: 1000 }}>
             <div className={styles.sectionHead}>
-              <span className="eyebrow">Pour aller plus loin</span>
-              <h2>Nos conseils liés</h2>
+              <h2>Pour bien choisir</h2>
             </div>
             <div className={styles.articleLinks}>
-              {relatedArticles.map((a) => (
-                <Link href={`/conseils/${a.slug}`} className={`card ${styles.articleCard}`} key={a.slug}>
-                  <span>{a.title}</span>
-                  <IconArrowRight size={16} />
-                </Link>
+              {readings.map((item) => (
+                <ContentCard item={item} compact key={item.href} />
               ))}
             </div>
           </div>
@@ -264,7 +303,7 @@ export default async function ServiceDetailPage({ params }) {
       <section className="section section-alt">
         <div className={`container ${styles.finalGrid}`}>
         <div className={styles.finalText}>
-          <span className="eyebrow">Angers et {CONTACT.radiusKm} km alentour</span>
+          <span className="eyebrow">Angers et {CONTACT.radiusKm}&nbsp;km alentour</span>
           <h2 style={{ marginTop: 14 }}>
             Disponible sur toute notre{' '}
             <Link href="/zone-intervention" className={styles.inlineLink}>
@@ -277,15 +316,11 @@ export default async function ServiceDetailPage({ params }) {
             {service.name} à domicile à :
           </p>
           <div className={styles.cityLinks}>
-            {CITIES.map((c) => {
-              // Une commune qui a sa page « prestation + commune » pointe dessus.
-              const dedicated = getServiceCityPage(service.slug, c.slug)
-              return (
-                <Link href={dedicated ? serviceCityHref(dedicated) : cityHref(c)} className={styles.cityLink} key={c.slug}>
-                  {c.name}
-                </Link>
-              )
-            })}
+            {CITIES.map((c) => (
+              <Link href={cityHref(c)} className={styles.cityLink} key={c.slug}>
+                {c.name}
+              </Link>
+            ))}
           </div>
           <div style={{ marginTop: 28, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
             <Link href="/reserver" className="btn btn-cta">
@@ -304,7 +339,7 @@ export default async function ServiceDetailPage({ params }) {
             title="Recevoir mon prix"
             subtitle="Laissez votre numéro, Enzo vous rappelle sous 24h ouvrées."
             withVehicle={!service.textile}
-            defaultService={service.textile ? 'Canapé, matelas, tapis' : undefined}
+            defaultService={service.textile ? 'Canapé, matelas, tapis' : service.leadService}
           />
         </div>
         </div>

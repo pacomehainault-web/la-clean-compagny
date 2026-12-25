@@ -2,6 +2,7 @@ import styles from './PricingMatrixTable.module.css'
 import { VEHICLE_TIERS, PRICED_TIER_IDS, EXTERIOR_PROMO, EXTERIOR_PROMO_FROM } from '@/lib/data/pricing'
 
 const PRICED_TIERS = VEHICLE_TIERS.filter((t) => PRICED_TIER_IDS.includes(t.id))
+const TIER_LABEL = Object.fromEntries(VEHICLE_TIERS.map((t) => [t.id, t.label]))
 
 export default function PricingMatrixTable({ services }) {
   return (
@@ -33,7 +34,7 @@ export default function PricingMatrixTable({ services }) {
                 )}
               </td>
               {PRICED_TIER_IDS.map((tierId) => (
-                <td key={tierId} className={styles.priceCell}>
+                <td key={tierId} className={styles.priceCell} data-label={TIER_LABEL[tierId]}>
                   <span className={styles.priceCellFrom}>dès</span> {s.prices[tierId]} €
                 </td>
               ))}

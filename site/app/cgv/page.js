@@ -36,7 +36,7 @@ export default function CGVPage() {
               rénovation esthétique (polissage, lustrage, traitement céramique, décontamination,
               rénovation d&apos;optiques, désinfection à l&apos;ozone) sur véhicules du quotidien,
               utilitaires et véhicules de prestige, réalisées à domicile ou sur tout lieu convenu
-              avec le client, dans un rayon de {CONTACT.radiusKm} km autour d&apos;Angers.
+              avec le client, dans un rayon de {CONTACT.radiusKm}&nbsp;km autour d&apos;Angers.
             </p>
 
             <h2>Article 3 — Devis et tarifs</h2>

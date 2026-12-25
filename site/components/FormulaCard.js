@@ -44,7 +44,7 @@ export default function FormulaCard({ formula }) {
         <Link href={`/reserver?prestation=${encodeURIComponent(formula.name)}`} className="btn btn-cta btn-sm">
           Réserver cette formule
         </Link>
-        <Link href="/prestations" className="btn btn-ghost btn-sm">
+        <Link href="/comparatifs/coup-de-propre-ou-sortie-de-concession" className="btn btn-ghost btn-sm">
           Voir le détail de la formule {formula.name}
         </Link>
       </div>

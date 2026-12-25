@@ -7,6 +7,7 @@ import ReviewsCarousel from '@/components/ReviewsCarousel'
 import StaticBeforeAfterGallery from '@/components/StaticBeforeAfterGallery'
 import ComparisonTable from '@/components/ComparisonTable'
 import FAQAccordion from '@/components/FAQAccordion'
+import ContentCard from '@/components/ContentCard'
 import JsonLd from '@/components/JsonLd'
 import { IconArrowRight, IconCheck, IconPhone } from '@/components/Icons'
 import { SERVICE_PAGES } from '@/lib/data/servicePages'
@@ -19,6 +20,8 @@ import { getRotatingIndex } from '@/lib/rotatingSelection'
 import { FORMULAS_PRICING, EXTERIOR_PRICING, EXTERIOR_PROMO, EXTERIOR_PROMO_PRICES, VEHICLE_TIERS, PRICED_TIER_IDS, formatEuro } from '@/lib/data/pricing'
 import { FORMULAS } from '@/lib/data/services'
 import { BEFORE_AFTER_PAIRS } from '@/lib/data/beforeAfter'
+import { getPublishedArticles, contentImage } from '@/lib/data/articles'
+import { getComparatif } from '@/lib/data/comparatifs'
 
 // Page d'accueil « conversion » (refonte de novembre 2026, sur le modèle des
 // sites les mieux classés à Angers) : un seul objectif, faire appeler, réserver
@@ -44,7 +47,7 @@ export const metadata = buildMetadata({
   path: '/',
 })
 
-// Régénère la page toutes les heures (rotation des avant/après).
+// Régénère la page toutes les heures (rotation des avant/après, derniers conseils).
 export const revalidate = 3600
 
 const ANGERS = getCity(HOME_CITY_SLUG)
@@ -54,7 +57,7 @@ const MAIN_SERVICES = [
   { slug: 'nettoyage-interieur-voiture', title: 'Nettoyage intérieur', text: 'Aspiration, plastiques, vitres, tapis, odeurs', img: '/images/interieur/aston-martin-vantage-s-nettoyage-interieur-angers.jpg', alt: 'Habitacle cuir d’Aston Martin Vantage S après un nettoyage intérieur à Angers' },
   { slug: 'lavage-exterieur-domicile', title: 'Lavage extérieur', text: 'Lavage manuel, jantes, séchage, devant chez vous', img: '/images/exterieur/ferrari-lavage-mousse-angers.jpg', alt: 'Ferrari couverte de mousse pendant un lavage extérieur La Clean Compagny à Angers' },
   { slug: 'lustrage-polissage', title: 'Lustrage et polissage', text: 'Brillance retrouvée, micro-rayures effacées', img: '/images/exterieur/porsche-911-gt3-polissage-showroom-angers.jpg', alt: 'Porsche 911 GT3 rouge brillante après un polissage à Angers' },
-  { slug: 'renovation-optiques', title: 'Rénovation des phares', text: 'Phares jaunis rendus transparents', img: '/images/lustrage/lustrage-reflet-phare.jpg', alt: 'Reflet sur un phare rénové' },
+  { slug: 'renovation-optiques', title: 'Rénovation des phares', text: 'Phares jaunis rendus transparents', img: '/images/lustrage/mini-phare-aile-lustrage-angers.jpg', alt: 'Reflet sur un phare rénové' },
 ].map((s) => ({ ...s, priceLine: SERVICE_PAGES.find((p) => p.slug === s.slug)?.priceLine }))
 
 const OTHER_SERVICES = [
@@ -105,8 +108,10 @@ const OFFERED = [
   { href: '/prestations/nettoyage-interieur-voiture', label: 'Nettoyage intérieur de voiture' },
   { href: '/prestations/lavage-exterieur-domicile', label: 'Lavage extérieur à la main' },
   { href: '/prestations/lustrage-polissage', label: 'Lustrage et polissage de carrosserie' },
+  { href: '/prestations/traitement-ceramique', label: 'Traitement céramique' },
   { href: '/prestations/renovation-optiques', label: 'Rénovation des phares' },
   { href: '/prestations/desinfection-ozone', label: 'Désinfection à l’ozone (odeurs, tabac, animaux)' },
+  { href: '/prestations/nettoyage-canape-matelas', label: 'Nettoyage de canapé, matelas et tapis' },
   { href: '/pro', label: 'Entretien de flottes et véhicules professionnels' },
 ]
 
@@ -137,6 +142,11 @@ const STEPS = [
 // FAQ de l'accueil : celle d'Angers + les questions qu'on nous pose le plus avant de réserver.
 const HOME_FAQ = [
   ...ANGERS.faq,
+  {
+    question: 'Où faire nettoyer sa voiture à Angers ?',
+    answer:
+      "Pour la carrosserie seule, une station de lavage suffit. Pour l'habitacle ou un nettoyage complet, il faut un centre de lavage à la main ou un professionnel qui vient chez vous. Les cinq solutions sont comparées, prix compris, dans [où faire nettoyer sa voiture à Angers](/comparatifs/ou-faire-nettoyer-sa-voiture-angers).",
+  },
   {
     question: 'Combien de temps dure un nettoyage de voiture ?',
     answer: `Comptez ${FORMULA_DETAILS[0]?.duration || '2h à 3h'} pour un Coup de Propre (nettoyage intérieur complet) et ${FORMULA_DETAILS[1]?.duration || '4h à 6h'} pour une Sortie de Concession (remise en état complète de l'habitacle). La durée dépend aussi de l'état du véhicule.`,
@@ -173,6 +183,16 @@ function CtaPair({ dark = false }) {
 export default function HomePage() {
   const baseIndex = getRotatingIndex(BEFORE_AFTER_PAIRS.length, { namespace: 'home' })
   const pairs = Array.from({ length: 5 }, (_, i) => BEFORE_AFTER_PAIRS[(baseIndex + i) % BEFORE_AFTER_PAIRS.length])
+  // Deux comparatifs, puis les deux derniers conseils parus : un article qui sort
+  // est relié depuis l'accueil le jour même, donc trouvé plus vite par Google.
+  const readings = [
+    ...['ou-faire-nettoyer-sa-voiture-angers', 'coup-de-propre-ou-sortie-de-concession']
+      .map(getComparatif)
+      .map((c) => ({ href: `/comparatifs/${c.slug}`, title: c.title, tag: 'Comparatif', image: contentImage(c) })),
+    ...getPublishedArticles()
+      .slice(0, 2)
+      .map((a) => ({ href: `/conseils/${a.slug}`, title: a.title, tag: 'Conseil', image: contentImage(a) })),
+  ]
 
   return (
     <>
@@ -229,6 +249,10 @@ export default function HomePage() {
           <div className={styles.sectionHead}>
             <span className="eyebrow">Nos prestations</span>
             <h2>Ce qu&apos;on fait pour votre voiture, à Angers et alentour</h2>
+            <p className={styles.sectionLead}>
+              {SITE.name} nettoie les voitures à domicile à {CONTACT.city} et dans un rayon de {CONTACT.radiusKm}&nbsp;km
+              depuis {SITE.foundedYear}. Le prix comprend le déplacement, les produits et le matériel.
+            </p>
           </div>
           <div className={styles.serviceGrid}>
             {MAIN_SERVICES.map((s) => (
@@ -250,7 +274,7 @@ export default function HomePage() {
                 {o.label}
               </Link>
             ))}
-            <Link href="/prestations" className={styles.chipLink}>
+            <Link href="/tarifs" className={styles.chipLink}>
               Tous les tarifs
             </Link>
           </div>
@@ -262,7 +286,7 @@ export default function HomePage() {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Nettoyage, lavage ou detailing ?</span>
-            <h2>Nettoyage auto à Angers : quelle prestation choisir ?</h2>
+            <h2>Nettoyage auto à Angers&nbsp;: quelle prestation choisir&nbsp;?</h2>
           </div>
           <div className={styles.words}>
             <div>
@@ -377,7 +401,7 @@ export default function HomePage() {
           <div>
             <p className={styles.ctaBandTitle}>La même chose pour votre voiture ?</p>
             <p className={styles.ctaBandSub}>
-              Nettoyage intérieur dès {FROM_PRICE} €, déplacement compris jusqu&apos;à {CONTACT.radiusKm} km d&apos;Angers.
+              Nettoyage intérieur dès {FROM_PRICE} €, déplacement compris jusqu&apos;à {CONTACT.radiusKm}&nbsp;km d&apos;Angers.
             </p>
           </div>
           <CtaPair dark />
@@ -389,9 +413,12 @@ export default function HomePage() {
         <div className="container" style={{ maxWidth: 1000 }}>
           <div className={styles.sectionHead}>
             <span className="eyebrow">Comparer avant de choisir</span>
-            <h2>À domicile, en station ou vous-même ?</h2>
+            <h2>À domicile, en station ou vous-même&nbsp;?</h2>
           </div>
           <ComparisonTable />
+          <Link href="/comparatifs/ou-faire-nettoyer-sa-voiture-angers" className={styles.textLink} style={{ marginTop: 22 }}>
+            Les 5 solutions comparées, prix compris <IconArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
@@ -487,8 +514,8 @@ export default function HomePage() {
                   </tbody>
                 </table>
               </div>
-              <Link href="/prestations" className={styles.textLink}>
-                Lustrage, polissage, phares, ozone, céramique : tous les tarifs <IconArrowRight size={16} />
+              <Link href="/tarifs" className={styles.textLink}>
+                Lustrage, polissage, phares, ozone : tous les tarifs <IconArrowRight size={16} />
               </Link>
             </article>
 
@@ -547,12 +574,29 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 8 bis. Pour choisir : comparatifs et derniers conseils */}
+      <section className="section-tight">
+        <div className="container">
+          <div className={styles.sectionHead}>
+            <h2>À lire avant de réserver</h2>
+          </div>
+          <div className={styles.readings}>
+            {readings.map((item) => (
+              <ContentCard item={item} compact key={item.href} />
+            ))}
+          </div>
+          <Link href="/conseils" className={styles.textLink} style={{ marginTop: 22 }}>
+            Tous nos conseils par dossier <IconArrowRight size={16} />
+          </Link>
+        </div>
+      </section>
+
       {/* 9. Zone + dernier formulaire */}
       <section className="section">
         <div className={`container ${styles.final}`}>
           <div className={styles.finalText}>
             <span className="eyebrow">Zone d&apos;intervention</span>
-            <h2>On vient chez vous, à Angers et jusqu&apos;à {CONTACT.radiusKm} km</h2>
+            <h2>On vient chez vous, à Angers et jusqu&apos;à {CONTACT.radiusKm}&nbsp;km</h2>
             <p>
               Tous les quartiers d&apos;Angers ({ANGERS.neighborhoods.join(', ')}) et les communes voisines, sans
               frais de déplacement :

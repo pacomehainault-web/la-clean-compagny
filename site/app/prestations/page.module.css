@@ -25,192 +25,77 @@
   }
 }
 
+.group + .group {
+  margin-top: 52px;
+}
+
+.groupTitle {
+  margin-bottom: 20px;
+  font-size: clamp(1.5rem, 1.4vw + 1rem, 2.1rem);
+}
+
 .hubCard {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-}
-
-.hubCardName {
-  font-weight: 700;
-  font-size: 1.02rem;
-  color: var(--color-text);
-}
-
-.hubCardPrice {
-  font-size: 0.86rem;
-  color: var(--color-brand-blue);
-  font-weight: 600;
-}
-
-.hubCardLink {
-  margin-top: 10px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-size: 0.84rem;
-  color: var(--color-text-muted);
-}
-
-.highlightRow {
-  margin-top: 26px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 20px;
-}
-
-@media (max-width: 700px) {
-  .highlightRow {
-    grid-template-columns: 1fr;
-  }
-}
-
-.highlightCard {
-  position: relative;
-  padding: 24px 26px;
+  gap: 10px;
+  padding: 24px;
+  border: 1px solid var(--color-border);
   border-radius: var(--radius-md);
-  background: var(--color-brand-blue-soft);
-  border: 1px solid rgba(10, 108, 255, 0.22);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
 }
 
-.highlightLabel {
-  position: absolute;
-  top: -1px;
-  right: 22px;
-  padding: 5px 12px;
-  border-radius: 0 0 8px 8px;
-  background: var(--gradient-cta);
-  color: #fff;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+.hubCard:hover {
+  border-color: rgba(10, 108, 255, 0.4);
+  box-shadow: 0 18px 38px -20px rgba(10, 79, 196, 0.35);
 }
 
-.highlightTop {
+.hubCardTop {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px 16px;
+  gap: 14px;
 }
 
-.highlightTop h3 {
-  font-size: 1.1rem;
+.hubCardName {
+  font-family: var(--font-heading), sans-serif;
+  font-size: 1.14rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.015em;
 }
 
-.highlightPrice {
+.hubCardPrice {
+  flex: none;
+  font-size: 0.9rem;
   font-weight: 700;
   color: var(--color-blue-dark);
-  white-space: nowrap;
 }
 
-.highlightCard p {
-  margin-top: 8px;
-  font-size: 0.88rem;
+.hubCardText {
+  font-size: 0.94rem;
+  line-height: 1.6;
   color: var(--color-text-muted);
 }
 
-.inlineNote {
-  margin-top: 20px;
+.hubCtas {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.88rem;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 40px;
+}
+
+.sectionText {
+  margin-top: 14px;
+  color: var(--color-text-muted);
+}
+
+.sectionText a {
   font-weight: 600;
-  color: var(--color-text-muted);
-}
-
-.inlineNote svg {
-  flex: none;
-  color: var(--color-brand-blue);
-}
-
-.opticsAndCare {
-  display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
-  gap: 24px;
-}
-
-@media (max-width: 800px) {
-  .opticsAndCare {
-    grid-template-columns: 1fr;
-  }
-}
-
-.opticsCard,
-.careCard {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  padding: 28px;
-  box-shadow: var(--shadow-soft);
-}
-
-.opticsCard h3,
-.careCard h3 {
-  font-size: 1.1rem;
-  margin-bottom: 6px;
-}
-
-.opticsUnit {
-  color: var(--color-text-muted);
-  font-size: 0.9rem;
-}
-
-.opticsUnit strong {
-  color: var(--color-text);
-}
-
-.opticsLevels {
-  margin-top: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.opticsLevelRow {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--color-surface-2);
-  font-size: 0.9rem;
-}
-
-.careTableWrap {
-  margin-top: 16px;
-  overflow-x: auto;
-}
-
-.careTable {
-  width: 100%;
-  border-collapse: collapse;
-}
-
-.careTable td {
-  padding: 12px 4px;
-  font-size: 0.92rem;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.careTable tr:last-child td {
-  border-bottom: none;
-}
-
-.carePriceCell {
-  text-align: right;
-  white-space: nowrap;
-  font-weight: 700;
-  color: var(--color-text);
-}
-
-.careFootnote {
-  margin-top: 28px;
-  font-size: 0.86rem;
-  color: var(--color-text-muted);
-  text-align: center;
+  color: var(--color-blue-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .prestigeBanner {
@@ -252,6 +137,11 @@
 
 .prestigeBanner h2 {
   color: var(--color-bg);
+}
+
+.prestigeBanner :global(.btn-outline) {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.55);
 }
 
 .prestigeBanner :global(.lead) {
@@ -336,40 +226,4 @@
   background: #fff;
   color: var(--color-blue-dark);
   box-shadow: 0 10px 30px -8px rgba(0, 0, 0, 0.3);
-}
-
-.terms {
-  margin-top: 32px;
-  padding: 24px 28px;
-  border-radius: var(--radius-md);
-  background: var(--color-surface-2);
-  border: 1px solid var(--color-border);
-}
-
-.termsTitle {
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--color-text-faint);
-  margin-bottom: 12px;
-}
-
-.terms ul {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  padding-left: 18px;
-}
-
-.terms li {
-  font-size: 0.8rem;
-  color: var(--color-text-muted);
-  line-height: 1.6;
-}
-
-.termsVat {
-  margin-top: 12px;
-  font-size: 0.8rem;
-  color: var(--color-text-faint);
 }

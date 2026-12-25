@@ -6,15 +6,19 @@ import PhotoGallery from '@/components/PhotoGallery'
 import { IconArrowRight } from '@/components/Icons'
 import { CONTACT, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
+import JsonLd from '@/components/JsonLd'
+import { breadcrumbSchema, imageGallerySchema } from '@/lib/schema'
 import { getRotatingIndex } from '@/lib/rotatingSelection'
 import { BEFORE_AFTER_PAIRS } from '@/lib/data/beforeAfter'
 import styles from './page.module.css'
 
 export const metadata = buildMetadata({
-  title: 'Galerie — Avant / Après & réalisations',
-  description:
-    "Découvrez nos réalisations en images : comparatifs avant/après interactifs, nettoyage intérieur et extérieur sur véhicules du quotidien, utilitaires et voitures de prestige.",
+  title: 'Nettoyage de voiture avant / après : nos photos à Angers',
+  absoluteTitle: true,
+  description: `Nettoyage de voiture avant / après : ${BEFORE_AFTER_PAIRS.length} comparaisons en photo, à Angers, Trélazé, Beaucouzé et alentour. Habitacles, sièges, moquettes et coffres.`,
   path: '/galerie',
+  image: '/images/avant-apres/nettoyage-interieur-citroen-c4-picasso-angers-apres.jpg',
+  imageAlt: 'Habitacle de Citroën C4 Picasso nettoyé à Trélazé',
 })
 
 // Régénère la page toutes les heures : suffisant pour suivre la rotation de
@@ -39,18 +43,32 @@ const INTERIOR_PHOTOS = [
   { src: '/images/interieur/utilitaire-nettoyage-interieur-angers.jpg', alt: 'Véhicule utilitaire — nettoyage intérieur à Angers', caption: 'Utilitaire' },
 ]
 
-const STATIC_RESULTS_IDS = [2, 5, 8, 11, 13]
-const STATIC_RESULTS = STATIC_RESULTS_IDS.map((n) => BEFORE_AFTER_PAIRS.find((p) => p.id === n))
-
 export default function GaleriePage() {
   const featuredBeforeAfter = BEFORE_AFTER_PAIRS[getRotatingIndex(BEFORE_AFTER_PAIRS.length, { namespace: 'galerie' })]
+  const otherPairs = BEFORE_AFTER_PAIRS.filter((p) => p.id !== featuredBeforeAfter.id)
 
   return (
     <>
+      <JsonLd
+        data={breadcrumbSchema([
+          { name: 'Accueil', path: '/' },
+          { name: 'Galerie', path: '/galerie' },
+        ])}
+      />
+      <JsonLd
+        data={imageGallerySchema({
+          path: '/galerie',
+          name: 'Nettoyage de voiture avant / après à Angers',
+          images: BEFORE_AFTER_PAIRS.flatMap((p) => [
+            { src: p.before, caption: `${p.alt}, avant` },
+            { src: p.after, caption: `${p.alt}, après` },
+          ]),
+        })}
+      />
       <PageHero
         eyebrow="Galerie"
-        title="Nos réalisations, en images"
-        lead="Citadines, berlines, SUV, utilitaires ou voitures de prestige : chaque véhicule reçoit le même niveau d'exigence. Faites glisser le curseur pour comparer l'avant et l'après."
+        title="Nettoyage de voiture : avant et après"
+        lead={`${BEFORE_AFTER_PAIRS.length} comparaisons en photo, prises avant et après notre passage, à Angers et dans les communes voisines.`}
         breadcrumb={[{ label: 'Galerie' }]}
       />
 
@@ -61,7 +79,12 @@ export default function GaleriePage() {
             <h2>Avant / Après</h2>
           </div>
           <div className={styles.sliderSingle}>
-            <BeforeAfterSlider key={featuredBeforeAfter.before} {...featuredBeforeAfter} />
+            <BeforeAfterSlider
+              key={featuredBeforeAfter.before}
+              before={featuredBeforeAfter.before}
+              after={featuredBeforeAfter.after}
+              alt={featuredBeforeAfter.alt}
+            />
           </div>
         </div>
       </section>
@@ -70,9 +93,9 @@ export default function GaleriePage() {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Résultats en images</span>
-            <h2>D&apos;autres projets réalisés</h2>
+            <h2>Toutes nos voitures avant / après</h2>
           </div>
-          <StaticBeforeAfterGallery pairs={STATIC_RESULTS} />
+          <StaticBeforeAfterGallery pairs={otherPairs} />
         </div>
       </section>
 

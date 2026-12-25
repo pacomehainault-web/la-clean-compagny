@@ -33,13 +33,13 @@
 
 .formulaGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 26px;
 }
 
 @media (max-width: 800px) {
   .formulaGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -318,4 +318,28 @@
   margin-top: 22px;
   font-weight: 600;
   color: var(--color-brand-blue);
+}
+
+/* ---- Deux textes propres à la commune : intérieur et lavage ---- */
+.duo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px 64px;
+}
+
+.duo h2 {
+  font-size: clamp(1.5rem, 1.4vw + 1rem, 2.1rem);
+  line-height: 1.12;
+}
+
+.duo p {
+  margin-top: 16px;
+  color: var(--color-text-muted);
+  line-height: 1.75;
+}
+
+@media (max-width: 860px) {
+  .duo {
+    grid-template-columns: 1fr;
+  }
 }

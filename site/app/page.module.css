@@ -666,3 +666,10 @@
   color: var(--color-brand-blue);
   font-weight: 600;
 }
+
+/* ---- À lire avant de réserver ---- */
+.readings {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: 14px;
+}

@@ -8,7 +8,8 @@ import { buildMetadata } from '@/lib/seo'
 import styles from './page.module.css'
 
 export const metadata = buildMetadata({
-  title: 'Événements automobiles à Angers — stands et rassemblements',
+  title: 'Événements automobiles à Angers : stands et rassemblements',
+  absoluteTitle: true,
   description:
     'La Clean Compagny sur les rassemblements et expositions automobiles de la région angevine : stands, démonstrations, partenariats. Photos et rendez-vous.',
   path: '/evenements',
@@ -28,8 +29,8 @@ const EVENT_PHOTOS = [
     aspect: '3 / 4',
   },
   {
-    src: '/images/evenements/intervention-domicile-la-clean-compagny-1.jpg',
-    alt: 'La Clean Compagny en intervention sur un véhicule',
+    src: '/images/evenements/enzo-nettoyage-utilitaire-angers.jpg',
+    alt: 'Enzo, de La Clean Compagny, nettoie un utilitaire sur place',
     caption: 'Intervention sur place',
     aspect: '3 / 4',
   },
@@ -40,8 +41,8 @@ const EVENT_PHOTOS = [
     aspect: '3 / 4',
   },
   {
-    src: '/images/evenements/intervention-domicile-la-clean-compagny-2.jpg',
-    alt: 'La Clean Compagny au travail sur un véhicule',
+    src: '/images/evenements/enzo-nettoyage-habitacle-angers.jpg',
+    alt: 'Enzo, de La Clean Compagny, nettoie un habitacle',
     caption: 'Le souci du détail, à chaque intervention',
     aspect: '3 / 4',
   },

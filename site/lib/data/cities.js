@@ -81,6 +81,7 @@ export const CITIES = [
   {
     slug: 'les-ponts-de-ce',
     name: 'Les Ponts-de-Cé',
+    at: 'aux Ponts-de-Cé',
     distanceKm: 7,
     intro:
       'Detailing automobile à domicile aux Ponts-de-Cé : nettoyage intérieur et extérieur, lustrage, traitement céramique, pour particuliers et professionnels.',
@@ -146,7 +147,7 @@ export const CITIES = [
     name: 'Montreuil-Juigné',
     distanceKm: 10,
     intro:
-      'Nettoyage voiture à domicile à Montreuil-Juigné : intérieur, extérieur, lustrage, decontamination. Intervention directement chez vous.',
+      'Nettoyage voiture à domicile à Montreuil-Juigné : intérieur, extérieur, lustrage, décontamination. Intervention directement chez vous.',
     extra: [
       "Au nord d'Angers, sur les bords de Mayenne, Montreuil-Juigné bénéficie de notre service de detailing automobile itinérant, pour un véhicule impeccable sans quitter votre secteur. La commune, en majorité résidentielle, se prête bien à une intervention en journée pendant que vous êtes au travail, ou le week-end à votre domicile.",
     ],
@@ -174,6 +175,12 @@ export const CITIES = [
     ],
   },
 ]
+
+// « à Avrillé », mais « aux Ponts-de-Cé » : à utiliser dans les titres et les
+// phrases, jamais `à ${city.name}` directement.
+export function atCity(city) {
+  return city.at || `à ${city.name}`
+}
 
 export function getCity(slug) {
   return CITIES.find((c) => c.slug === slug)

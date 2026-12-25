@@ -1,5 +1,9 @@
-import Link from 'next/link'
+import Image from 'next/image'
 import styles from './ContentBlocks.module.css'
+import { renderInline } from './InlineText'
+import { dropUnpublishedLinks } from '@/lib/data/articles'
+import { getPair } from '@/lib/data/beforeAfter'
+import { fr } from '@/lib/typo'
 
 // Ancre stable dérivée du texte du H2 — utilisée à la fois par ContentBlocks
 // (id réel posé sur le <h2>) et par TableOfContents (lien #ancre), pour que
@@ -13,37 +17,12 @@ export function headingId(text) {
     .replace(/(^-|-$)/g, '')
 }
 
-// Rendu du contenu long (articles, pages services) à partir d'une liste de
-// blocs typés, avec prise en charge, directement dans le texte, de deux
-// syntaxes Markdown minimales : les liens internes `[ancre descriptive](/chemin)`
-// — ce qui permet à chaque article/page service de lier naturellement vers
-// d'autres pages du site, sans jamais passer par un texte de lien générique du
-// type « cliquez ici » — et le gras `**texte**` pour mettre en valeur un terme
-// dans une liste, sans balisage séparé par item.
-function renderInline(text) {
-  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g)
-  return parts.map((part, i) => {
-    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
-    if (linkMatch) {
-      const [, label, href] = linkMatch
-      if (href.startsWith('/')) {
-        return (
-          <Link href={href} className={styles.inlineLink} key={i}>
-            {label}
-          </Link>
-        )
-      }
-      return (
-        <a href={href} target="_blank" rel="noopener noreferrer" className={styles.inlineLink} key={i}>
-          {label}
-        </a>
-      )
-    }
-    const boldMatch = part.match(/^\*\*([^*]+)\*\*$/)
-    if (boldMatch) return <strong key={i}>{boldMatch[1]}</strong>
-    return part || null
-  })
-}
+// Rendu du contenu long (articles, pages prestations, comparatifs) à partir d'une
+// liste de blocs typés : h2, h3, p, ul, ol (étapes), table, pair (avant/après),
+// img et note. Les liens et le gras s'écrivent dans le texte (cf. InlineText).
+// Un lien vers un article pas encore publié est rendu en texte simple : il
+// devient cliquable tout seul le jour de la sortie.
+const inline = (text) => renderInline(dropUnpublishedLinks(text))
 
 export default function ContentBlocks({ blocks }) {
   return (
@@ -53,28 +32,30 @@ export default function ContentBlocks({ blocks }) {
           case 'h2':
             return (
               <h2 key={index} id={headingId(block.text)}>
-                {block.text}
+                {fr(block.text)}
               </h2>
             )
           case 'p':
-            return <p key={index}>{renderInline(block.text)}</p>
+            return <p key={index}>{inline(block.text)}</p>
           case 'ul':
             return (
               <ul key={index} className={styles.list}>
                 {block.items.map((item, i) => (
-                  <li key={i}>{renderInline(item)}</li>
+                  <li key={i}>{inline(item)}</li>
                 ))}
               </ul>
             )
           case 'table':
             return (
-              <div className={styles.tableWrap} key={index}>
+              // À partir de 4 colonnes, chaque ligne devient une petite fiche sur
+              // téléphone (libellés repris des en-têtes) : rien à faire défiler.
+              <div className={`${styles.tableWrap} ${block.headers.length > 3 ? styles.stack : ''}`} key={index}>
                 <table className={styles.table}>
                   <thead>
                     <tr>
                       {block.headers.map((h, i) => (
                         <th key={i} scope="col">
-                          {h}
+                          {fr(h)}
                         </th>
                       ))}
                     </tr>
@@ -82,20 +63,76 @@ export default function ContentBlocks({ blocks }) {
                   <tbody>
                     {block.rows.map((row, r) => (
                       <tr key={r}>
-                        {row.map((cell, c) => (
-                          <td key={c}>{cell}</td>
-                        ))}
+                        {row.map((cell, c) =>
+                          c === 0 ? (
+                            <th key={c} scope="row">
+                              {inline(cell)}
+                            </th>
+                          ) : (
+                            <td key={c} data-label={fr(block.headers[c])}>
+                              {inline(cell)}
+                            </td>
+                          )
+                        )}
                       </tr>
                     ))}
                   </tbody>
                 </table>
               </div>
             )
+          case 'h3':
+            return <h3 key={index}>{fr(block.text)}</h3>
+          case 'ol':
+            return (
+              <ol key={index} className={`${styles.list} ${styles.steps}`}>
+                {block.items.map((item, i) => (
+                  <li key={i}>{inline(item)}</li>
+                ))}
+              </ol>
+            )
+          case 'note':
+            return (
+              <p key={index} className={styles.note}>
+                {inline(block.text)}
+              </p>
+            )
+          case 'pair':
+            return <BeforeAfterFigure key={index} pair={block.id ? getPair(block.id) : block} caption={block.caption} />
+          case 'img':
+            return (
+              <figure key={index} className={styles.figure}>
+                <div className={styles.figureImage}>
+                  <Image src={block.src} alt={block.alt} fill sizes="(max-width: 760px) 92vw, 720px" />
+                </div>
+                {block.caption && <figcaption>{fr(block.caption)}</figcaption>}
+              </figure>
+            )
           default:
             return null
         }
       })}
     </>
+  )
+}
+
+// Avant et après côte à côte, avec une vraie légende : c'est elle (avec l'alt et le
+// nom du fichier) qui dit à Google ce que montre la photo.
+export function BeforeAfterFigure({ pair, caption }) {
+  if (!pair) return null
+  return (
+    <figure className={styles.figure}>
+      <div className={styles.figurePair}>
+        <div className={styles.figureHalf}>
+          <Image src={pair.before} alt={`${pair.alt} — avant`} fill sizes="(max-width: 760px) 46vw, 360px" />
+          <span className={styles.figureTag}>Avant</span>
+        </div>
+        <div className={styles.figureHalf}>
+          <Image src={pair.after} alt={`${pair.alt} — après`} fill sizes="(max-width: 760px) 46vw, 360px" />
+          <span className={`${styles.figureTag} ${styles.figureTagAfter}`}>Après</span>
+        </div>
+      </div>
+      <figcaption>{fr(caption || pair.caption)}</figcaption>
+    </figure>
   )
 }
 
@@ -110,7 +147,7 @@ export function TableOfContents({ blocks }) {
       <ol>
         {headings.map((h) => (
           <li key={h.text}>
-            <a href={`#${headingId(h.text)}`}>{h.text}</a>
+            <a href={`#${headingId(h.text)}`}>{fr(h.text)}</a>
           </li>
         ))}
       </ol>

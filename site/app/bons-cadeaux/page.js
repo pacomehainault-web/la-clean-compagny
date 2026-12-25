@@ -13,21 +13,22 @@ const GIFT_CARD_TERMS = [
 ]
 
 export const metadata = buildMetadata({
-  title: 'Bon cadeau nettoyage voiture à Angers — idée cadeau Noël',
+  title: 'Bon cadeau nettoyage de voiture à Angers : l’idée cadeau',
+  absoluteTitle: true,
   description:
-    "Bon cadeau nettoyage de voiture à Angers : formule Coup de Propre, Sortie de Concession ou montant libre. L'idée cadeau de Noël ou d'anniversaire pour tout automobiliste.",
+    "Bon cadeau pour un nettoyage de voiture à domicile à Angers : Coup de Propre, Sortie de Concession ou montant libre. Pour Noël, un anniversaire ou un nouveau permis.",
   path: '/bons-cadeaux',
 })
 
 const OPTIONS = [
   {
     name: `Bon cadeau — ${FORMULAS[0].name}`,
-    price: `${FORMULAS[0].basePrice} €`,
+    price: `Dès ${FORMULAS[0].basePrice} €`,
     description: FORMULAS[0].description,
   },
   {
     name: `Bon cadeau — ${FORMULAS[1].name}`,
-    price: `${FORMULAS[1].basePrice} €`,
+    price: `Dès ${FORMULAS[1].basePrice} €`,
     description: FORMULAS[1].description,
   },
   {

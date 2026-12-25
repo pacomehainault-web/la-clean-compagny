@@ -1,0 +1,74 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  color: var(--color-text);
+  transition: border-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
+}
+
+.card:hover {
+  border-color: rgba(10, 108, 255, 0.4);
+  box-shadow: 0 18px 38px -20px rgba(10, 79, 196, 0.35);
+}
+
+.media {
+  position: relative;
+  flex: none;
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: var(--color-surface-2);
+}
+
+.media img {
+  object-fit: cover;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 22px 24px;
+}
+
+.tag {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-blue-dark);
+}
+
+.title {
+  font-size: 1.18rem;
+  line-height: 1.25;
+}
+
+.excerpt {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+}
+
+.compact {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+.compact .media {
+  width: 112px;
+  min-height: 104px;
+  aspect-ratio: auto;
+}
+
+.compact .body {
+  justify-content: center;
+  gap: 4px;
+  padding: 14px 18px;
+}
+
+.compact .title {
+  font-size: 1rem;
+  letter-spacing: -0.01em;
+}

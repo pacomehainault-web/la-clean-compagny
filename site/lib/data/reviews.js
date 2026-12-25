@@ -1,6 +1,6 @@
 // Vrais avis Google de La Clean Compagny.
 // Note moyenne et nombre total d'avis dans AGGREGATE_RATING ci-dessous
-// (47 avis au total sur la fiche Google au 18/11/2026 ; les 23 les plus complets sont
+// (54 avis au total sur la fiche Google au 25/12/2026 ; les 23 les plus complets sont
 // affichés dans le carrousel).
 
 export const REVIEWS = [
@@ -125,6 +125,6 @@ export const REVIEWS = [
 
 export const AGGREGATE_RATING = {
   ratingValue: 5,
-  // À mettre à jour quand la fiche Google gagne des avis (relevé du 01/12/2026).
-  reviewCount: 49,
+  // À mettre à jour quand la fiche Google gagne des avis (relevé du 25/12/2026).
+  reviewCount: 54,
 }
