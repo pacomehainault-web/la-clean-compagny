@@ -268,7 +268,7 @@ export const COMPARATIFS = [
         answer: `À partir de ${eur(PRICE.phares)} la paire. Le prix de départ dépend de l'état : ${OPTICS_PRICING.levels.map((l) => `dès ${eur(l.price)} pour un voile ${l.label.toLowerCase()}`).join(', ')}. Le niveau est confirmé sur photo, déplacement compris.`,
       },
       {
-        question: 'Combien de temps dure une rénovation de phares ?',
+        question: 'Combien de temps tient une rénovation de phares ?',
         answer: "Cela dépend surtout du soleil. Une voiture qui dort au garage garde des phares clairs bien plus longtemps qu'une voiture garée dehors. Une protection UV et un simple lavage régulier prolongent le résultat.",
       },
       {
