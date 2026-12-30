@@ -3014,18 +3014,6 @@ form > .sheetFoot {
 }
 
 /* Tâches */
-.taskAdd {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-.taskAdd .chips {
-  align-items: center;
-}
-.taskAdd .btnPrimary {
-  margin-left: auto;
-  min-height: 38px;
-}
 .taskList {
   list-style: none;
   margin: 0;
@@ -3214,8 +3202,7 @@ div.cashMain {
   flex: 1;
   min-width: 220px;
 }
-.sheetSection .search,
-.taskAdd .search {
+.sheetSection .search {
   flex: none;
 }
 

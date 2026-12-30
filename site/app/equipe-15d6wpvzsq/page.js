@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import styles from './admin.module.css'
+import board from './board.module.css'
 import { getSupabase } from '@/lib/supabaseClient'
 import { BASE_PATH, CLIENT_STATUSES, STATUS_LABEL, addDays, clientFromLead, toCsv, toDateInput, taskGroup, formatDayLabel, formatTime, defaultMinutes, stockCategory, setTravelBuffer, setReferralGoal, setVatRate, docLinesFromLead, isNewReview } from './_lib/crm'
 import { docAmounts, folderOf, displayNumber, DOC_LABEL, frDate } from '@/lib/invoice'
@@ -17,6 +18,7 @@ import LeadSheet from './_components/LeadSheet'
 import AddLead from './_components/AddLead'
 import QuickAdd from './_components/QuickAdd'
 import Tasks from './_components/Tasks'
+import { Inbox, InboxButton, WhoPicker } from './_components/TeamInbox'
 import Cash from './_components/Cash'
 import { CompleteRdv, MoveRdv, GoRdv, AskReview } from './_components/RdvActions'
 import Visit from './_components/Visit'
@@ -29,6 +31,7 @@ import { useForecast } from './_lib/geo'
 import { Icon } from './_components/Icon'
 import { pushState, syncPush } from './_lib/push'
 import { compressImage } from './_lib/media'
+import { getMe, saveMe, isMine } from './_lib/team'
 
 // Espace équipe La Clean Compagny : prospects, planning, devis/factures, avis,
 // statistiques (site + Google) et réglages. Connexion par mot de passe commun
@@ -41,7 +44,7 @@ const VIEWS = [
   { id: 'accueil', label: 'Accueil', icon: 'home' },
   { id: 'prospects', label: 'Prospects', icon: 'users' },
   { id: 'planning', label: 'Planning', icon: 'calendar' },
-  { id: 'taches', label: 'Tâches', icon: 'check' },
+  { id: 'taches', label: 'Tâches & objectifs', short: 'Tâches', icon: 'check' },
   { id: 'caisse', label: 'Caisse', icon: 'euro' },
   { id: 'fidelite', label: 'Fidélité', icon: 'gift' },
   { id: 'contenu', label: 'Contenu Insta / Google', short: 'Contenu', icon: 'spark' },
@@ -83,6 +86,13 @@ export default function TeamDashboard() {
   const [views, setViews] = useState([])
   const [settings, setSettings] = useState(null)
   const [tasks, setTasks] = useState([])
+  const [goals, setGoals] = useState([])
+  const [events, setEvents] = useState([])
+  const [inbox, setInbox] = useState(null) // cloche ouverte : nouveautés non lues à l'ouverture
+  // La base a-t-elle les tâches partagées et les objectifs (migration 20261230) ?
+  const [boardReady, setBoardReady] = useState(true)
+  // Le compte est commun : chacun indique une fois sur son appareil qui il est.
+  const [me, setMe] = useState(getMe)
   const [expenses, setExpenses] = useState([])
   const [photos, setPhotos] = useState([])
   const [products, setProducts] = useState([])
@@ -130,7 +140,7 @@ export default function TeamDashboard() {
   const load = useCallback(async () => {
     setLoading(true)
     const since = toDateInput(addDays(new Date(), -120).toISOString())
-    const [l, j, d, r, st, pv, se, tk, ex, ph, pr, sb, sl, gc] = await Promise.all([
+    const [l, j, d, r, st, pv, se, tk, ex, ph, pr, sb, sl, gc, gl, ev] = await Promise.all([
       supabase.from('leads').select('*').order('created_at', { ascending: false }).limit(2000),
       supabase.from('jobs').select('*').order('done_at', { ascending: false }).limit(5000),
       supabase.from('documents').select('*').order('created_at', { ascending: false }).limit(2000),
@@ -145,6 +155,8 @@ export default function TeamDashboard() {
       supabase.from('subscriptions').select('*').order('created_at', { ascending: false }).limit(1000),
       supabase.from('sync_log').select('*').order('at', { ascending: false }).limit(1),
       supabase.from('garage_cars').select('*').order('done_on', { ascending: false }).limit(10000),
+      supabase.from('goals').select('*').order('created_at', { ascending: false }).limit(500),
+      supabase.from('team_events').select('*').order('created_at', { ascending: false }).limit(100),
     ])
     setLoading(false)
     if (l.error || j.error) {
@@ -166,6 +178,10 @@ export default function TeamDashboard() {
     setSubs(sb.data || [])
     setSyncInfo(sl.data?.[0] || null)
     setCars(gc.data || [])
+    // Table absente de la base = migration pas encore lancée (une coupure réseau ne compte pas).
+    setBoardReady(![gl, ev].some((x) => ['PGRST205', '42P01'].includes(x.error?.code)))
+    if (gl.data) setGoals(gl.data)
+    if (ev.data) setEvents(ev.data)
     setLastSync(new Date())
   }, [supabase])
 
@@ -220,6 +236,13 @@ export default function TeamDashboard() {
       cancelled = true
     }
   }, [allowed, view])
+
+  function pickMe(name) {
+    saveMe(name)
+    setMe(name)
+    syncPush(supabase) // rattache les notifications de cet appareil à cette personne
+    flash(`C'est noté, ${name} !`)
+  }
 
   function hidePushNudge() {
     setPushNudge(false)
@@ -417,41 +440,70 @@ export default function TeamDashboard() {
   )
 
   // ---------- Opérations : tâches et dépenses ----------
-  const addTask = useCallback(
-    async (task) => {
-      const { data: row, error: err } = await supabase.from('tasks').insert({ ...task, author }).select().single()
+  // Tâches et objectifs fonctionnent pareil ; la base prévient l'autre personne toute seule.
+  const addToBoard = useCallback(
+    async (table, item) => {
+      // Sans destinataire précisé, c'est pour soi. Base pas à jour : on garde la tâche simple.
+      const row = boardReady ? { assignee: me || null, ...item, created_by: me || null, last_by: me || null } : { title: item.title, due_on: item.due_on || null }
+      const { data, error: err } = await supabase
+        .from(table)
+        .insert(table === 'tasks' ? { ...row, author } : row)
+        .select()
+        .single()
       if (err) {
-        setError("La tâche n'a pas pu être ajoutée.")
+        setError(table === 'tasks' ? "La tâche n'a pas pu être ajoutée." : "L'objectif n'a pas pu être ajouté.")
         return false
       }
-      setTasks((prev) => [row, ...prev])
-      flash('Tâche ajoutée')
+      ;(table === 'tasks' ? setTasks : setGoals)((prev) => [data, ...prev])
+      flash(table === 'tasks' ? 'Tâche ajoutée' : 'Objectif ajouté')
       return true
     },
-    [supabase, author]
+    [supabase, author, me, boardReady]
   )
 
-  const toggleTask = useCallback(
-    async (task) => {
-      const changes = { done: !task.done, done_at: task.done ? null : new Date().toISOString() }
-      setTasks((prev) => prev.map((t) => (t.id === task.id ? { ...t, ...changes } : t)))
-      const { error: err } = await supabase.from('tasks').update(changes).eq('id', task.id)
+  const updateOnBoard = useCallback(
+    async (table, item, changes) => {
+      const next = boardReady ? { ...changes, last_by: me || null } : changes
+      ;(table === 'tasks' ? setTasks : setGoals)((prev) => prev.map((x) => (x.id === item.id ? { ...x, ...next } : x)))
+      const { error: err } = await supabase.from(table).update(next).eq('id', item.id)
       if (err) {
-        setError("La tâche n'a pas été mise à jour.")
+        setError("La modification n'a pas été enregistrée.")
+        load()
+        return false
+      }
+      return true
+    },
+    [supabase, load, me, boardReady]
+  )
+
+  const toggleOnBoard = useCallback(
+    (table, item) => updateOnBoard(table, item, { done: !item.done, done_at: item.done ? null : new Date().toISOString() }),
+    [updateOnBoard]
+  )
+
+  const deleteFromBoard = useCallback(
+    async (table, item) => {
+      if (!window.confirm(`Supprimer « ${item.title} » ?`)) return
+      ;(table === 'tasks' ? setTasks : setGoals)((prev) => prev.filter((x) => x.id !== item.id))
+      const { error: err } = await supabase.from(table).delete().eq('id', item.id)
+      if (err) {
+        setError("La suppression n'a pas été enregistrée.")
         load()
       }
     },
     [supabase, load]
   )
 
-  const deleteTask = useCallback(
-    async (task) => {
-      setTasks((prev) => prev.filter((t) => t.id !== task.id))
-      const { error: err } = await supabase.from('tasks').delete().eq('id', task.id)
-      if (err) {
-        setError("La tâche n'a pas pu être supprimée.")
-        load()
-      }
+  const addTask = useCallback((task) => addToBoard('tasks', task), [addToBoard])
+  const toggleTask = useCallback((task) => toggleOnBoard('tasks', task), [toggleOnBoard])
+
+  const readEvents = useCallback(
+    async (ids) => {
+      if (!ids.length) return
+      const read_at = new Date().toISOString()
+      setEvents((prev) => prev.map((e) => (ids.includes(e.id) ? { ...e, read_at } : e)))
+      const { error: err } = await supabase.from('team_events').update({ read_at }).in('id', ids)
+      if (err) load()
     },
     [supabase, load]
   )
@@ -1021,7 +1073,14 @@ export default function TeamDashboard() {
   const newCount = visibleLeads.filter((l) => l.status === 'nouveau').length
   const unreplied = reviews.filter((r) => !r.replied).length
   const newReviews = reviews.filter((r) => isNewReview(r))
-  const tasksDue = tasks.filter((t) => ['late', 'today'].includes(taskGroup(t))).length
+  const tasksDue = [...tasks, ...goals].filter((t) => isMine(t, me) && ['late', 'today'].includes(taskGroup(t))).length
+  const myEvents = me ? events.filter((e) => e.recipient === me) : []
+  const unread = myEvents.filter((e) => !e.read_at)
+  const openInbox = () => {
+    const ids = unread.map((e) => e.id)
+    setInbox(ids)
+    readEvents(ids)
+  }
   const openQuick = (opts = {}) => setQuick(opts)
   const shared = { leads: visibleLeads, jobs, onOpen: setOpenId, updateLead, logActivity, onReview: (l) => setReviewingId(l.id) }
   const badge = (id) => (id === 'prospects' ? newCount : id === 'avis' ? unreplied : id === 'taches' ? tasksDue : id === 'stock' ? lowCount : 0)
@@ -1065,6 +1124,7 @@ export default function TeamDashboard() {
             <img src="/images/logo/logo-new.png" alt="La Clean Compagny" className={styles.topLogo} />
             <h1 className={styles.pageTitle}>{view === 'accueil' ? 'Aujourd’hui' : current?.label}</h1>
             <div className={styles.topActions}>
+              {me && boardReady && <InboxButton count={unread.length} onClick={openInbox} />}
               <button type="button" className={`${styles.iconBtn} ${loading ? styles.spinning : ''}`} onClick={load} aria-label="Actualiser les données">
                 <Icon name="refresh" />
               </button>
@@ -1083,10 +1143,28 @@ export default function TeamDashboard() {
             </p>
           )}
 
+          {!me && boardReady && ['accueil', 'taches'].includes(view) && <WhoPicker me={me} onPick={pickMe} />}
+          {view === 'accueil' && unread.length > 0 && (
+            <button
+              type="button"
+              className={`${styles.reviewBanner} ${board.notice}`}
+              onClick={() => {
+                readEvents(unread.map((e) => e.id))
+                goTo('taches')
+              }}
+            >
+              <Icon name="bell" size={20} />
+              <span>
+                <strong>{unread.length > 1 ? `${unread.length} nouveautés pour vous` : unread[0].title}</strong>
+                <span>{unread.length > 1 ? unread.slice(0, 2).map((e) => e.title).join(' · ') : unread[0].body}</span>
+              </span>
+              <em>Voir →</em>
+            </button>
+          )}
           {view === 'accueil' && pushNudge && (
             <div className={styles.pushNudge}>
               <Icon name="bell" size={18} />
-              <p>Recevez les nouveaux prospects en notification sur ce téléphone, même verrouillé.</p>
+              <p>Recevez les nouveaux prospects et les tâches qu&apos;on vous ajoute en notification sur ce téléphone, même verrouillé.</p>
               <button type="button" className={styles.btnPrimary} onClick={() => goTo('reglages')}>
                 Activer
               </button>
@@ -1111,7 +1189,8 @@ export default function TeamDashboard() {
             <Overview
               {...shared}
               cars={cars}
-              who={memberName}
+              who={me || memberName}
+              me={me}
               docs={docs}
               reviews={reviews}
               stats={stats}
@@ -1143,7 +1222,9 @@ export default function TeamDashboard() {
               onVisit={(l) => setVisitingId(l.id)}
             />
           )}
-          {view === 'taches' && <Tasks tasks={tasks} onAdd={addTask} onToggle={toggleTask} onDelete={deleteTask} onOpenLead={setOpenId} />}
+          {view === 'taches' && (
+            <Tasks tasks={tasks} goals={goals} me={me} ready={boardReady} onAdd={addToBoard} onUpdate={updateOnBoard} onToggle={toggleOnBoard} onDelete={deleteFromBoard} onOpenLead={setOpenId} />
+          )}
           {view === 'caisse' && (
             <Cash
               jobs={jobs}
@@ -1241,6 +1322,8 @@ export default function TeamDashboard() {
               exportCsv={exportCsv}
               hideTests={hideTests}
               setHideTests={setHideTests}
+              me={me}
+              onPickMe={pickMe}
             />
           )}
         </main>
@@ -1294,6 +1377,18 @@ export default function TeamDashboard() {
             </div>
           </div>
         </div>
+      )}
+
+      {inbox && (
+        <Inbox
+          events={myEvents}
+          fresh={inbox}
+          onClose={() => setInbox(null)}
+          onOpenBoard={() => {
+            setInbox(null)
+            goTo('taches')
+          }}
+        />
       )}
 
       {openLead && (
@@ -1351,6 +1446,8 @@ export default function TeamDashboard() {
           onClose={() => setQuick(null)}
           onCreateRdv={createRdv}
           onAddTask={addTask}
+          me={me}
+          boardReady={boardReady}
           onAddExpense={addExpense}
           onNewProspect={() => {
             setQuick(null)

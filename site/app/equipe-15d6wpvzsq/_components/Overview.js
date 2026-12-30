@@ -5,6 +5,7 @@ import styles from '../admin.module.css'
 import LeadCard from './LeadCard'
 import { Icon } from './Icon'
 import { TaskRow } from './Tasks'
+import { isMine } from '../_lib/team'
 import {
   buildTodo,
   computeKpis,
@@ -41,7 +42,7 @@ function hourOf(d) {
   return x.getHours() + x.getMinutes() / 60
 }
 
-export default function Overview({ leads, jobs, cars = [], docs = [], reviews = [], stats = [], views = [], tasks = [], subs = [], products = [], fc, settings, who, onOpen, updateLead, logActivity, goTo, onAdd, onComplete, onToggleTask, onStage, onVisit, onReview }) {
+export default function Overview({ leads, jobs, cars = [], docs = [], reviews = [], stats = [], views = [], tasks = [], subs = [], products = [], fc, settings, who, me, onOpen, updateLead, logActivity, goTo, onAdd, onComplete, onToggleTask, onStage, onVisit, onReview }) {
   const todo = useMemo(() => buildTodo(leads, jobs, new Date(), subs), [leads, jobs, subs])
   // Les voitures des garages partenaires comptent dans le chiffre d'affaires (facture groupée).
   const k = useMemo(() => {
@@ -63,7 +64,7 @@ export default function Overview({ leads, jobs, cars = [], docs = [], reviews = 
   const todays = booked.filter((l) => sameDay(l.appointment_at, now))
   const mission = pickMission(leads, now)
   const nowH = hourOf(now)
-  const myTasks = tasks.filter((t) => ['late', 'today'].includes(taskGroup(t, now)))
+  const myTasks = tasks.filter((t) => isMine(t, me) && ['late', 'today'].includes(taskGroup(t, now)))
   // RDV d'aujourd'hui commencé ou passé et pas encore marqué « fait »
   const toClose = todays.filter((l) => l.status === 'reserve' && new Date(l.appointment_at) <= now)
 
@@ -312,7 +313,7 @@ export default function Overview({ leads, jobs, cars = [], docs = [], reviews = 
             </header>
             <ul className={styles.taskList}>
               {myTasks.map((t) => (
-                <TaskRow key={t.id} t={t} onToggle={onToggleTask} />
+                <TaskRow key={t.id} t={t} me={me} onToggle={onToggleTask} />
               ))}
             </ul>
           </section>

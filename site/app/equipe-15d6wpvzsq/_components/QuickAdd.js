@@ -5,6 +5,7 @@ import styles from '../admin.module.css'
 import v2 from '../v2.module.css'
 import { Icon } from './Icon'
 import SlotPicker from './SlotPicker'
+import { TaskForm } from './Tasks'
 import { partnerList } from './Partners'
 import { parseRdvSentence, speechSupported, startDictation } from '../_lib/voice'
 import AddressAutocomplete from '@/components/AddressAutocomplete'
@@ -42,7 +43,7 @@ const MODES = [
 ]
 
 // Le bouton « + » : un RDV, une tâche ou une dépense en quelques secondes.
-export default function QuickAdd({ leads, settings, initial = {}, onClose, onCreateRdv, onAddTask, onAddExpense, onNewProspect, onOpenLead }) {
+export default function QuickAdd({ leads, settings, initial = {}, onClose, onCreateRdv, onAddTask, me, boardReady, onAddExpense, onNewProspect, onOpenLead }) {
   const [mode, setMode] = useState(initial.mode || 'rdv')
 
   function pick(m) {
@@ -70,7 +71,7 @@ export default function QuickAdd({ leads, settings, initial = {}, onClose, onCre
           </button>
         </header>
         {mode === 'rdv' && <RdvForm leads={leads} settings={settings} initial={initial} onCreate={onCreateRdv} onClose={onClose} onOpenLead={onOpenLead} />}
-        {mode === 'tache' && <TaskForm leads={leads} onAdd={onAddTask} onClose={onClose} />}
+        {mode === 'tache' && <TaskForm sheet me={me} ready={boardReady} onSave={onAddTask} onClose={onClose} />}
         {mode === 'depense' && <ExpenseForm onAdd={onAddExpense} onClose={onClose} />}
       </div>
     </div>
@@ -446,51 +447,6 @@ function RdvForm({ leads, settings, initial, onCreate, onClose, onOpenLead }) {
         {err && <p className={styles.errText}>{err}</p>}
         <button type="submit" className={`${styles.btnPrimary} ${styles.btnBlock}`} disabled={busy}>
           {busy ? 'Ajout…' : 'Ajouter le RDV'}
-        </button>
-      </div>
-    </form>
-  )
-}
-
-function TaskForm({ leads, onAdd, onClose }) {
-  const [title, setTitle] = useState('')
-  const [due, setDue] = useState(toDateInput(new Date().toISOString()))
-  const [busy, setBusy] = useState(false)
-  const today = new Date()
-  const dues = [
-    { label: "Aujourd'hui", v: toDateInput(today.toISOString()) },
-    { label: 'Demain', v: toDateInput(addDays(today, 1).toISOString()) },
-    { label: 'Dans 1 semaine', v: toDateInput(addDays(today, 7).toISOString()) },
-    { label: 'Sans date', v: '' },
-  ]
-  async function submit(e) {
-    e.preventDefault()
-    if (!title.trim()) return
-    setBusy(true)
-    const ok = await onAdd({ title: title.trim(), due_on: due || null })
-    setBusy(false)
-    if (ok) onClose()
-  }
-  return (
-    <form onSubmit={submit}>
-      <section className={styles.sheetSection}>
-        <label className={styles.field}>
-          À faire
-          <input value={title} onChange={(e) => setTitle(e.target.value)} placeholder="Ex. racheter du shampoing, rappeler BMW Angers…" autoFocus />
-        </label>
-        <div className={styles.chipsWrap}>
-          {dues.map((d) => (
-            <button type="button" key={d.label} className={`${styles.chip} ${due === d.v ? styles.chipOn : ''}`} onClick={() => setDue(d.v)}>
-              {d.label}
-            </button>
-          ))}
-          <input type="date" className={styles.chipDate} value={due} onChange={(e) => setDue(e.target.value)} aria-label="Date" />
-        </div>
-        <p className={styles.hint}>Elle apparaîtra sur l’accueil le jour J.</p>
-      </section>
-      <div className={styles.sheetFoot}>
-        <button type="submit" className={`${styles.btnPrimary} ${styles.btnBlock}`} disabled={busy || !title.trim()}>
-          {busy ? 'Ajout…' : 'Ajouter la tâche'}
         </button>
       </div>
     </form>

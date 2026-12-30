@@ -124,7 +124,7 @@ export default function PushPanel({ supabase, flash, onDigestNow }) {
       {state === 'ready' && (
         <>
           <p className={styles.pushLead}>
-            Recevez une notification dès qu&apos;un client remplit le formulaire du site, et le récap de la journée chaque matin à 8 h, même téléphone verrouillé.
+            Recevez une notification dès qu&apos;un client remplit le formulaire du site ou qu&apos;on vous ajoute une tâche, et le récap de la journée chaque matin à 8 h, même téléphone verrouillé.
           </p>
           <div className={styles.quickRow}>
             <button type="button" className={styles.btnPrimary} onClick={enable} disabled={busy}>
