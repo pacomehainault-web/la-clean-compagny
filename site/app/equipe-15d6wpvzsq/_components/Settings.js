@@ -5,6 +5,7 @@ import styles from '../admin.module.css'
 import { Icon } from './Icon'
 import SmsPanel from './SmsPanel'
 import PushPanel from './PushPanel'
+import { WhoPicker } from './TeamInbox'
 import { CONTACT } from '@/lib/constants'
 
 const FIELDS = [
@@ -35,7 +36,7 @@ const LINKS = [
 ]
 
 // Réglages : infos de l'entreprise (devis/factures), objectif, alertes et automatismes.
-export default function Settings({ supabase, flash, settings, onSave, onTestAlert, onDigestNow, onLogout, exportCsv, hideTests, setHideTests }) {
+export default function Settings({ supabase, flash, settings, onSave, onTestAlert, onDigestNow, onLogout, exportCsv, hideTests, setHideTests, me, onPickMe }) {
   const [biz, setBiz] = useState(settings?.business || {})
   const [goal, setGoal] = useState(settings?.monthly_goal ?? '')
   const [dirty, setDirty] = useState(false)
@@ -60,6 +61,7 @@ export default function Settings({ supabase, flash, settings, onSave, onTestAler
 
   return (
     <div className={styles.stack}>
+      <WhoPicker me={me} onPick={onPickMe} />
       <PushPanel supabase={supabase} flash={flash} onDigestNow={onDigestNow} />
 
       <details className={styles.panel}>

@@ -2,6 +2,7 @@
 // Le téléphone s'abonne ici ; la base envoie ensuite les alertes via la fonction Supabase « team-push ».
 
 import { BASE_PATH } from './crm'
+import { getMe } from './team'
 
 // Clé publique VAPID (publique par nature ; la clé privée reste côté serveur).
 export const VAPID_PUBLIC_KEY = 'BOqx5E7Guk9fCLPwtUgN8CvI9LzZkz-I2vLKjZXbe4THiR-syDMaEcYVbZUwXOzX-JHPVJa_e0bnX_QZ52zNuKM'
@@ -53,9 +54,11 @@ async function register() {
 
 async function save(supabase, sub) {
   const json = sub.toJSON()
-  const { error } = await supabase
-    .from('push_subscriptions')
-    .upsert({ endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth, device: deviceLabel() }, { onConflict: 'endpoint' })
+  const row = { endpoint: json.endpoint, p256dh: json.keys.p256dh, auth: json.keys.auth, device: deviceLabel() }
+  const member = getMe()
+  let { error } = await supabase.from('push_subscriptions').upsert(member ? { ...row, member } : row, { onConflict: 'endpoint' })
+  // Base pas encore à jour (colonne « member » absente) : on garde l'abonnement tel quel.
+  if (error && member) ({ error } = await supabase.from('push_subscriptions').upsert(row, { onConflict: 'endpoint' }))
   if (error) throw error
 }
 

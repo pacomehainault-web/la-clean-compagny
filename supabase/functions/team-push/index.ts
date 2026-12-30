@@ -17,19 +17,24 @@ Deno.serve(async (req) => {
     url: typeof msg.url === 'string' && msg.url.startsWith('/') ? msg.url : '/equipe-15d6wpvzsq',
     tag: msg.tag || undefined,
   }
+  // Destinataire précis (tâches et objectifs) ; sans destinataire, tous les appareils reçoivent.
+  const to = typeof msg.to === 'string' && msg.to ? msg.to.slice(0, 40) : null
   const delay = Math.min(Math.max(Number(msg.delay) || 0, 0), 30)
   if (delay > 0) {
     // Test différé : on répond tout de suite et on envoie après le délai.
     // @ts-ignore EdgeRuntime est fourni par Supabase
-    EdgeRuntime.waitUntil(new Promise((r) => setTimeout(r, delay * 1000)).then(() => deliver(cfg, payload)))
+    EdgeRuntime.waitUntil(new Promise((r) => setTimeout(r, delay * 1000)).then(() => deliver(cfg, payload, to)))
     return Response.json({ scheduled: delay })
   }
-  const results = await deliver(cfg, payload)
+  const results = await deliver(cfg, payload, to)
   return Response.json({ sent: results.length, statuses: results })
 })
 
-async function deliver(cfg: any, payload: Record<string, unknown>) {
-  const subs = await sql`select id, endpoint, p256dh, auth from public.push_subscriptions`
+async function deliver(cfg: any, payload: Record<string, unknown>, to: string | null) {
+  // Un appareil dont on ne connaît pas encore le propriétaire reçoit tout, pour ne rien manquer.
+  const subs = to
+    ? await sql`select id, endpoint, p256dh, auth from public.push_subscriptions where member = ${to} or member is null`
+    : await sql`select id, endpoint, p256dh, auth from public.push_subscriptions`
   return await Promise.all(
     subs.map(async (s: any) => {
       try {
