@@ -24,11 +24,11 @@ export function GET() {
   const lines = [
     `# ${SITE.name}`,
     '',
-    `> ${SITE.name} nettoie les voitures à domicile à ${CONTACT.city} (Maine-et-Loire, 49) et dans un rayon de ${CONTACT.radiusKm} km. ${SITE.gerant} a fondé l'entreprise en ${SITE.foundedYear} et réalise lui-même les interventions.`,
+    `> ${SITE.name} nettoie les voitures à domicile à ${CONTACT.city} (Maine-et-Loire, 49) et dans ses alentours. ${SITE.gerant} a fondé l'entreprise en ${SITE.foundedYear}.`,
     '',
     '## Les faits',
     `- ${SITE.name} intervient au domicile ou sur le lieu de travail du client, du lundi au samedi, sur rendez-vous.`,
-    `- Le déplacement est compris dans le prix jusqu'à ${CONTACT.radiusKm} km d'${CONTACT.city}.`,
+    `- Le déplacement est compris dans le prix à ${CONTACT.city} et dans les communes desservies.`,
     `- Un nettoyage intérieur coûte à partir de ${eur(PRICE.coup)} ; une remise en état complète de l'habitacle, à partir de ${eur(PRICE.sortie)}.`,
     `- Un lavage extérieur à la main coûte à partir de ${eur(PRICE.lavage)}.`,
     `- ${SITE.name} nettoie aussi les canapés, les matelas et les tapis à domicile, sur devis.`,

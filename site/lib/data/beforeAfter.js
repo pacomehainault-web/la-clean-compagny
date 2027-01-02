@@ -57,13 +57,12 @@ export function getPairsForCity(slug, count, offset = 0) {
   return [...local.slice(0, count), ...fill]
 }
 
-// Page Pro : parmi les 5 photos d'origine, seules 2 montrent vraiment une
-// cabine d'engin de chantier (pelleteuse) — les 3 autres sont des utilitaires
-// (Renault, Peugeot, Volkswagen), identifiés eux aussi directement sur les
-// photos. D'où l'intitulé de la section, volontairement plus large que « engins
-// de chantier » (cf. app/pro/page.js).
+// Page Pro : une cabine d'engin de chantier et 3 utilitaires (Renault, Peugeot,
+// Volkswagen), identifiés directement sur les photos. D'où l'intitulé de la
+// section, volontairement plus large que « engins de chantier » (cf. app/pro/page.js).
+// La paire n° 1 (« cabine-pelleteuse ») a été retirée : l'avant et l'après
+// montrent deux machines différentes.
 const BTP_SOURCE = [
-  { n: 1, slug: 'cabine-pelleteuse', alt: 'Cabine de pelleteuse nettoyée à Angers' },
   { n: 2, slug: 'utilitaire-renault', alt: 'Utilitaire Renault nettoyé à Angers' },
   { n: 3, slug: 'utilitaire-peugeot', alt: 'Utilitaire Peugeot nettoyé à Angers' },
   { n: 4, slug: 'cabine-engin-chantier', alt: "Cabine d'engin de chantier nettoyée à Angers" },

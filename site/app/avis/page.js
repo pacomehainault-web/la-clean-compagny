@@ -18,7 +18,7 @@ export default function AvisPage() {
       <PageHero
         eyebrow="Avis clients"
         title="Avis des clients de La Clean Compagny"
-        lead={`${AGGREGATE_RATING.reviewCount} avis sur Google, note de ${AGGREGATE_RATING.ratingValue}/5. Voici les plus détaillés, recopiés tels quels.`}
+        lead={`${AGGREGATE_RATING.reviewCount} avis sur Google, note de ${AGGREGATE_RATING.ratingValue}/5. Voici les plus détaillés, avec les mots de nos clients.`}
         breadcrumb={[{ label: 'Avis' }]}
       />
       <section className="section">
@@ -26,7 +26,7 @@ export default function AvisPage() {
           <ReviewsCarousel reviews={REVIEWS} />
 
           <div style={{ marginTop: 48, textAlign: 'center' }}>
-            <p className="lead">Vous avez fait appel à nos services ?</p>
+            <p className="lead">Vous avez fait appel à nos services&nbsp;?</p>
             <a
               href={CONTACT.googleReviewUrl}
               target="_blank"

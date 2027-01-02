@@ -198,7 +198,7 @@ export const CITY_CONTENT = {
       {
         question: 'Y a-t-il des frais de déplacement à Verrières-en-Anjou ?',
         answer:
-          "Non. Verrières-en-Anjou est à une dizaine de kilomètres d'Angers, dans notre rayon habituel de 30 km : les tarifs sont identiques à ceux d'Angers, à partir de 109 € pour un Coup de Propre et 179 € pour une Sortie de Concession.",
+          "Non. Verrières-en-Anjou est à une dizaine de kilomètres d'Angers, dans notre zone habituelle : les tarifs sont identiques à ceux d'Angers, à partir de 109 € pour un Coup de Propre et 179 € pour une Sortie de Concession.",
       },
       {
         question: 'Ma voiture sent le tabac ou le chien : que proposez-vous ?',

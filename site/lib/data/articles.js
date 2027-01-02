@@ -163,7 +163,7 @@ const PUBLISHED_ARTICLES = [
       { type: 'p', text: "Une housse sur la banquette ou dans le coffre retient l'essentiel et se lave en machine. Brossez le chien avant un long trajet, et retirez les poils une fois par semaine : au bout d'un mois, ils sont beaucoup plus difficiles à décrocher." },
       { type: 'h2', text: 'Quand passer par un nettoyage professionnel' },
       { type: 'p', text: `Si les poils sont incrustés depuis longtemps, ou si l'odeur du chien reste une fois les poils partis. Notre [nettoyage intérieur de voiture à Angers](/prestations/nettoyage-interieur-voiture), dès ${eur(PRICE.coup)}, comprend l'aspiration complète de l'habitacle et du coffre. Une [désinfection à l'ozone](/prestations/desinfection-ozone), dès ${eur(PRICE.ozone)}, traite l'odeur restée dans les tissus.` },
-      { type: 'p', text: "Précisez « poils de chien » au moment de réserver : c'est un travail plus long, et nous venons avec le matériel qu'il faut. Le [nettoyage de voiture se fait chez vous, à Angers](/) et jusqu'à 30 km." },
+      { type: 'p', text: "Précisez « poils de chien » au moment de réserver : c'est un travail plus long, et nous venons avec le matériel qu'il faut. Le [nettoyage de voiture se fait chez vous, à Angers](/) et dans ses alentours." },
     ],
   },
   {
@@ -218,7 +218,7 @@ const PUBLISHED_ARTICLES = [
         "**Pendant l'état des lieux** : rester présent, prendre vos propres photos et demander une copie signée.",
       ] },
       { type: 'h2', text: 'Faire préparer la voiture à Angers' },
-      { type: 'p', text: "La Clean Compagny intervient chez vous ou sur votre lieu de travail : c'est notre [nettoyage de voiture à domicile à Angers](/), jusqu'à 30 km, sans frais de déplacement. [Réservez en ligne](/reserver) et indiquez la date de l'état des lieux dans le message. Tous les montants par gabarit sont sur la page [tarifs](/tarifs)." },
+      { type: 'p', text: "La Clean Compagny intervient chez vous ou sur votre lieu de travail : c'est notre [nettoyage de voiture à domicile à Angers](/) et dans ses alentours, sans frais de déplacement. [Réservez en ligne](/reserver) et indiquez la date de l'état des lieux dans le message. Tous les montants par gabarit sont sur la page [tarifs](/tarifs)." },
     ],
   },
   {
@@ -231,7 +231,7 @@ const PUBLISHED_ARTICLES = [
     updatedDate: '2026-12-25',
     readTime: '5 min',
     metaDescription:
-      "Préparer sa voiture pour la revente : intérieur, odeurs, phares, brillance, dans quel ordre et pour quel budget ? Le nettoyage utile, et celui qui ne sert à rien.",
+      "Préparer sa voiture pour la revente : intérieur, odeurs, phares, brillance, dans quel ordre et pour quel budget ? Le nettoyage utile, et l'inutile.",
     image: { pair: 14 },
     quickAnswers: [
       {
@@ -267,7 +267,7 @@ const PUBLISHED_ARTICLES = [
         '**Cacher un siège taché sous une housse neuve** : l’acheteur la soulève.',
         '**Cacher un défaut** : dites-le dans l’annonce, il sera vu de toute façon et vous gagnez en confiance.',
       ] },
-      { type: 'p', text: "La Clean Compagny prépare votre véhicule chez vous : [nettoyage de voiture à domicile à Angers](/) et jusqu'à 30 km. Les prix pour chaque gabarit, de la citadine au grand SUV, sont sur la page [tarifs](/tarifs)." },
+      { type: 'p', text: "La Clean Compagny prépare votre véhicule chez vous : [nettoyage de voiture à domicile à Angers](/) et dans ses alentours. Les prix pour chaque gabarit, de la citadine au grand SUV, sont sur la page [tarifs](/tarifs)." },
     ],
   },
   {
@@ -366,7 +366,7 @@ const PUBLISHED_ARTICLES = [
     updatedDate: '2026-12-25',
     readTime: '4 min',
     metaDescription:
-      'Préparer sa voiture pour l’hiver : 6 gestes essentiels pour protéger carrosserie et habitacle du sel, du gel et de l’humidité. Conseils de La Clean Compagny, Angers.',
+      'Préparer sa voiture pour l’hiver : 6 gestes essentiels pour protéger carrosserie et habitacle du sel, du gel et de l’humidité. Nos conseils à Angers.',
     image: { pair: 18 },
     quickAnswers: [
       {

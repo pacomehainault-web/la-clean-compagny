@@ -43,7 +43,7 @@ const FROM_PRICE = FORMULAS_PRICING[0].prices.citadine
 // tirés de AGGREGATE_RATING pour rester exacts). Le nom de marque est affiché par Google à part.
 export const metadata = buildMetadata({
   title: `Nettoyage voiture & lavage auto à Angers, à domicile | ${AGGREGATE_RATING.ratingValue.toFixed(1).replace('.', ',')}★ · ${AGGREGATE_RATING.reviewCount} avis Google`,
-  description: `Nettoyage voiture et lavage auto à domicile à Angers dès ${FROM_PRICE} € : intérieur, extérieur, detailing, lustrage. Jusqu'à 30 km, avis 5,0 ★ Google, réponse sous 24h.`,
+  description: `Nettoyage voiture et lavage auto à domicile, Angers et ses alentours, dès ${FROM_PRICE} € : intérieur, extérieur, detailing, lustrage. Avis 5,0 ★ sur Google.`,
   path: '/',
 })
 
@@ -69,7 +69,7 @@ const OTHER_SERVICES = [
 ]
 
 const HERO_CHECKS = [
-  `Sans frais de déplacement (${CONTACT.radiusKm} km)`,
+  'Sans frais de déplacement',
   'Réponse sous 24h ouvrées',
   'Particuliers et professionnels',
 ]
@@ -82,7 +82,7 @@ const TRUST = [
 ]
 
 const PROMISES = [
-  { title: 'Un seul interlocuteur.', text: "Du devis à la fin de l'intervention, c'est Enzo." },
+  { title: 'Un seul interlocuteur.', text: 'Du devis au contrôle final, vous parlez à la même personne.' },
   { title: 'Le prix annoncé avant de venir.', text: 'Fixé au devis selon votre véhicule, sans surprise le jour J.' },
   { title: 'Rien à préparer.', text: "Vous confiez les clés, on s'occupe du reste." },
 ]
@@ -116,7 +116,7 @@ const OFFERED = [
 ]
 
 const CONDITIONS = [
-  `À votre domicile ou sur votre lieu de travail, à Angers et jusqu'à ${CONTACT.radiusKm} km, sans frais de déplacement.`,
+  'À votre domicile ou sur votre lieu de travail, à Angers et dans ses alentours, sans frais de déplacement.',
   'Un emplacement accessible suffit : maison, parking de résidence ou d’entreprise.',
   'Selon la prestation, un accès à l’eau et à l’électricité : on en parle au moment du devis.',
   'Votre présence n’est pas obligatoire : vous pouvez simplement confier vos clés.',
@@ -135,7 +135,7 @@ const METHODS = [
 const STEPS = [
   { title: 'Votre prix en quelques minutes', text: 'Vous indiquez votre véhicule et la prestation en ligne, ou vous appelez. Le tarif dépend du gabarit et de l’état du véhicule ; il est confirmé avant l’intervention.' },
   { title: 'Un créneau qui vous arrange', text: 'Réponse sous 24h ouvrées, rendez-vous en général dans la semaine. Vous recevez un rappel la veille.' },
-  { title: 'Enzo vient chez vous', text: 'Vous suivez son arrivée en direct sur votre page personnelle. Comptez 2 à 3h pour un Coup de Propre, 4 à 6h pour une Sortie de Concession.' },
+  { title: 'Nous venons chez vous', text: 'Vous suivez notre arrivée en direct sur votre page personnelle. Comptez 2 à 3h pour un Coup de Propre, 4 à 6h pour une Sortie de Concession.' },
   { title: 'Contrôle et photos', text: 'On vérifie le résultat ensemble. Vos photos avant / après et votre facture restent disponibles sur votre page.' },
 ]
 
@@ -248,10 +248,10 @@ export default function HomePage() {
         <div className="container">
           <div className={styles.sectionHead}>
             <span className="eyebrow">Nos prestations</span>
-            <h2>Ce qu&apos;on fait pour votre voiture, à Angers et alentour</h2>
+            <h2>Ce qu&apos;on fait pour votre voiture, à Angers et aux alentours</h2>
             <p className={styles.sectionLead}>
-              {SITE.name} nettoie les voitures à domicile à {CONTACT.city} et dans un rayon de {CONTACT.radiusKm}&nbsp;km
-              depuis {SITE.foundedYear}. Le prix comprend le déplacement, les produits et le matériel.
+              Depuis {SITE.foundedYear}, {SITE.name} entretient les voitures directement à domicile, en ville comme
+              dans les communes voisines. Le prix comprend le déplacement, les produits et le matériel.
             </p>
           </div>
           <div className={styles.serviceGrid}>
@@ -337,12 +337,12 @@ export default function HomePage() {
             />
           </div>
           <div className={styles.aboutText}>
-            <span className="eyebrow">Qui vient chez vous</span>
-            <h2>Enzo, fondateur de La Clean Compagny</h2>
+            <span className="eyebrow">Qui sommes-nous</span>
+            <h2>Une entreprise angevine, fondée par Enzo Soldet</h2>
             <p>
-              Depuis {SITE.foundedYear}, Enzo nettoie les voitures des Angevins à domicile, de la citadine du
-              quotidien à la voiture de prestige. C&apos;est lui qui fait votre devis, lui qui vient, lui qui
-              vérifie le résultat avec vous avant de partir.
+              Depuis {SITE.foundedYear}, nous nettoyons les voitures des Angevins à domicile, de la citadine du
+              quotidien à la voiture de prestige. Nous préparons votre devis, nous venons chez vous avec tout le
+              matériel, et nous vérifions le résultat avec vous avant de partir.
             </p>
             <ul className={styles.promises}>
               {PROMISES.map((p) => (
@@ -401,7 +401,7 @@ export default function HomePage() {
           <div>
             <p className={styles.ctaBandTitle}>La même chose pour votre voiture ?</p>
             <p className={styles.ctaBandSub}>
-              Nettoyage intérieur dès {FROM_PRICE} €, déplacement compris jusqu&apos;à {CONTACT.radiusKm}&nbsp;km d&apos;Angers.
+              Nettoyage intérieur dès {FROM_PRICE} €, déplacement compris à Angers et dans ses alentours.
             </p>
           </div>
           <CtaPair dark />
@@ -596,7 +596,7 @@ export default function HomePage() {
         <div className={`container ${styles.final}`}>
           <div className={styles.finalText}>
             <span className="eyebrow">Zone d&apos;intervention</span>
-            <h2>On vient chez vous, à Angers et jusqu&apos;à {CONTACT.radiusKm}&nbsp;km</h2>
+            <h2>Nous venons chez vous, à Angers et dans ses alentours</h2>
             <p>
               Tous les quartiers d&apos;Angers ({ANGERS.neighborhoods.join(', ')}) et les communes voisines, sans
               frais de déplacement :
@@ -615,7 +615,7 @@ export default function HomePage() {
             <p className={styles.phoneNote}>Appel, SMS ou WhatsApp</p>
           </div>
           <div className={styles.finalForm}>
-            <LeadForm variant="dark" source="accueil-bas" title="Recevoir mon prix" subtitle="Laissez votre numéro, Enzo vous rappelle sous 24h ouvrées." withVehicle />
+            <LeadForm variant="dark" source="accueil-bas" title="Recevoir mon prix" subtitle="Laissez votre numéro, nous vous rappelons sous 24h ouvrées." withVehicle />
           </div>
         </div>
       </section>

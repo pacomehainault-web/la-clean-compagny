@@ -22,16 +22,19 @@ const isDev = process.env.NODE_ENV === 'development'
 // - connect-src : Cloudinary (upload direct navigateur → Cloudinary),
 //   EmailJS (envoi direct navigateur → EmailJS), Google Analytics (mesure
 //   d'audience, chargé seulement après consentement cookies).
+// - connect.facebook.net (script) et www.facebook.com (mesures envoyées) : pixel
+//   Meta, chargé seulement après consentement ET si NEXT_PUBLIC_META_PIXEL_ID
+//   est renseigné (components/MetaPixel.js).
 // - frame-src : uniquement Google Maps (composants/GoogleMapEmbed.js).
 const cspDirectives = [
   `default-src 'self'`,
   // 'wasm-unsafe-eval' : lecture des plaques dans l'espace équipe (moteur tesseract.js en
   // WebAssembly, servi depuis /ocr). N'autorise que la compilation de WebAssembly, pas eval().
-  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com${isDev ? " 'unsafe-eval'" : ''}`,
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://www.googletagmanager.com https://connect.facebook.net${isDev ? " 'unsafe-eval'" : ''}`,
   `style-src 'self' 'unsafe-inline'`,
-  `img-src 'self' data: blob: https://ibeejsvztajwploqmnkh.supabase.co`,
+  `img-src 'self' data: blob: https://ibeejsvztajwploqmnkh.supabase.co https://www.facebook.com`,
   `font-src 'self'`,
-  `connect-src 'self' https://ibeejsvztajwploqmnkh.supabase.co https://api.open-meteo.com https://data.geopf.fr https://nominatim.openstreetmap.org https://api.cloudinary.com https://api.emailjs.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com`,
+  `connect-src 'self' https://ibeejsvztajwploqmnkh.supabase.co https://api.open-meteo.com https://data.geopf.fr https://nominatim.openstreetmap.org https://api.cloudinary.com https://api.emailjs.com https://www.googletagmanager.com https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com https://connect.facebook.net https://www.facebook.com`,
   `frame-src https://www.google.com`,
   `object-src 'none'`,
   `base-uri 'self'`,

@@ -36,7 +36,7 @@ export const metadata = buildMetadata({
 const LOCAL_FAQ = [
   {
     question: `Y a-t-il des frais de déplacement pour ${namesList} ?`,
-    answer: `Non. Ces communes font partie de notre zone habituelle de ${CONTACT.radiusKm} km autour d'Angers : le déplacement est inclus, quelle que soit la prestation choisie.`,
+    answer: `Non. Ces communes font partie de notre zone habituelle, Angers et ses alentours : le déplacement est inclus, quelle que soit la prestation choisie.`,
   },
   ...FAQ_ITEMS.slice(0, 4),
 ]

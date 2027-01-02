@@ -257,7 +257,7 @@ export default function BookingWizard() {
           </h2>
           {tooLong ? (
             <p className={styles.muted}>
-              Ces prestations représentent environ {duration(minutes)} de travail, plus qu&apos;une journée : appelez Enzo au{' '}
+              Ces prestations représentent environ {duration(minutes)} de travail, plus qu&apos;une journée : appelez-nous au{' '}
               <a href={`tel:${CONTACT.phoneTel}`}>{CONTACT.phoneDisplay}</a> pour les organiser sur deux rendez-vous, ou retirez une prestation.
             </p>
           ) : !ready ? (
@@ -301,7 +301,7 @@ export default function BookingWizard() {
                   )}
                 </div>
               )}
-              <p className={styles.note}>Nous venons chez vous ou sur votre lieu de travail, dans un rayon de {CONTACT.radiusKm}&nbsp;km autour d&apos;{CONTACT.city}.</p>
+              <p className={styles.note}>Nous venons chez vous ou sur votre lieu de travail, à {CONTACT.city} et dans ses alentours.</p>
             </>
           )}
         </li>

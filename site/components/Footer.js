@@ -30,8 +30,8 @@ export default function Footer() {
               style={{ height: 46, width: 'auto' }}
             />
             <p className={styles.tagline}>
-              {SITE.slogan}. <Link href="/">Nettoyage voiture à Angers</Link> à domicile et detailing automobile
-              dans un rayon de {CONTACT.radiusKm}&nbsp;km, pour tous les véhicules.
+              {SITE.slogan}. <Link href="/">Nettoyage voiture à Angers</Link> et dans ses alentours, directement à domicile :
+              entretien et detailing pour tous les véhicules.
             </p>
             <div className={styles.socials}>
               <a href={SOCIALS.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram">
@@ -86,7 +86,7 @@ export default function Footer() {
               <div className={styles.contactItem}>
                 <IconMapPin size={17} />
                 <span>
-                  {CONTACT.city} et {CONTACT.radiusKm}&nbsp;km alentour
+                  {CONTACT.city} et ses alentours
                 </span>
               </div>
               <div className={styles.contactItem}>

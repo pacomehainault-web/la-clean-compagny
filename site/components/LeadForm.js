@@ -65,7 +65,7 @@ export default function LeadForm({ variant = 'hero', source = 'accueil', title, 
       <div className={cls} role="status">
         <p className={styles.title}>Merci{firstName ? ` ${firstName}` : ''} !</p>
         <p className={styles.subtitle}>
-          Votre demande est bien arrivée. Enzo vous rappelle sous 24h ouvrées avec un prix précis.
+          Votre demande est bien arrivée. Nous vous rappelons sous 24h ouvrées avec un prix précis.
         </p>
         <a href={telLink()} className={`btn btn-outline ${styles.submit}`}>
           Pressé ? Appelez le {CONTACT.phoneDisplay}
@@ -78,7 +78,7 @@ export default function LeadForm({ variant = 'hero', source = 'accueil', title, 
     <form className={cls} onSubmit={onSubmit} noValidate>
       <div>
         <p className={styles.title}>{title || 'Être rappelé gratuitement'}</p>
-        <p className={styles.subtitle}>{subtitle || 'Enzo vous rappelle sous 24h ouvrées avec un prix précis.'}</p>
+        <p className={styles.subtitle}>{subtitle || 'Nous vous rappelons sous 24h ouvrées avec un prix précis.'}</p>
       </div>
 
       <label className={styles.label} htmlFor={`${id}-prenom`}>

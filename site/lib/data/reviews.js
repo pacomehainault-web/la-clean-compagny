@@ -2,6 +2,10 @@
 // Note moyenne et nombre total d'avis dans AGGREGATE_RATING ci-dessous
 // (54 avis au total sur la fiche Google au 25/12/2026 ; les 23 les plus complets sont
 // affichés dans le carrousel).
+//
+// Un texte qui finit par « … » a été recopié depuis l'aperçu de Google, coupé avant la
+// fin : ne jamais inventer la suite. Pour le compléter, ouvrir l'avis sur la fiche Google
+// (« Plus »), recopier le texte exact et retirer le « … ».
 
 export const REVIEWS = [
   {
@@ -122,6 +126,9 @@ export const REVIEWS = [
     text: "Service au top ! Ma voiture n'a jamais été aussi propre! Merci Enzo !",
   },
 ]
+
+// Avis dont on n'a que le début : l'affichage renvoie vers Google pour lire la suite.
+export const isCutReview = (review) => review.text.trimEnd().endsWith('…')
 
 export const AGGREGATE_RATING = {
   ratingValue: 5,

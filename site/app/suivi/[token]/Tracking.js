@@ -129,7 +129,7 @@ export default function Tracking({ token }) {
           <p className={styles.muted}>Ce lien de suivi n&apos;existe pas ou a expiré. Contactez-nous, on vous renvoie le bon lien.</p>
           <div className={styles.actions}>
             <a className="btn btn-cta" href={`tel:${CONTACT.phoneTel}`}>
-              Appeler Enzo
+              Nous appeler
             </a>
             <Link className="btn btn-ghost" href="/">
               Le site
@@ -172,12 +172,12 @@ export default function Tracking({ token }) {
   const unpaid = invoice && invoice.status !== 'paye'
 
   const hero = {
-    attente: { kicker: 'Demande reçue', title: 'On revient vers vous très vite', sub: 'Enzo vous recontacte pour fixer le créneau.' },
+    attente: { kicker: 'Demande reçue', title: 'On revient vers vous très vite', sub: 'Nous vous recontactons pour fixer le créneau.' },
     devis: { kicker: 'Votre devis', title: 'Votre devis est prêt', sub: 'Consultez-le ci-dessous et acceptez-le en un clic.' },
     confirme: start
       ? { kicker: 'Rendez-vous confirmé', title: `${relDay(t.appointment_at) ? relDay(t.appointment_at).replace(/^./, (c) => c.toUpperCase()) : longDay(t.appointment_at).replace(/^./, (c) => c.toUpperCase())} à ${time(t.appointment_at)}`, sub: relDay(t.appointment_at) ? longDay(t.appointment_at) : 'On a hâte de s’occuper de votre véhicule.' }
       : null,
-    en_route: { kicker: 'Enzo est en route', title: eta ? `Arrivée vers ${time(t.eta_at)}` : 'Arrivée imminente', sub: etaMin != null ? (etaMin <= 1 ? 'Il arrive dans un instant.' : `Dans environ ${etaMin} min.`) : 'Il arrive bientôt.' },
+    en_route: { kicker: 'Nous sommes en route', title: eta ? `Arrivée vers ${time(t.eta_at)}` : 'Arrivée imminente', sub: etaMin != null ? (etaMin <= 1 ? 'Nous arrivons dans un instant.' : `Dans environ ${etaMin} min.`) : 'Nous arrivons bientôt.' },
     sur_place: { kicker: 'Nettoyage en cours', title: 'Votre véhicule est entre de bonnes mains', sub: endAt ? `Fin estimée vers ${time(endAt.toISOString())}.` : '' },
     termine: { kicker: 'C’est terminé', title: `Tout propre${name ? `, ${name}` : ''} ✨`, sub: 'Merci pour votre confiance. Retrouvez vos photos et votre facture ci-dessous.' },
   }[stage] || { kicker: 'Suivi', title: 'Votre prestation', sub: '' }
@@ -296,7 +296,7 @@ export default function Tracking({ token }) {
               {accepting ? 'Validation…' : 'J’accepte ce devis'}
             </button>
           )}
-          {(quote.status === 'accepte' || accepted) && !t.appointment_at && <p className={styles.ok}>Merci ! Enzo vous contacte pour fixer le créneau.</p>}
+          {(quote.status === 'accepte' || accepted) && !t.appointment_at && <p className={styles.ok}>Merci ! Nous vous contactons pour fixer le créneau.</p>}
         </section>
       )}
 
@@ -340,7 +340,7 @@ export default function Tracking({ token }) {
             <button type="button" className="btn btn-ghost btn-sm" onClick={downloadIcs}>
               Ajouter à mon agenda
             </button>
-            <a className="btn btn-ghost btn-sm" href={whatsappLink(`Bonjour Enzo, c'est ${t.first_name} pour le RDV du ${longDay(t.appointment_at)}. `)} target="_blank" rel="noopener noreferrer">
+            <a className="btn btn-ghost btn-sm" href={whatsappLink(`Bonjour, c'est ${t.first_name} pour le RDV du ${longDay(t.appointment_at)}. `)} target="_blank" rel="noopener noreferrer">
               Écrire sur WhatsApp
             </a>
           </div>
@@ -366,7 +366,7 @@ export default function Tracking({ token }) {
               <span>🅿️</span> Un peu de place autour de la voiture pour ouvrir les portes
             </li>
             <li>
-              <span>🔑</span> Les clés à portée de main à l&apos;arrivée d&apos;Enzo
+              <span>🔑</span> Les clés à portée de main à notre arrivée
             </li>
           </ul>
         </section>
@@ -491,7 +491,7 @@ export default function Tracking({ token }) {
             {refInCycle} / {refGoal} proche{refInCycle > 1 ? 's' : ''}
             {Number(t.filleuls_attente) > 0 ? ` · ${t.filleuls_attente} en attente de leur prestation` : ''}
           </p>
-          {refAvailable > 0 && <p className={styles.ok}>Bravo ! Votre nettoyage offert vous attend : prévenez Enzo pour le réserver.</p>}
+          {refAvailable > 0 && <p className={styles.ok}>Bravo ! Votre nettoyage offert vous attend : prévenez-nous pour le réserver.</p>}
           <button type="button" className="btn btn-cta btn-block" onClick={share} style={{ marginTop: 14 }}>
             {copied ? 'Message copié !' : 'Partager mon lien'}
           </button>
@@ -501,7 +501,7 @@ export default function Tracking({ token }) {
       {stage === 'termine' && (
         <section className={`${styles.card} ${styles.noPrint}`}>
           <h2>On se revoit ?</h2>
-          <p className={styles.muted}>Réservez votre prochain nettoyage en une minute, au créneau qui vous arrange.</p>
+          <p className={styles.muted}>Réservez votre prochain nettoyage en quelques clics, au créneau qui vous arrange.</p>
           <a className="btn btn-ghost btn-block" href="/reserver">
             Reprendre rendez-vous
           </a>

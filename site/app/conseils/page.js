@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   title: 'Conseils pour nettoyer et entretenir sa voiture soi-même',
   absoluteTitle: true,
   description:
-    "Taches, odeurs, micro-rayures, prix, canapé : les réponses de La Clean Compagny, classées par dossier. Ce qui se fait soi-même, et quand appeler un pro à Angers.",
+    "Taches, odeurs, micro-rayures, prix, canapé : nos réponses classées par dossier. Ce qui se fait soi-même, et quand appeler un pro à Angers.",
   path: '/conseils',
 })
 

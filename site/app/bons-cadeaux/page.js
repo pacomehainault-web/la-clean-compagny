@@ -16,7 +16,7 @@ export const metadata = buildMetadata({
   title: 'Bon cadeau nettoyage de voiture à Angers : l’idée cadeau',
   absoluteTitle: true,
   description:
-    "Bon cadeau pour un nettoyage de voiture à domicile à Angers : Coup de Propre, Sortie de Concession ou montant libre. Pour Noël, un anniversaire ou un nouveau permis.",
+    "Bon cadeau pour un nettoyage de voiture à domicile à Angers : Coup de Propre, Sortie de Concession ou montant libre. Pour un anniversaire ou un nouveau permis.",
   path: '/bons-cadeaux',
 })
 

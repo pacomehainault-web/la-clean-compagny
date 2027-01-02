@@ -1,6 +1,6 @@
 // Utilisée dans les titres d'articles qui citent une année (ex. « Combien
-// coûte... en 2026 ? ») — un seul endroit à mettre à jour chaque janvier.
-export const CURRENT_YEAR = 2026
+// coûte... en 2027 ? ») — un seul endroit à mettre à jour chaque janvier.
+export const CURRENT_YEAR = 2027
 
 export const SITE = {
   name: 'La Clean Compagny',
@@ -25,7 +25,10 @@ export const CONTACT = {
   phoneWhatsapp: '33638578304',
   email: 'lacleancompagny49@gmail.com',
   // Pas d'adresse postale publiée : l'entreprise se déplace exclusivement chez
-  // le client, on communique uniquement la zone d'intervention (ville + rayon).
+  // le client, on communique uniquement la zone d'intervention.
+  // Dans les textes, toujours écrire « Angers et ses alentours », jamais un nombre
+  // de kilomètres. `radiusKm` ne sert qu'à la donnée structurée (geoRadius, lib/schema.js)
+  // et au texte contractuel des CGV.
   city: 'Angers',
   radiusKm: 30,
   // Identifiant Google Maps réel de la fiche Google Business de La Clean

@@ -206,9 +206,9 @@ export default function Content({ leads, jobs, photos, settings, onSaveSettings,
 
   const services = [...new Set(cars.map((c) => c.job.service))]
   const cities = [...new Set(cars.map((c) => c.lead.city).filter(Boolean))]
-  const caption = `${weekLabel} ✨\n\n${cars.map((c) => `• ${c.lead.vehicle || 'Véhicule'} : ${c.job.service.toLowerCase()}`).join('\n')}\n\nNettoyage à domicile${cities.length ? ` (${cities.slice(0, 4).join(', ')})` : ' autour d’Angers'}. Réservation en ligne en 1 minute, lien en bio.\n\n#angers #detailingauto #nettoyagevoiture #lacleancompagny`
+  const caption = `${weekLabel} ✨\n\n${cars.map((c) => `• ${c.lead.vehicle || 'Véhicule'} : ${c.job.service.toLowerCase()}`).join('\n')}\n\nNettoyage à domicile${cities.length ? ` (${cities.slice(0, 4).join(', ')})` : ' à Angers et aux alentours'}. Réservation en ligne en quelques clics, lien en bio.\n\n#angers #detailingauto #nettoyagevoiture #lacleancompagny`
   const gPost = cars.length
-    ? `Cette semaine, ${cars.length} véhicule${cars.length > 1 ? 's' : ''} remis à neuf à domicile${cities.length ? ` à ${cities.slice(0, 3).join(', ')}` : ' autour d’Angers'} : ${services.slice(0, 3).join(', ').toLowerCase()}. On se déplace chez vous ou au travail, sans que vous ayez à bouger. Réservez votre créneau en ligne en 1 minute : ${SITE.url}/reserver`
+    ? `Cette semaine, ${cars.length} véhicule${cars.length > 1 ? 's' : ''} remis à neuf à domicile${cities.length ? ` à ${cities.slice(0, 3).join(', ')}` : ' à Angers et aux alentours'} : ${services.slice(0, 3).join(', ').toLowerCase()}. On se déplace chez vous ou au travail, sans que vous ayez à bouger. Réservez votre créneau en ligne en quelques clics : ${SITE.url}/reserver`
     : ''
 
   function copy(text) {

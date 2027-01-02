@@ -50,7 +50,7 @@ export default function PrestationsPage() {
       <PageHero
         eyebrow="Prestations"
         title="Nettoyage et detailing automobile, chez vous"
-        lead={`Choisissez ce qu'il faut à votre voiture, à votre moto ou à votre canapé. Nous venons à ${CONTACT.city} et jusqu'à ${CONTACT.radiusKm} km, déplacement compris.`}
+        lead={`Choisissez ce qu'il faut à votre voiture, à votre moto ou à votre canapé. Nous venons à ${CONTACT.city} et dans ses alentours, déplacement compris.`}
         breadcrumb={[{ label: 'Prestations' }]}
       />
 

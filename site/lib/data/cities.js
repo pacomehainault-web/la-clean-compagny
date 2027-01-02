@@ -12,7 +12,7 @@ export const CITIES = [
     name: 'Angers',
     distanceKm: 0,
     intro:
-      "La Clean Compagny nettoie votre voiture à domicile à Angers et dans un rayon de 30 km. Nettoyage intérieur dès 109 €, rénovation complète dès 179 €, lustrage dès 59 €. Devis en ligne en quelques minutes.",
+      "La Clean Compagny nettoie votre voiture à domicile à Angers et dans ses alentours. Nettoyage intérieur dès 109 €, rénovation complète dès 179 €, lustrage dès 59 €. Devis en ligne en quelques minutes.",
     extra: [
       "Angers, préfecture du Maine-et-Loire et cœur historique de l'Anjou, est notre port d'attache : c'est ici que La Clean Compagny est née, et c'est ici que nous intervenons le plus souvent, du centre-ville et du Château d'Angers jusqu'aux quartiers résidentiels les plus excentrés.",
       "Que vous habitiez en plein centre, dans un lotissement pavillonnaire ou un immeuble avec parking, nous nous adaptons : il suffit d'un accès minimal à l'eau et à l'électricité pour les prestations qui le nécessitent, et nous nous occupons du reste.",
@@ -138,7 +138,7 @@ export const CITIES = [
     intro:
       'Nettoyage automobile à domicile à Mûrs-Érigné : intervention sur place, devis rapide, prestations intérieures et extérieures sur-mesure.',
     extra: [
-      "Au sud de l'agglomération, entre Loire et Layon, Mûrs-Érigné fait partie des communes un peu plus excentrées que nous desservons sans supplément dans notre rayon habituel de 30 km. Le cadre semi-rural de la commune n'empêche rien : nous venons avec tout notre matériel, où que vous soyez installé.",
+      "Au sud de l'agglomération, entre Loire et Layon, Mûrs-Érigné fait partie des communes un peu plus excentrées que nous desservons sans supplément. Le cadre semi-rural de la commune n'empêche rien : nous venons avec tout notre matériel, où que vous soyez installé.",
     ],
   },
   {
