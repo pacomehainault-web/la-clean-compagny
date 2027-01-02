@@ -1,0 +1,3 @@
+{ "name": "affiches-la-clean", "private": true, "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "@fontsource-variable/archivo": "^5.3.1", "@fontsource-variable/inter": "^5.3.1", "qrcode": "^1.5.4" } }

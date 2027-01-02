@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { recordLead } from '@/lib/leads'
+import { trackLead } from '@/lib/track'
 import styles from './QuoteWizard.module.css'
 import { VEHICLE_ICONS, IconCheck, IconArrowRight, IconWhatsapp, IconMail, IconUpload, IconClose } from './Icons'
 import { VEHICLE_TYPES } from '@/lib/data/vehicles'
@@ -490,6 +491,8 @@ export default function QuoteWizard({ initialVehicleId, initialFormulaId, initia
       const result = await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, templateParams, EMAILJS_PUBLIC_KEY)
       console.log('[EmailJS] Succès !', result.status, result.text)
       setEmailStatus('sent')
+      // Mesure de conversion (Google Analytics et pixel Meta, seulement si accepté).
+      trackLead(isPro ? 'devis-en-ligne-pro' : 'devis-en-ligne')
     } catch (err) {
       console.error('[EmailJS] Échec de l’envoi :', err)
       setEmailStatus('error')

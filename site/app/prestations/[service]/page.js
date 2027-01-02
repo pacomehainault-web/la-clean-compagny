@@ -46,7 +46,7 @@ const PRICE_GRIDS = {
 }
 
 const QUICK_CHECKS = [
-  `Chez vous ou au travail, jusqu'à ${CONTACT.radiusKm} km d'Angers`,
+  'Chez vous ou au travail, à Angers et aux alentours',
   'Sans frais de déplacement',
   'Réponse sous 24h ouvrées',
   'Prix fixé au devis, sans surprise',
@@ -208,8 +208,8 @@ export default async function ServiceDetailPage({ params }) {
             </div>
             <PricingMatrixTable services={priceGrid.rows} />
             <p className={styles.priceNote}>
-              Prix de départ selon le gabarit du véhicule, déplacement inclus jusqu&apos;à {CONTACT.radiusKm}&nbsp;km
-              d&apos;Angers. Le prix exact est confirmé au devis selon l&apos;état du véhicule.{' '}
+              Prix de départ selon le gabarit du véhicule, déplacement inclus à Angers et dans ses
+              alentours. Le prix exact est confirmé au devis selon l&apos;état du véhicule.{' '}
               <Link href="/tarifs" className={styles.inlineLink}>
                 Voir tous les tarifs
               </Link>
@@ -303,7 +303,7 @@ export default async function ServiceDetailPage({ params }) {
       <section className="section section-alt">
         <div className={`container ${styles.finalGrid}`}>
         <div className={styles.finalText}>
-          <span className="eyebrow">Angers et {CONTACT.radiusKm}&nbsp;km alentour</span>
+          <span className="eyebrow">Angers et ses alentours</span>
           <h2 style={{ marginTop: 14 }}>
             Disponible sur toute notre{' '}
             <Link href="/zone-intervention" className={styles.inlineLink}>
@@ -337,7 +337,7 @@ export default async function ServiceDetailPage({ params }) {
             variant="dark"
             source={`prestation-${service.slug}-bas`}
             title="Recevoir mon prix"
-            subtitle="Laissez votre numéro, Enzo vous rappelle sous 24h ouvrées."
+            subtitle="Laissez votre numéro, nous vous rappelons sous 24h ouvrées."
             withVehicle={!service.textile}
             defaultService={service.textile ? 'Canapé, matelas, tapis' : service.leadService}
           />

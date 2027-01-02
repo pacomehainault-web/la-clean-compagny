@@ -12,7 +12,7 @@
 import { PRICE } from './priceText'
 
 const TEXTILE_ZONE =
-  "Nous intervenons à domicile à Angers et dans un rayon de 30 km : Trélazé, Avrillé, Saint-Barthélemy-d'Anjou, Les Ponts-de-Cé, Bouchemaine, Beaucouzé, Verrières-en-Anjou et les communes voisines. Voir notre [zone d'intervention](/zone-intervention)."
+  "Nous intervenons à domicile à Angers et dans ses alentours : Trélazé, Avrillé, Saint-Barthélemy-d'Anjou, Les Ponts-de-Cé, Bouchemaine, Beaucouzé, Verrières-en-Anjou et les communes voisines. Voir notre [zone d'intervention](/zone-intervention)."
 
 export const TEXTILE_AND_DETAILING_PAGES = [
   {
@@ -26,7 +26,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     metaDescription:
       'Nettoyage de canapé et fauteuil à domicile à Angers : taches, odeurs, shampouinage et extraction en profondeur. Devis sur photo, intervention chez vous.',
     directAnswer:
-      "La Clean Compagny nettoie votre canapé ou votre fauteuil directement chez vous, à Angers et jusqu'à 30 km : traitement des taches une à une, puis shampouinage et extraction en profondeur du tissu. Le tarif est établi sur devis, à partir d'une ou deux photos, selon la taille, la matière et l'état du canapé.",
+      "La Clean Compagny nettoie votre canapé ou votre fauteuil directement chez vous, à Angers et dans ses alentours : traitement des taches une à une, puis shampouinage et extraction en profondeur du tissu. Le tarif est établi sur devis, à partir d'une ou deux photos, selon la taille, la matière et l'état du canapé.",
     icon: 'IconStar',
     priceLine: 'sur devis',
     fromPrice: null,
@@ -76,7 +76,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     realisations: {
       pairs: [],
       photos: [
-        { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Enzo, de La Clean Compagny, pendant un nettoyage textile par injection-extraction à Angers' },
+        { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Tapis de voiture brossé à la main par La Clean Compagny, à Angers' },
       ],
     },
     relatedServices: ['nettoyage-matelas', 'nettoyage-tapis', 'nettoyage-canape-matelas'],
@@ -94,7 +94,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     metaDescription:
       'Nettoyage de matelas à domicile à Angers : taches, auréoles, odeurs, acariens en surface. Méthode à faible humidité, devis sur photo, intervention chez vous.',
     directAnswer:
-      "La Clean Compagny nettoie votre matelas chez vous, à Angers et dans un rayon de 30 km : aspiration en profondeur, traitement des taches et des auréoles, puis nettoyage par extraction à faible humidité pour que le matelas sèche vite. Le prix est établi sur devis, selon la taille du matelas et son état.",
+      "La Clean Compagny nettoie votre matelas chez vous, à Angers et dans ses alentours : aspiration en profondeur, traitement des taches et des auréoles, puis nettoyage par extraction à faible humidité pour que le matelas sèche vite. Le prix est établi sur devis, selon la taille du matelas et son état.",
     icon: 'IconLeaf',
     priceLine: 'sur devis',
     fromPrice: null,
@@ -142,7 +142,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     ],
     relatedServices: ['nettoyage-canape', 'nettoyage-tapis', 'nettoyage-canape-matelas'],
     relatedComparatifs: ['shampouineuse-ou-professionnel-canape'],
-    relatedArticles: ['tache-urine-matelas', 'nettoyer-canape-tissu'],
+    relatedArticles: ['tache-urine-matelas', 'matelas-jauni-transpiration', 'nettoyer-canape-tissu'],
   },
   {
     slug: 'nettoyage-tapis',
@@ -155,7 +155,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     metaDescription:
       'Nettoyage de tapis et moquette chez vous à Angers : taches, poils, odeurs, shampouinage et extraction sur place, sans transport au pressing. Devis sur photo.',
     directAnswer:
-      "La Clean Compagny nettoie vos tapis et moquettes sur place, à domicile, à Angers et dans un rayon de 30 km : aspiration en profondeur, détachage, puis shampouinage et extraction. Pas de tapis à rouler ni à porter jusqu'à un pressing. Le prix est fixé sur devis selon la surface, la matière et l'état.",
+      "La Clean Compagny nettoie vos tapis et moquettes sur place, à domicile, à Angers et dans ses alentours : aspiration en profondeur, détachage, puis shampouinage et extraction. Pas de tapis à rouler ni à porter jusqu'à un pressing. Le prix est fixé sur devis selon la surface, la matière et l'état.",
     icon: 'IconSparkle',
     priceLine: 'sur devis',
     fromPrice: null,
@@ -204,7 +204,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
         },
       ],
       photos: [
-        { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Enzo, de La Clean Compagny, pendant un nettoyage de tapis à Angers' },
+        { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Tapis de voiture brossé à la main par La Clean Compagny, à Angers' },
       ],
     },
     relatedServices: ['nettoyage-canape', 'nettoyage-matelas', 'nettoyage-canape-matelas'],
@@ -220,7 +220,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
     metaDescription:
       'Detailing automobile à Angers, à domicile : décontamination, lustrage, polissage, traitement céramique, rénovation des phares et intérieur. Lustrage dès 59 €.',
     directAnswer:
-      "Le detailing automobile, c'est la remise en état esthétique complète d'un véhicule, bien au-delà d'un lavage : décontamination de la carrosserie, lustrage ou polissage, protection céramique, rénovation des phares et nettoyage minutieux de l'habitacle. La Clean Compagny le réalise à domicile à Angers et jusqu'à 30 km, avec un lustrage minute dès 59 € et un polissage (correction avancée) dès 350 €.",
+      "Le detailing automobile, c'est la remise en état esthétique complète d'un véhicule, bien au-delà d'un lavage : décontamination de la carrosserie, lustrage ou polissage, protection céramique, rénovation des phares et nettoyage minutieux de l'habitacle. La Clean Compagny le réalise à domicile à Angers et dans ses alentours, avec un lustrage minute dès 59 € et un polissage (correction avancée) dès 350 €.",
     icon: 'IconSparkle',
     priceLine: 'dès 59 €',
     fromPrice: 59,
@@ -248,7 +248,7 @@ export const TEXTILE_AND_DETAILING_PAGES = [
       { type: 'h2', text: 'Du detailing à domicile, vraiment ?' },
       { type: 'p', text: "Oui. Nous venons avec le matériel (machines de polissage, éclairage d'inspection, produits, eau si besoin) et travaillons chez vous ou sur votre lieu de travail. Pour un polissage, il faut idéalement un endroit à l'abri du soleil direct et de la pluie, comme un garage, un carport ou un parking couvert : nous le validons avec vous au moment du devis." },
       { type: 'h2', text: 'Detailing à Angers et alentours' },
-      { type: 'p', text: "Nous intervenons dans tout Angers et jusqu'à 30 km : Trélazé, Avrillé, Les Ponts-de-Cé, Saint-Barthélemy-d'Anjou, Bouchemaine, Beaucouzé et les communes voisines, sans frais de déplacement. Pour un simple entretien, voir notre [nettoyage de voiture à domicile à Angers](/)." },
+      { type: 'p', text: "Nous intervenons dans tout Angers et dans ses alentours : Trélazé, Avrillé, Les Ponts-de-Cé, Saint-Barthélemy-d'Anjou, Bouchemaine, Beaucouzé et les communes voisines, sans frais de déplacement. Pour un simple entretien, voir notre [nettoyage de voiture à domicile à Angers](/)." },
     ],
     faq: [
       {

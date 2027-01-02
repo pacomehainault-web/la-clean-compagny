@@ -12,8 +12,8 @@
 //
 // CARTE DES SUJETS, ce qui reste à couvrir quand le calendrier actuel sera
 // passé (choisir d'abord ce que la Search Console montre entre la 8e et la 30e place) :
-// - intérieur : ciel de toit taché, sièges enfant, sable et terre, ceintures
-// - carrosserie : fientes et résine, traces de goudron, jantes, pare-brise gras
+// - intérieur : ciel de toit taché, sable et terre, ceintures
+// - carrosserie : résine des arbres, traces de goudron, jantes, pare-brise gras
 // - moments clés : voiture de société, mariage, voiture restée longtemps à l'arrêt
 // - maison : chaises et fauteuils, tapis, poussette
 // - études de cas : une voiture, son état de départ, le temps passé, le résultat
@@ -28,6 +28,7 @@ export const CLUSTERS = [
     articles: [
       'enlever-tache-siege-tissu-voiture',
       'enlever-aureole-siege-voiture',
+      'nettoyer-siege-auto-enfant',
       'enlever-mauvaise-odeur-voiture',
       'enlever-odeur-cigarette-voiture',
       'enlever-odeur-humidite-voiture',
@@ -48,6 +49,9 @@ export const CLUSTERS = [
       'micro-rayures-carrosserie-voiture',
       'traitement-ceramique-vs-cire',
       'preparer-voiture-hiver',
+      'enlever-sel-deneigement-voiture',
+      'enlever-pollen-voiture',
+      'enlever-fiente-oiseau-voiture',
     ],
     comparatifs: ['renover-phares-kit-professionnel-ou-remplacement'],
   },
@@ -61,6 +65,7 @@ export const CLUSTERS = [
       'preparer-voiture-revente',
       'nettoyage-voiture-restitution-loa-lld',
       'frequence-nettoyage-voiture',
+      'nettoyer-utilitaire-professionnel',
     ],
     comparatifs: ['ou-faire-nettoyer-sa-voiture-angers', 'domicile-ou-station-de-lavage'],
   },
@@ -70,7 +75,7 @@ export const CLUSTERS = [
     title: 'Canapé, matelas et tapis',
     intro: 'Les mêmes machines que pour les sièges de voiture, appliquées aux textiles de la maison.',
     pillar: { href: '/prestations/nettoyage-canape-matelas', label: 'Nettoyage textile à domicile à Angers' },
-    articles: ['nettoyer-canape-tissu', 'tache-urine-matelas'],
+    articles: ['nettoyer-canape-tissu', 'tache-urine-matelas', 'matelas-jauni-transpiration'],
     comparatifs: ['shampouineuse-ou-professionnel-canape'],
   },
 ]

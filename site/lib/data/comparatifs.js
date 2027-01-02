@@ -19,7 +19,7 @@ export const COMPARATIFS = [
     title: 'Où faire nettoyer sa voiture à Angers ? Les 5 solutions comparées',
     metaTitle: 'Où faire nettoyer sa voiture à Angers ? 5 solutions comparées',
     metaDescription:
-      'Station à rouleaux, haute pression, centre de lavage, nettoyage à domicile ou vous-même : prix, temps et résultat de chaque solution pour laver sa voiture à Angers.',
+      'Station à rouleaux, haute pression, centre de lavage, nettoyage à domicile ou vous-même : prix, temps et résultat de chaque solution à Angers.',
     excerpt: 'Station, haute pression, centre de lavage, à domicile ou vous-même : prix, temps passé et résultat.',
     date: '2026-12-25',
     updatedDate: '2026-12-25',
@@ -94,7 +94,7 @@ export const COMPARATIFS = [
     date: '2026-10-09',
     updatedDate: '2026-12-25',
     image: { src: '/images/exterieur/ferrari-lavage-mousse-angers.jpg', alt: 'Voiture couverte de mousse pendant un lavage à la main à Angers' },
-    directAnswer: `La station gagne sur le prix et la vitesse, le nettoyage à domicile gagne sur l'intérieur, la peinture et votre temps. Les rouleaux lavent une carrosserie pour 7 à 22 €. À domicile, un lavage à la main démarre à ${eur(PRICE.lavage)} et un nettoyage intérieur à ${eur(PRICE.coup)}, chez vous, à Angers et jusqu'à 30 km.`,
+    directAnswer: `La station gagne sur le prix et la vitesse, le nettoyage à domicile gagne sur l'intérieur, la peinture et votre temps. Les rouleaux lavent une carrosserie pour 7 à 22 €. À domicile, un lavage à la main démarre à ${eur(PRICE.lavage)} et un nettoyage intérieur à ${eur(PRICE.coup)}, chez vous, à Angers et dans ses alentours.`,
     verdict: [
       { profile: 'Voiture poussiéreuse, budget serré', choice: 'Station, haute pression de préférence' },
       { profile: 'Peinture foncée ou neuve', choice: 'Lavage à la main, à domicile' },
@@ -143,7 +143,7 @@ export const COMPARATIFS = [
     name: 'Coup de Propre ou Sortie de Concession',
     title: 'Coup de Propre ou Sortie de Concession : quelle formule choisir ?',
     metaTitle: 'Coup de Propre ou Sortie de Concession : que choisir ?',
-    metaDescription: `Nettoyage intérieur à Angers : Coup de Propre dès ${PRICE.coup} € ou Sortie de Concession dès ${PRICE.sortie} € ? Ce que chaque formule comprend, et comment choisir en une minute.`,
+    metaDescription: `Nettoyage intérieur à Angers : Coup de Propre dès ${PRICE.coup} € ou Sortie de Concession dès ${PRICE.sortie} € ? Ce que chaque formule comprend, et comment choisir la bonne.`,
     excerpt: 'Nos deux formules intérieures côte à côte : ce qu’elles comprennent, leur durée, leur prix réel.',
     date: '2026-12-25',
     updatedDate: '2026-12-25',
@@ -195,7 +195,7 @@ export const COMPARATIFS = [
       { type: 'h2', text: 'Quand le Coup de Propre suffit largement' },
       { type: 'p', text: "Si votre voiture est entretenue et sans tache incrustée, ne payez pas pour du travail inutile. Un Coup de Propre tous les deux à trois mois garde un habitacle sain et ne laisse pas aux taches et aux odeurs le temps de s'installer." },
       { type: 'h2', text: 'Et si vous hésitez encore ?' },
-      { type: 'p', text: "Envoyez deux photos : une du plancher conducteur, une de la banquette. Enzo vous dit quelle formule suffit. Tout le contenu du [nettoyage intérieur de voiture à Angers](/prestations/nettoyage-interieur-voiture) est détaillé sur sa page, et les options (ozone, cuir, taches) sur la page [tarifs](/tarifs)." },
+      { type: 'p', text: "Envoyez deux photos : une du plancher conducteur, une de la banquette. Nous vous disons quelle formule suffit. Tout le contenu du [nettoyage intérieur de voiture à Angers](/prestations/nettoyage-interieur-voiture) est détaillé sur sa page, et les options (ozone, cuir, taches) sur la page [tarifs](/tarifs)." },
     ],
     faq: [
       {
@@ -218,7 +218,7 @@ export const COMPARATIFS = [
     name: 'Phares jaunis : kit, professionnel ou remplacement',
     title: 'Phares jaunis : kit, rénovation professionnelle ou remplacement ?',
     metaTitle: 'Phares jaunis : kit, rénovation pro ou remplacement ?',
-    metaDescription: `Phares jaunis ou opaques : kit à 15-40 €, rénovation professionnelle dès ${PRICE.phares} € la paire à Angers ou remplacement ? Prix, durée et cas où il faut changer l'optique.`,
+    metaDescription: `Phares jaunis ou opaques : kit à 15-40 €, rénovation professionnelle dès ${PRICE.phares} € la paire à Angers ou remplacement ? Prix, durée et cas où il faut changer.`,
     excerpt: 'Trois solutions, trois budgets, et les cas où aucune rénovation ne servira à rien.',
     date: '2026-12-25',
     updatedDate: '2026-12-25',
@@ -284,12 +284,12 @@ export const COMPARATIFS = [
     title: 'Louer une shampouineuse ou faire nettoyer son canapé par un professionnel ?',
     metaTitle: 'Louer une shampouineuse ou un pro pour son canapé ?',
     metaDescription:
-      'Louer une shampouineuse coûte 35 à 45 € la journée tout compris. Quand la location suffit, quand un professionnel est plus sûr, et les erreurs qui tachent un canapé.',
+      'Louer une shampouineuse coûte 35 à 45 € la journée tout compris. Quand la location suffit, quand un professionnel est plus sûr, et les erreurs à éviter.',
     excerpt: 'Le vrai coût d’une location, le temps à prévoir, et les canapés qu’il ne faut pas mouiller soi-même.',
     date: '2026-12-25',
     updatedDate: '2026-12-25',
     textile: true,
-    image: { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Enzo, de La Clean Compagny, pendant un nettoyage textile par injection-extraction à Angers' },
+    image: { src: '/images/equipe/enzo-nettoyage-tapis-la-clean-compagny.jpg', alt: 'Tapis de voiture brossé à la main par La Clean Compagny, à Angers' },
     directAnswer:
       "Louez une shampouineuse si votre canapé supporte l'eau, s'il est en bon état et si vous avez une demi-journée : comptez 35 à 45 € avec le produit. Faites venir un professionnel pour un tissu fragile, une tache ancienne, une odeur d'urine ou un grand canapé d'angle : il extrait plus d'eau, donc ça sèche mieux et sans auréole.",
     verdict: [
@@ -323,7 +323,7 @@ export const COMPARATIFS = [
       { type: 'h2', text: 'Ce que change une injection-extraction professionnelle' },
       { type: 'p', text: "La solution est envoyée dans le tissu et aspirée dans le même geste, avec une aspiration bien plus forte qu'une machine de location. La saleté sort de la mousse au lieu d'y redescendre. C'est aussi la technique utilisée pour les sièges de voiture." },
       { type: 'h2', text: 'Faire nettoyer son canapé à Angers' },
-      { type: 'p', text: "La Clean Compagny réalise le [nettoyage de canapé à domicile à Angers](/prestations/nettoyage-canape), le [nettoyage de matelas](/prestations/nettoyage-matelas) et celui des [tapis](/prestations/nettoyage-tapis), jusqu'à 30 km. Envoyez une photo de l'ensemble et une de chaque tache : vous recevez un prix, et un avis honnête sur ce qui ne partira pas." },
+      { type: 'p', text: "La Clean Compagny réalise le [nettoyage de canapé à domicile à Angers](/prestations/nettoyage-canape), le [nettoyage de matelas](/prestations/nettoyage-matelas) et celui des [tapis](/prestations/nettoyage-tapis), en ville comme dans les communes voisines. Envoyez une photo de l'ensemble et une de chaque tache : vous recevez un prix, et un avis honnête sur ce qui ne partira pas." },
     ],
     faq: [
       {

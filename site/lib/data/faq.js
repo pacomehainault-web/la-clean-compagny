@@ -17,7 +17,7 @@ export const FAQ_ITEMS = [
   {
     question: 'Intervenez-vous à domicile ou sur mon lieu de travail ?',
     answer:
-      "Oui. Nous nous déplaçons directement chez vous, sur votre lieu de travail ou tout autre endroit adapté, dans un rayon de 30 km autour d'Angers. Il vous suffit de nous indiquer un emplacement avec un minimum d'accès à l'eau et à l'électricité pour les prestations qui le nécessitent.",
+      "Oui. Nous nous déplaçons directement chez vous, sur votre lieu de travail ou tout autre endroit adapté, à Angers et dans ses alentours. Il vous suffit de nous indiquer un emplacement avec un minimum d'accès à l'eau et à l'électricité pour les prestations qui le nécessitent.",
   },
   {
     question: 'Travaillez-vous sur les véhicules de prestige et de collection ?',

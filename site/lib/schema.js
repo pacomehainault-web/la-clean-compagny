@@ -44,7 +44,7 @@ function businessNode() {
     // l'écrivent ainsi) : on déclare explicitement la variante pour qu'il la
     // rattache à la même entreprise.
     alternateName: 'La Clean Company',
-    description: `${SITE.name} nettoie les voitures à domicile à ${CONTACT.city} et dans un rayon de ${CONTACT.radiusKm} km : nettoyage intérieur, lavage extérieur à la main, lustrage, polissage, traitement céramique, rénovation des phares, désinfection à l'ozone et nettoyage de canapés, matelas et tapis.`,
+    description: `${SITE.name} nettoie les voitures à domicile à ${CONTACT.city} et dans ses alentours : nettoyage intérieur, lavage extérieur à la main, lustrage, polissage, traitement céramique, rénovation des phares, désinfection à l'ozone et nettoyage de canapés, matelas et tapis.`,
     slogan: SITE.slogan,
     url: SITE.url,
     telephone: CONTACT.phoneTel,

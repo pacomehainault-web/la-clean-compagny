@@ -161,9 +161,9 @@ export default async function ComparatifPage({ params }) {
       <section className="section-tight">
         <div className={`container ${layout.finalGrid}`}>
           <div className={layout.finalText}>
-            <h2>Toujours un doute&nbsp;? Demandez à Enzo</h2>
+            <h2>Toujours un doute&nbsp;? Demandez-nous</h2>
             <p className="lead" style={{ marginTop: 14 }}>
-              Laissez votre numéro&nbsp;: il vous dit franchement quelle solution convient, et à quel prix, sous 24h ouvrées.
+              Laissez votre numéro&nbsp;: nous vous disons franchement quelle solution convient, et à quel prix, sous 24h ouvrées.
             </p>
           </div>
           <div className={layout.finalForm}>

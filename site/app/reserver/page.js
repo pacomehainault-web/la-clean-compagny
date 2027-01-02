@@ -7,7 +7,7 @@ export const metadata = buildMetadata({
   title: 'Réserver un nettoyage de voiture à domicile à Angers',
   absoluteTitle: true,
   description:
-    'Choisissez votre prestation et votre créneau : La Clean Compagny vient nettoyer votre véhicule chez vous ou au travail, autour d’Angers. Confirmation immédiate.',
+    'Choisissez votre prestation et votre créneau : nous venons chez vous ou au travail, à Angers et dans ses alentours. Confirmation immédiate.',
   path: '/reserver',
 })
 
@@ -16,8 +16,8 @@ export default function ReserverPage() {
     <>
       <PageHero
         eyebrow="Réservation en ligne"
-        title="Réservez votre nettoyage en 1 minute"
-        lead="Prestation, créneau, adresse : c'est confirmé tout de suite, et vous suivez l'arrivée d'Enzo en direct le jour J."
+        title="Réservez votre nettoyage en quelques clics"
+        lead="Prestation, créneau, adresse : c'est confirmé tout de suite, et vous suivez notre arrivée en direct le jour J."
         breadcrumb={[{ label: 'Réserver' }]}
       />
       <section className="section-tight">

@@ -14,25 +14,26 @@ export const revalidate = 3600
 // a vraiment changé. `DEFAULT` = dernière refonte générale.
 const DEFAULT = '2026-12-01'
 const DEC_25 = '2026-12-25'
+const JAN_2 = '2027-01-02'
 
 const STATIC_ROUTES = [
-  { path: '/', updated: DEC_25, images: ['/images/hero/ferrari-lavage-mousse-hero.jpg'] },
-  { path: '/tarifs', updated: DEC_25 },
-  { path: '/prestations', updated: DEC_25 },
+  { path: '/', updated: JAN_2, images: ['/images/hero/ferrari-lavage-mousse-hero.jpg'] },
+  { path: '/tarifs', updated: JAN_2 },
+  { path: '/prestations', updated: JAN_2 },
   { path: '/comparatifs', updated: DEC_25 },
-  { path: '/pro' },
-  { path: '/reserver' },
+  { path: '/pro', updated: JAN_2 },
+  { path: '/reserver', updated: JAN_2 },
   { path: '/galerie', updated: DEC_25, images: BEFORE_AFTER_PAIRS.flatMap((p) => [p.before, p.after]) },
-  { path: '/evenements' },
+  { path: '/evenements', updated: JAN_2 },
   { path: '/notre-histoire', images: ['/images/equipe/enzo-soldet-gerant-la-clean-compagny.jpg'] },
-  { path: '/zone-intervention' },
+  { path: '/zone-intervention', updated: JAN_2 },
   { path: GROUPED_COMMUNES_PATH },
-  { path: '/faq', updated: DEC_25 },
-  { path: '/avis', updated: DEC_25 },
+  { path: '/faq', updated: JAN_2 },
+  { path: '/avis', updated: JAN_2 },
   { path: '/bons-cadeaux' },
   { path: '/contact' },
   { path: '/mentions-legales' },
-  { path: '/politique-de-confidentialite' },
+  { path: '/politique-de-confidentialite', updated: JAN_2 },
   { path: '/cgv' },
 ]
 

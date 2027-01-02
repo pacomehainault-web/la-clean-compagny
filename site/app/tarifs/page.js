@@ -109,7 +109,7 @@ const OTHERS = [
 ]
 
 const INCLUDED = [
-  `Le déplacement, à ${CONTACT.city} et jusqu'à ${CONTACT.radiusKm} km`,
+  `Le déplacement, à ${CONTACT.city} et dans ses alentours`,
   'Les produits et tout le matériel',
   "Un contrôle du résultat avec vous avant de partir",
   'Vos photos avant et après, et votre facture',
@@ -136,7 +136,7 @@ const FAQ = [
   },
   {
     question: 'Y a-t-il des frais de déplacement ?',
-    answer: `Non, le déplacement est compris à ${CONTACT.city} et dans un rayon de ${CONTACT.radiusKm} km, dans toutes les communes de notre [zone d'intervention](/zone-intervention).`,
+    answer: `Non, le déplacement est compris à ${CONTACT.city} et dans toutes les communes de notre [zone d'intervention](/zone-intervention).`,
   },
   {
     question: 'Le prix peut-il changer le jour du rendez-vous ?',
@@ -177,7 +177,7 @@ export default function TarifsPage() {
       <PageHero
         eyebrow={`Tarifs ${year}`}
         title="Prix d'un nettoyage de voiture à Angers"
-        lead={`À Angers, un nettoyage intérieur de voiture coûte à partir de ${eur(PRICE.coup)}, une remise en état complète à partir de ${eur(PRICE.sortie)}, et un lavage extérieur à partir de ${eur(PRICE.lavage)}. Le prix dépend du véhicule, et le déplacement est compris jusqu'à ${CONTACT.radiusKm} km.`}
+        lead={`À Angers, un nettoyage intérieur de voiture coûte à partir de ${eur(PRICE.coup)}, une remise en état complète à partir de ${eur(PRICE.sortie)}, et un lavage extérieur à partir de ${eur(PRICE.lavage)}. Le prix dépend du véhicule, et le déplacement est compris.`}
         breadcrumb={[{ label: 'Tarifs' }]}
       />
 
@@ -382,7 +382,7 @@ export default function TarifsPage() {
           <div className={service.finalText}>
             <h2>Un prix ferme pour votre voiture</h2>
             <p className="lead" style={{ marginTop: 14 }}>
-              Laissez votre numéro et votre modèle : Enzo vous rappelle sous 24h ouvrées avec le prix exact.
+              Laissez votre numéro et votre modèle : nous vous rappelons sous 24h ouvrées avec le prix exact.
             </p>
             <div className={styles.terms}>
               <p>Conditions tarifaires</p>

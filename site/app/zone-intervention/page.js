@@ -13,9 +13,10 @@ import { fr } from '@/lib/typo'
 import styles from './page.module.css'
 
 export const metadata = buildMetadata({
-  title: 'Zone d’intervention : Angers et 30 km alentour',
+  title: 'Zone d’intervention : Angers et ses alentours',
+  absoluteTitle: true,
   description:
-    "La Clean Compagny intervient à Angers et jusqu'à 30 km, déplacement compris : Trélazé, Avrillé, Les Ponts-de-Cé, Bouchemaine, Beaucouzé et leurs voisines.",
+    "Nettoyage de voiture à domicile à Angers, Trélazé, Avrillé, Les Ponts-de-Cé, Bouchemaine, Beaucouzé et dans les communes voisines, déplacement compris.",
   path: '/zone-intervention',
 })
 
@@ -23,7 +24,7 @@ export const metadata = buildMetadata({
 const LOCAL_PAIRS = BEFORE_AFTER_PAIRS.filter((p) => p.city).slice(0, 8)
 
 const SAME_EVERYWHERE = [
-  { title: 'Le même prix partout', text: `Les tarifs sont identiques à ${CONTACT.city} et à ${CONTACT.radiusKm} km : le déplacement est compris.` },
+  { title: 'Le même prix partout', text: 'Les tarifs sont les mêmes à Angers et dans toutes les communes de la liste : le déplacement est compris.' },
   { title: 'Le même matériel', text: "Aspirateur, injecteur-extracteur, produits, réserve d'eau : nous apportons tout. Certaines prestations demandent seulement une prise électrique à proximité." },
   { title: 'Une place suffit', text: "Cour, allée, parking de résidence ou d'entreprise : il faut pouvoir tourner autour de la voiture." },
 ]
@@ -39,8 +40,8 @@ export default function ZoneInterventionPage() {
       />
       <PageHero
         eyebrow="Zone d'intervention"
-        title={`Nettoyage de voiture à Angers et jusqu'à ${CONTACT.radiusKm} km`}
-        lead="La Clean Compagny vient chez vous ou sur votre lieu de travail, dans toutes les communes autour d'Angers, sans frais de déplacement."
+        title="Nettoyage de voiture à domicile : Angers et ses alentours"
+        lead="La Clean Compagny vient chez vous ou sur votre lieu de travail, dans la ville comme dans les communes voisines, sans frais de déplacement."
         breadcrumb={[{ label: "Zone d'intervention" }]}
       />
 
@@ -60,9 +61,8 @@ export default function ZoneInterventionPage() {
                 ))}
               </div>
               <p className="lead" style={{ marginTop: 28 }}>
-                Votre commune n&apos;apparaît pas dans la liste&nbsp;? Contactez-nous&nbsp;: si vous êtes
-                dans un rayon de {CONTACT.radiusKm}&nbsp;km autour d&apos;Angers, nous pouvons très
-                probablement intervenir chez vous.
+                Votre commune n&apos;apparaît pas dans la liste&nbsp;? Contactez-nous&nbsp;: si vous habitez
+                près d&apos;Angers, nous pouvons très probablement intervenir chez vous.
               </p>
               <div style={{ marginTop: 24, display: 'flex', gap: 14, flexWrap: 'wrap' }}>
                 <Link href="/reserver" className="btn btn-cta">

@@ -41,9 +41,12 @@ export default function PrivacyPage() {
               <li>Contenu de votre message et informations relatives à votre véhicule</li>
             </ul>
             <p>
-              Ces données sont transmises directement via votre application WhatsApp ou votre
-              messagerie email lorsque vous cliquez sur les boutons d&apos;envoi : elles ne
-              transitent pas par un serveur intermédiaire ni par une base de données de ce site.
+              Les demandes et réservations envoyées depuis nos formulaires sont enregistrées dans
+              notre base de données, hébergée par notre prestataire Supabase et réservée à notre
+              équipe. Les demandes de devis en ligne, photos comprises, passent aussi par nos
+              prestataires Cloudinary (photos) et EmailJS (envoi du message). Si vous préférez
+              nous écrire par WhatsApp ou par email, votre message passe par votre propre
+              application.
             </p>
 
             <h2>Finalité du traitement</h2>
@@ -51,6 +54,14 @@ export default function PrivacyPage() {
               Ces données sont utilisées exclusivement pour répondre à vos demandes de devis ou
               d&apos;information, organiser nos prestations et assurer le suivi de la relation
               client. Elles ne font l&apos;objet d&apos;aucune cession ou vente à des tiers.
+            </p>
+
+            <h2>Entreprises que nous contactons</h2>
+            <p>
+              Nous pouvons aussi contacter des entreprises avec leurs coordonnées professionnelles
+              publiques, pour leur présenter nos services (intérêt légitime). Chaque entreprise
+              peut refuser à tout moment en répondant à notre message ou en écrivant à{' '}
+              {CONTACT.email}.
             </p>
 
             <h2>Base légale</h2>

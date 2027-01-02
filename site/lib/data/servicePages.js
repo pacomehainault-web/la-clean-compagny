@@ -26,7 +26,7 @@ export const SERVICE_PAGES = [
     metaTitle: `Nettoyage intérieur voiture à Angers, à domicile dès ${PRICE.coup} €`,
     metaDescription: `Nettoyage intérieur de voiture à domicile à Angers : aspiration, plastiques, sièges, tapis, odeurs. Dès ${PRICE.coup} €, déplacement compris. Créneaux en ligne.`,
     summary: `La Clean Compagny nettoie l'habitacle de votre voiture chez vous : aspiration, plastiques, vitres, tapis et odeurs, en 2 à 6 heures.`,
-    directAnswer: `La Clean Compagny nettoie l'intérieur de votre voiture à domicile, à Angers et jusqu'à 30 km. Le Coup de Propre, dès ${eur(PRICE.coup)}, couvre l'aspiration, les plastiques, les vitres et les tapis. La Sortie de Concession, dès ${eur(PRICE.sortie)}, remet tout l'habitacle à neuf, en 4 à 6 heures.`,
+    directAnswer: `La Clean Compagny nettoie l'intérieur de votre voiture à domicile, à Angers et dans ses alentours. Le Coup de Propre, dès ${eur(PRICE.coup)}, couvre l'aspiration, les plastiques, les vitres et les tapis. La Sortie de Concession, dès ${eur(PRICE.sortie)}, remet tout l'habitacle à neuf, en 4 à 6 heures.`,
     icon: 'IconDroplet',
     priceLine: 'dès 109 €',
     fromPrice: 109,
@@ -40,7 +40,7 @@ export const SERVICE_PAGES = [
       { type: 'p', text: `Pour une tache isolée, le nettoyage textile ciblé démarre à ${eur(PRICE.textileCible)}, et le nettoyage de tous les textiles à ${eur(PRICE.textileComplet)}. Le soin du cuir, nettoyage puis nourrissage, démarre à ${eur(PRICE.cuir)}, et le nettoyage approfondi du coffre à ${eur(PRICE.coffre)}. Ces prestations s'ajoutent à une formule ou se font seules : tous les montants sont sur la page [tarifs](/tarifs).` },
       { type: 'p', text: "Une odeur tenace (tabac, humidité, animal) ne part pas toujours avec un simple nettoyage : dans ce cas, nous recommandons d'associer notre [désinfection à l'ozone](/prestations/desinfection-ozone), qui traite la source de l'odeur plutôt que de la masquer." },
       { type: 'h2', text: 'Comment se déroule l’intervention ?' },
-      { type: 'p', text: "Vous décrivez votre véhicule et son état lors du devis, nous convenons d'un créneau, puis nous intervenons directement chez vous ou sur votre lieu de travail à Angers et dans un rayon de 30 km — il suffit d'un accès à l'eau et à l'électricité. Comptez entre 2h et 6h selon la formule choisie." },
+      { type: 'p', text: "Vous décrivez votre véhicule et son état lors du devis, nous convenons d'un créneau, puis nous intervenons directement chez vous ou sur votre lieu de travail, à Angers ou dans ses alentours : il suffit d'un accès à l'eau et à l'électricité. Comptez entre 2h et 6h selon la formule choisie." },
       { type: 'h2', text: 'Quel nettoyage intérieur pour votre situation ?' },
       { type: 'ul', items: [
         "**Voiture familiale** (miettes, sièges enfants, taches de boisson) : la Sortie de Concession, avec le shampouinage des tapis et le passage dans les rails de sièges, est la plus adaptée. Nos conseils pour [enlever une tache sur un siège en tissu](/conseils/enlever-tache-siege-tissu-voiture).",
@@ -113,7 +113,7 @@ export const SERVICE_PAGES = [
     metaTitle: `Lavage auto à Angers, à la main et à domicile dès ${PRICE.lavage} €`,
     metaDescription: `Lavage auto à Angers sans rouleaux : votre voiture lavée à la main devant chez vous dès ${PRICE.lavage} €. Prélavage, jantes, séchage. Trois niveaux, créneaux en ligne.`,
     summary: "La Clean Compagny lave votre carrosserie à la main, devant chez vous : prélavage, gant et deux seaux, jantes, rinçage et séchage.",
-    directAnswer: `La Clean Compagny lave votre voiture à la main, devant chez vous, à Angers et jusqu'à 30 km. Le lavage extérieur démarre à ${eur(PRICE.lavage)} pour une citadine, avec prélavage, jantes, rinçage et séchage. Pas de rouleaux ni de brosses, donc beaucoup moins de micro-rayures.`,
+    directAnswer: `La Clean Compagny lave votre voiture à la main, devant chez vous, à Angers et dans ses alentours. Le lavage extérieur démarre à ${eur(PRICE.lavage)} pour une citadine, avec prélavage, jantes, rinçage et séchage. Pas de rouleaux ni de brosses, donc beaucoup moins de micro-rayures.`,
     icon: 'IconDroplet',
     priceLine: 'dès 45 €',
     fromPrice: 45,
@@ -184,7 +184,7 @@ export const SERVICE_PAGES = [
     },
     relatedServices: ['nettoyage-interieur-voiture', 'lustrage-polissage', 'traitement-ceramique'],
     relatedComparatifs: ['domicile-ou-station-de-lavage', 'ou-faire-nettoyer-sa-voiture-angers'],
-    relatedArticles: ['micro-rayures-carrosserie-voiture', 'preparer-voiture-hiver', 'frequence-nettoyage-voiture'],
+    relatedArticles: ['micro-rayures-carrosserie-voiture', 'preparer-voiture-hiver', 'frequence-nettoyage-voiture', 'enlever-sel-deneigement-voiture', 'enlever-pollen-voiture'],
   },
   {
     slug: 'lustrage-polissage',
@@ -248,7 +248,7 @@ export const SERVICE_PAGES = [
       ],
     },
     relatedServices: ['traitement-ceramique', 'lavage-exterieur-domicile'],
-    relatedArticles: ['polissage-ou-lustrage-quelle-difference', 'micro-rayures-carrosserie-voiture', 'traitement-ceramique-vs-cire'],
+    relatedArticles: ['polissage-ou-lustrage-quelle-difference', 'micro-rayures-carrosserie-voiture', 'traitement-ceramique-vs-cire', 'enlever-fiente-oiseau-voiture'],
   },
   {
     slug: 'traitement-ceramique',
@@ -341,12 +341,12 @@ export const SERVICE_PAGES = [
       { type: 'p', text: "Nettoyage minutieux jusqu'au moindre recoin, décontamination de la carrosserie, lustrage de la peinture, des pièces chromées et des éléments carbone (échappement, caches), et protection longue durée pour limiter les futurs dépôts. Le tarif, à partir de 65 €, varie ensuite selon le modèle et son état — confirmé lors du devis." },
       { type: 'h2', text: 'Pourquoi un entretien régulier change tout sur une moto' },
       { type: 'p', text: "Une moto est plus exposée qu'une voiture aux projections, à la pluie et aux variations de température : chrome, carbone et peinture s'encrassent vite, et les pièces techniques (chaîne, fourche) méritent une attention particulière lors du nettoyage pour ne pas être agressées par les produits. Nous adaptons systématiquement nos méthodes à chaque matière présente sur votre moto." },
-      { type: 'p', text: "Comme pour nos prestations auto, l'intervention se fait directement à domicile, à Angers et dans un rayon de 30 km, avec notre propre matériel." },
+      { type: 'p', text: "Comme pour nos prestations auto, l'intervention se fait directement à domicile, à Angers et dans ses alentours, avec notre propre matériel." },
     ],
     faq: [
       {
         question: 'Le nettoyage moto se fait-il à domicile ?',
-        answer: "Oui, exactement comme pour nos prestations auto : nous intervenons directement chez vous ou sur votre lieu de travail, à Angers et dans un rayon de 30 km, avec tout le matériel nécessaire.",
+        answer: "Oui, exactement comme pour nos prestations auto : nous intervenons directement chez vous ou sur votre lieu de travail, à Angers ou dans une commune voisine, avec tout le matériel nécessaire.",
       },
       {
         question: 'Travaillez-vous sur les pièces carbone et chromées ?',
@@ -475,7 +475,7 @@ export const SERVICE_PAGES = [
     metaDescription:
       'Nettoyage de canapé, fauteuil, matelas et tapis à domicile à Angers : taches, odeurs, injection-extraction sur place. Prix fixé sur photo avant de venir.',
     directAnswer:
-      "La Clean Compagny nettoie votre canapé, votre matelas ou vos tapis chez vous, à Angers et jusqu'à 30 km, par injection-extraction. Les taches sont traitées une à une, puis tout le textile est nettoyé en profondeur. Le prix est fixé sur photo, avant tout déplacement.",
+      "La Clean Compagny nettoie votre canapé, votre matelas ou vos tapis chez vous, à Angers et dans ses alentours, par injection-extraction. Les taches sont traitées une à une, puis tout le textile est nettoyé en profondeur. Le prix est fixé sur photo, avant tout déplacement.",
     icon: 'IconStar',
     priceLine: 'sur devis',
     fromPrice: null,
@@ -488,7 +488,7 @@ export const SERVICE_PAGES = [
         ['Tapis, moquette', 'Zones de passage, boue, café, animaux', 'Quelques heures', '[Nettoyage de tapis](/prestations/nettoyage-tapis)'],
       ] },
       { type: 'h2', text: 'Comment est fixé le prix ?' },
-      { type: 'p', text: "Sur photo, avant de venir. Trois choses comptent : la taille, la matière et l'état des taches. Vous connaissez le montant avant de vous engager, et il n'y a pas de frais de déplacement jusqu'à 30 km d'Angers. Si vous pensez louer une machine, comparez d'abord : [shampouineuse louée ou professionnel ?](/comparatifs/shampouineuse-ou-professionnel-canape)" },
+      { type: 'p', text: "Sur photo, avant de venir. Trois choses comptent : la taille, la matière et l'état des taches. Vous connaissez le montant avant de vous engager, et il n'y a pas de frais de déplacement à Angers et dans ses alentours. Si vous pensez louer une machine, comparez d'abord : [shampouineuse louée ou professionnel ?](/comparatifs/shampouineuse-ou-professionnel-canape)" },
       { type: 'h2', text: 'Ce que nous nettoyons' },
       { type: 'ul', items: [
         "**Canapé en tissu ou en microfibre** : assise, dossier, accoudoirs et coussins, avec un traitement ciblé des taches avant le shampouinage complet. Détails sur notre page [nettoyage de canapé à Angers](/prestations/nettoyage-canape).",
@@ -515,7 +515,7 @@ export const SERVICE_PAGES = [
       },
       {
         question: 'Intervenez-vous en dehors d’Angers pour un canapé ?',
-        answer: "Oui, dans un rayon de 30 km autour d'Angers, comme pour les voitures : Trélazé, Avrillé, Saint-Barthélemy-d'Anjou, Les Ponts-de-Cé, Beaucouzé et les communes voisines.",
+        answer: "Oui, à Angers et dans ses alentours, comme pour les voitures : Trélazé, Avrillé, Saint-Barthélemy-d'Anjou, Les Ponts-de-Cé, Beaucouzé et les communes voisines.",
       },
       {
         question: 'Combien coûte le nettoyage d’un canapé, d’un fauteuil, d’un matelas ou d’un tapis ?',

@@ -15,7 +15,7 @@ import { FORMULAS } from '@/lib/data/services'
 import { SERVICE_PAGES } from '@/lib/data/servicePages'
 import { FAQ_ITEMS } from '@/lib/data/faq'
 import { getPairsForCity } from '@/lib/data/beforeAfter'
-import { REVIEWS, AGGREGATE_RATING } from '@/lib/data/reviews'
+import { REVIEWS, AGGREGATE_RATING, isCutReview } from '@/lib/data/reviews'
 import { FORMULAS_PRICING, EXTERIOR_PRICING } from '@/lib/data/pricing'
 import { CONTACT, telLink } from '@/lib/constants'
 import { buildMetadata } from '@/lib/seo'
@@ -78,12 +78,12 @@ export default async function VillePage({ params }) {
   const pairs = getPairsForCity(city.slug, 5, cityIndex * 4)
   const localPairs = pairs.filter((p) => p.city === city.slug).length
   // Avis de clients uniquement (pas ceux de la famille du gérant). `local.reviewers` :
-  // clients de la commune, affichés en premier.
+  // clients de la commune, affichés en premier. Les autres : uniquement des avis entiers.
   const localReviews = (local?.reviewers ?? []).map((name) => REVIEWS.find((r) => r.author === name)).filter(Boolean)
   const reviews = [
     ...localReviews,
     ...pick(
-      REVIEWS.filter((r) => r.text.length > 90 && !r.author.includes('Soldet') && !localReviews.includes(r)),
+      REVIEWS.filter((r) => r.text.length > 90 && !isCutReview(r) && !r.author.includes('Soldet') && !localReviews.includes(r)),
       3,
       cityIndex * 3
     ),

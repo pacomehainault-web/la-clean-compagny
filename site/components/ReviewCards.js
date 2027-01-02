@@ -1,13 +1,14 @@
 import styles from './ReviewCards.module.css'
 import { IconStar, IconGoogleG } from './Icons'
-import { REVIEWS, AGGREGATE_RATING } from '@/lib/data/reviews'
+import { REVIEWS, AGGREGATE_RATING, isCutReview } from '@/lib/data/reviews'
 import { CONTACT } from '@/lib/constants'
 
 // 3 vrais avis Google (hors famille du gérant), décalés selon `offset` pour
 // que deux pages n'affichent pas les mêmes, + lien vers tous les avis.
 // `authors` : avis à montrer en premier, quand ils parlent du sujet de la page
 // (ex. un matelas sur la page matelas).
-const POOL = REVIEWS.filter((r) => r.text.length > 90 && !r.author.includes('Soldet'))
+// Uniquement des avis entiers : ceux dont on n'a que le début restent sur /avis.
+const POOL = REVIEWS.filter((r) => r.text.length > 90 && !isCutReview(r) && !r.author.includes('Soldet'))
 
 export default function ReviewCards({ offset = 0, count = 3, authors = [] }) {
   const first = authors.map((name) => REVIEWS.find((r) => r.author === name)).filter(Boolean)

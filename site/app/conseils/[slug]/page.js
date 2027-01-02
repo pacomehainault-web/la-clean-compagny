@@ -126,8 +126,7 @@ export default async function ArticlePage({ params }) {
             <div className={styles.footer}>
               <p className={styles.footerTitle}>Vous préférez que ce soit fait pour vous ?</p>
               <p className={styles.footerText}>
-                {SITE.name} vient chez vous, à {CONTACT.city} et jusqu&apos;à {CONTACT.radiusKm}&nbsp;km, sans frais de
-                déplacement. Vous voyez le prix avant de réserver.
+                {SITE.name} vient chez vous, à {CONTACT.city} et dans ses alentours, sans frais de déplacement. Vous voyez le prix avant de réserver.
               </p>
               <div className={styles.footerCtas}>
                 <Link href="/reserver" className="btn btn-cta">

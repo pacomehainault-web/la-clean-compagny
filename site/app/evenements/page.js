@@ -30,7 +30,7 @@ const EVENT_PHOTOS = [
   },
   {
     src: '/images/evenements/enzo-nettoyage-utilitaire-angers.jpg',
-    alt: 'Enzo, de La Clean Compagny, nettoie un utilitaire sur place',
+    alt: 'Nettoyage de la cabine d’un utilitaire par La Clean Compagny',
     caption: 'Intervention sur place',
     aspect: '3 / 4',
   },
@@ -42,7 +42,7 @@ const EVENT_PHOTOS = [
   },
   {
     src: '/images/evenements/enzo-nettoyage-habitacle-angers.jpg',
-    alt: 'Enzo, de La Clean Compagny, nettoie un habitacle',
+    alt: 'Nettoyage d’un habitacle par La Clean Compagny',
     caption: 'Le souci du détail, à chaque intervention',
     aspect: '3 / 4',
   },
@@ -54,7 +54,7 @@ export default function EvenementsPage() {
       <PageHero
         eyebrow="Événements"
         title="La Clean Compagny sur les routes de l'Anjou"
-        lead="Rassemblements automobiles, expositions, stands partenaires : Enzo se déplace avec son matériel professionnel pour partager sa passion et présenter son savoir-faire."
+        lead="Rassemblements automobiles, expositions, stands partenaires : nous nous déplaçons avec notre matériel professionnel pour montrer notre travail et échanger avec les passionnés."
         breadcrumb={[{ label: 'Événements' }]}
       />
 

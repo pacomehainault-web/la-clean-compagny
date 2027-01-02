@@ -9,7 +9,7 @@ import styles from './page.module.css'
 export const metadata = buildMetadata({
   title: 'Contact',
   description:
-    "Contactez La Clean Compagny à Angers : téléphone, WhatsApp, email ou formulaire en ligne. Réponse rapide pour organiser votre prestation de detailing automobile.",
+    "Contactez La Clean Compagny à Angers : téléphone, WhatsApp, email ou formulaire en ligne. Réponse rapide pour organiser le nettoyage de votre véhicule.",
   path: '/contact',
 })
 
@@ -33,8 +33,7 @@ export default function ContactPage() {
                   <div>
                     <div className={styles.infoTitle}>Zone d&apos;intervention</div>
                     <div className={styles.infoText}>
-                      Intervention à domicile à {CONTACT.city} et dans un rayon de{' '}
-                      {CONTACT.radiusKm}&nbsp;km
+                      {CONTACT.city} et ses alentours, directement à votre domicile ou sur votre lieu de travail
                     </div>
                   </div>
                 </div>

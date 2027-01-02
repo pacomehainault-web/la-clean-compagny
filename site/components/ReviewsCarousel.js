@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import styles from './ReviewsCarousel.module.css'
 import { IconStar, IconGoogleG, IconChevronRight } from './Icons'
-import { AGGREGATE_RATING } from '@/lib/data/reviews'
+import { AGGREGATE_RATING, isCutReview } from '@/lib/data/reviews'
+import { CONTACT } from '@/lib/constants'
 
 export default function ReviewsCarousel({ reviews }) {
   const trackRef = useRef(null)
@@ -105,7 +106,15 @@ export default function ReviewsCarousel({ reviews }) {
                   </div>
                   <IconGoogleG size={18} />
                 </div>
-                <p className={styles.text}>&laquo; {review.text} &raquo;</p>
+                <div className={styles.text}>
+                  <p>&laquo; {review.text} &raquo;</p>
+                  {isCutReview(review) && (
+                    <a href={CONTACT.googleMapsCidUrl} target="_blank" rel="noopener noreferrer" className={styles.more}>
+                      Lire la suite sur Google
+                      <span className="sr-only"> : avis de {review.author} (nouvel onglet)</span>
+                    </a>
+                  )}
+                </div>
                 <span className={styles.author}>{review.author}</span>
               </div>
             )
